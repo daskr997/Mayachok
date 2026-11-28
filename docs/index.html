@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Маячок: світло й тривоги в треї Windows</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<meta name="description" content="Маячок: безкоштовна програма для Windows для всієї України. Графік відключень світла й повітряні тривоги в треї, чесно й без зайвого.">
+<style>
+:root{--bg:#0a0d14;--card:#0c1018;--line:#1b2230;--text:#e7ecf5;--dim:#8d99ad;--blue:#5aa2ff;--green:#4cd08a;--yellow:#f2c14e;--red:#ff6b75}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 "Segoe UI",Inter,system-ui,sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:980px;margin:0 auto;padding:0 22px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+nav b{font-size:20px;letter-spacing:.3px}nav span{color:var(--dim);font-size:15px;margin-left:20px}
+.hero{padding:70px 0 50px;text-align:center}
+.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.1;margin:0 0 18px}
+.hero p{color:var(--dim);max-width:640px;margin:0 auto 30px;font-size:19px}
+.btn{display:inline-block;background:var(--blue);color:#06101f;font-weight:700;padding:14px 28px;border-radius:12px}
+.btn:hover{text-decoration:none;filter:brightness(1.1)}
+.ghost{background:transparent;color:var(--text);border:1px solid var(--line);margin-left:10px}
+.chip{display:inline-flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 18px;margin-bottom:26px;color:var(--dim);font-size:15px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--green);animation:p 2.4s infinite}
+@keyframes p{50%{box-shadow:0 0 0 7px rgba(76,208,138,0)}0%{box-shadow:0 0 0 0 rgba(76,208,138,.5)}}
+h2{font-size:30px;margin:70px 0 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.card h3{margin:0 0 8px;font-size:18px}.card p{margin:0;color:var(--dim);font-size:15.5px}
+.b{border-color:#1f3a63}.g{border-color:#1d4a35}.y{border-color:#5b4a1d}.r{border-color:#5a2429}
+.b h3{color:var(--blue)}.g h3{color:var(--green)}.y h3{color:var(--yellow)}.r h3{color:var(--red)}
+.note{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;color:var(--dim)}
+.note b{color:var(--text)}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600}details p{color:var(--dim);margin:10px 0 0}
+footer{border-top:1px solid var(--line);margin-top:80px;padding:30px 0 50px;color:var(--dim);font-size:14.5px;text-align:center}
+
+body:before{content:"";position:fixed;inset:-20% -10% auto -10%;height:70vh;background:radial-gradient(40% 50% at 30% 30%,rgba(90,162,255,.16),transparent 70%),radial-gradient(35% 45% at 75% 20%,rgba(242,193,78,.10),transparent 70%);z-index:-1;animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(40px,30px) scale(1.08)}}
+.brand{display:flex;align-items:center}.brand img{margin-right:10px;filter:drop-shadow(0 0 12px rgba(251,191,36,.35))}
+.mock{max-width:560px;margin:46px auto 0;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;text-align:left;box-shadow:0 30px 80px rgba(0,0,0,.5);animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+.mhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.mchip{display:inline-flex;align-items:center;gap:9px;border-radius:999px;padding:6px 14px;font-size:14px;border:1px solid #1d4a35;color:var(--green);animation:chipc 9s infinite}
+.mchip i{width:9px;height:9px;border-radius:50%;background:currentColor}
+@keyframes chipc{0%,40%{color:#4cd08a;border-color:#1d4a35}50%,85%{color:#f2c14e;border-color:#5b4a1d}100%{color:#4cd08a;border-color:#1d4a35}}
+.mchip .t1,.mchip .t2{position:absolute;opacity:0}
+.mtxt{position:relative;display:inline-block;min-width:150px;height:1.3em}
+.mtxt span{position:absolute;left:0;top:0;white-space:nowrap;opacity:0;animation:tx 9s infinite}
+.mtxt span:nth-child(2){animation-delay:4.5s}
+@keyframes tx{0%{opacity:1}44%{opacity:1}50%,100%{opacity:0}}
+.mtxt span:nth-child(2){animation-name:tx2}
+@keyframes tx2{0%,44%{opacity:0}50%{opacity:1}94%{opacity:1}100%{opacity:0}}
+.mq{color:var(--dim);font-size:14px}
+.hours{display:grid;grid-template-columns:repeat(24,1fr);gap:3px;position:relative;padding-bottom:16px}
+.hours b{height:34px;border-radius:5px;background:#16301f}
+.hours b.off{background:#26324a}
+.hours b.now{outline:2px solid var(--blue);animation:nowp 2.4s infinite}
+@keyframes nowp{50%{outline-color:transparent}}
+.brk{position:absolute;left:calc(37.5% + 1px);width:calc(12.5% - 3px);bottom:0;height:9px;border:2px solid var(--yellow);border-top:none;border-radius:0 0 6px 6px;opacity:0;animation:brk 9s infinite}
+@keyframes brk{0%,44%{opacity:0;transform:scaleX(.4)}52%,88%{opacity:1;transform:none}96%,100%{opacity:0}}
+.plate{margin-top:14px;border-radius:12px;padding:12px 16px;background:#1a0f13;border:1px solid #5a2429;color:var(--red);font-weight:600;display:flex;justify-content:space-between;opacity:.0;animation:pl 9s infinite}
+@keyframes pl{0%,60%{opacity:0;transform:translateY(8px)}68%,92%{opacity:1;transform:none}100%{opacity:0}}
+.cap{color:var(--dim);font-size:13px;margin-top:10px;text-align:center}
+.reveal{opacity:0;transform:translateY(14px);transition:.7s}.reveal.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.mock,body:before,.mchip,.mtxt span,.brk,.plate,.hours b.now{animation:none}.mtxt span:first-child{opacity:1}.brk{opacity:1}.reveal{opacity:1;transform:none;transition:none}.dot{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><div class="brand"><img src="logo.png" alt="" width="34" height="34"><b>Маячок</b><span>для України</span></div><a href="#faq">Питання</a></nav>
+
+<section class="hero">
+<div class="chip"><span class="dot"></span>Живе у треї Windows і тихо стежить за світлом</div>
+<h1>Світло й тривоги.<br>Без метушні.</h1>
+<p>Маячок показує графік відключень вашої черги й повітряні тривоги, говорить голосом, коли треба, і чесно каже, коли не впевнений.</p>
+<a class="btn" href="https://github.com/daskr997/Mayachok/releases/latest">Завантажити для Windows</a>
+<a class="btn ghost" href="#what">Що вміє</a>
+
+<div class="mock" aria-hidden="true">
+<div class="mhead"><span class="mchip"><i></i><span class="mtxt"><span>Світло є</span><span>Джерела розходяться</span></span></span><span class="mq">Черга 5.2 · сьогодні</span></div>
+<div class="hours"><b class=""></b><b class=""></b><b class=""></b><b class=""></b><b class=""></b><b class=""></b><b class=""></b><b class=""></b><b class=""></b><b class="off"></b><b class="off"></b><b class="off"></b><b class="off"></b><b class=""></b><b class=""></b><b class=""></b><b class=""></b><b class=""></b><b class="now"></b><b class="off"></b><b class="off"></b><b class="off"></b><b class=""></b><b class=""></b><div class="brk"></div></div>
+<div class="plate"><span>Повітряна тривога</span><span>твоя область</span></div>
+</div>
+<div class="cap">Так виглядає Маячок (схематично): чип стає жовтим, коли два джерела графіка розходяться</div>
+</section>
+
+<h2 id="what" class="reveal">Що вміє</h2>
+<div class="grid">
+<div class="card b reveal"><h3>Графік вашої черги</h3><p>Години відключень Миколаївобленерго та ДТЕК на головному екрані. Видно, коли світло вимкнуть і коли ввімкнуть.</p></div>
+<div class="card r reveal"><h3>Повітряні тривоги</h3><p>Кілька джерел одразу, голос і звук. У грі на весь екран не згортає гру, а лише озвучує.</p></div>
+<div class="card y reveal"><h3>Два джерела графіка</h3><p>Порівнює дзеркало із сайтом оператора. Якщо розходяться, чип жовтіє, під годинами з'являється скобка.</p></div>
+<div class="card g reveal"><h3>Ритм світла</h3><p>Чесно показує, чи тримається графік. Поки даних мало, так і каже, без вигаданих відсотків.</p></div>
+<div class="card b reveal"><h3>Чуйка</h3><p>Стежить за джерелами й самою програмою та простими словами пояснює, чому даним можна (чи не можна) вірити.</p></div>
+<div class="card g reveal"><h3>Тихі запитання</h3><p>Після відключення може спитати, чи справді не було світла. Ваші відповіді ідуть у «Підсумки» й «Ритм».</p></div>
+</div>
+
+<h2 class="reveal">Довіра і спокій</h2>
+<div class="note reveal">
+<p><b>Безкоштовно</b> для особистого некомерційного використання. Це бета: можливі помилки, а Маячок не замінює сирени й офіційні сповіщення.</p>
+<p><b>Windows Defender.</b> Наш файл перевірили вручну аналітики Microsoft: це не шкідлива програма. Нова збірка ще не встигла набрати репутацію, тому Windows іноді показує «Windows захистила ваш ПК». Натисніть «Докладніше» → «Виконати в будь-якому разі».</p>
+<p><b>Приватність.</b> Налаштування й адреси лишаються на вашому ПК. Місце визначається лише після вашої кнопки. Звіти й анонімний сигнал можна вимкнути в налаштуваннях, а що саме надсилається, програма показує у вікні «Що бачить розробник».</p>
+</div>
+
+<h2 id="faq" class="reveal">Питання</h2>
+<details><summary>Для яких міст працює?</summary><p>Для Миколаєва й інших областей України: ви обираєте своє місто та чергу, до п'яти місць одночасно. Для частини міст є лише одне джерело графіка, і тоді звіряти нема з чим: програма про це чесно пише.</p></details>
+<details><summary>Чи можна їй вірити на 100%?</summary><p>Ні. Дані беруться зі сторонніх відкритих джерел і можуть запізнюватися. У питаннях безпеки орієнтуйтеся на сирени й офіційні додатки.</p></details>
+<details><summary>Чи працює на Mac і Linux?</summary><p>Поки тільки Windows.</p></details>
+<details><summary>Як зв'язатися з автором?</summary><p>Через <a href="https://t.me/maychokua">Telegram-канал</a> або розділ Issues на <a href="https://github.com/daskr997/Mayachok">GitHub</a>.</p></details>
+
+<footer>Маячок · автор Грибов Владислав Володимирович · <a href="https://t.me/maychokua">Telegram</a> · <a href="https://github.com/daskr997/Mayachok">GitHub</a></footer>
+</div>
+<script>
+var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(n){io.observe(n)});
+</script>
+</body>
+</html>
