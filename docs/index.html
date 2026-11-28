@@ -206,10 +206,67 @@ h2.reveal.on:after{width:64px}
 @media(max-width:380px){h2{font-size:23px}.hero h1{font-size:31px}}
 @media(max-width:1100px) and (min-width:641px){.how{grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr))}}
 @media(prefers-reduced-motion:reduce){.feat li{opacity:1;transform:none;transition:none}.sp{display:none}h2.reveal:after{width:64px;transition:none}}
+
+/* 28.11 (2): інтерактивне демо, фон за розділами, слід курсора, вікно розробника */
+.tint{position:fixed;inset:0;pointer-events:none;z-index:0}
+.tint i{position:absolute;inset:0;opacity:0;transition:opacity 1.4s}
+.tint i.on{opacity:1}
+.tint .tb{background:radial-gradient(1000px 640px at 50% -8%,rgba(90,162,255,.17),transparent 70%),radial-gradient(700px 420px at 90% 100%,rgba(90,162,255,.08),transparent 70%)}
+.tint .tg{background:radial-gradient(1000px 640px at 50% -8%,rgba(76,208,138,.15),transparent 70%),radial-gradient(700px 420px at 10% 100%,rgba(76,208,138,.07),transparent 70%)}
+.tint .ty{background:radial-gradient(1000px 640px at 50% -8%,rgba(242,193,78,.14),transparent 70%),radial-gradient(700px 420px at 90% 100%,rgba(242,193,78,.06),transparent 70%)}
+#trail{position:fixed;inset:0;pointer-events:none;z-index:40}
+.demo{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.dtabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.dtabs button{font:inherit;font-size:14px;color:var(--dim);background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 15px;cursor:pointer;transition:.25s}
+.dtabs button:hover{color:var(--text);border-color:#2b3548}
+.dtabs button.on{color:var(--text);border-color:var(--c,var(--blue));background:rgba(255,255,255,.05);box-shadow:0 0 18px -6px var(--c,var(--blue))}
+.dwin{display:grid;grid-template-columns:1.15fr 1fr;gap:22px;--c:var(--green);--ac:var(--green)}
+@media(max-width:760px){.dwin{grid-template-columns:1fr}}
+.dst{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;font-size:14px;color:var(--c);transition:color .5s}
+.dst i{width:12px;height:12px;border-radius:50%;background:var(--c);transition:background .5s;animation:p 2.4s infinite}
+.dbig{font-size:clamp(46px,9vw,64px);font-weight:700;line-height:1.1;margin:8px 0 2px;font-variant-numeric:tabular-nums}
+.dsub{color:var(--dim);font-size:15px}
+.dpg{height:4px;border-radius:2px;background:#161d2b;overflow:hidden;margin:12px 0 4px}
+.dpg i{display:block;height:100%;width:var(--p,30%);background:var(--c);transition:width .9s cubic-bezier(.2,.7,.2,1),background .5s}
+.dchip{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;color:var(--cc,var(--green));margin-top:14px;transition:color .5s}
+.dchip i{width:8px;height:8px;border-radius:50%;background:currentColor}
+.dh{display:grid;grid-template-columns:repeat(24,1fr);gap:3px;height:36px;align-items:end;margin-top:10px;position:relative}
+.dh b{display:block;height:20px;border-radius:3px;background:#4cd08a;transition:background .5s,height .35s;cursor:pointer}
+.dh b.y{background:#f2c14e}.dh b.r{background:#ff6b75}.dh b.p{opacity:.5}.dh b.c{height:34px}
+.dh b:hover{filter:brightness(1.25)}
+.dbr{position:absolute;left:calc(9/24*100%);width:calc(3/24*100%);bottom:-8px;height:3px;border-radius:2px;background:#f2c14e;transform:scaleX(0);transform-origin:left;transition:transform .6s}
+.dwin.div .dbr{transform:scaleX(1)}
+.dhint{color:var(--dim);font-size:13px;min-height:20px;margin-top:14px}
+.dal{border:1px solid var(--ac);border-radius:14px;padding:16px;transition:border-color .5s,background .5s;background:rgba(255,255,255,.015)}
+.dwin.alarm .dal{background:rgba(255,107,117,.07)}
+.dal small{display:block;color:var(--dim);letter-spacing:.09em;text-transform:uppercase;font-size:12px}
+.dal .t{font-weight:700;font-size:17px;color:var(--ac);margin:22px 0 12px;transition:color .5s}
+.dd{display:flex;gap:9px}.dd i{width:12px;height:12px;border-radius:50%;background:#4cd08a;transition:background .5s,transform .5s}
+.dd i.r{background:#ff6b75}.dd i.n{background:#3a4356}
+.dck{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:14.5px;color:var(--text);min-height:44px}
+.dck em{font-style:normal;color:var(--dim)}
+.dnote{color:var(--dim);font-size:14px;margin:16px 0 0;border-top:1px solid #121826;padding-top:12px}
+.win{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.wbar{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line);background:#0a0e16}
+.wbar i{width:11px;height:11px;border-radius:50%;background:#2a3446}
+.wbar span{margin-left:10px;color:var(--dim);font-size:14px}
+.wtg{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 18px;border-bottom:1px solid #121826;font-size:15px}
+.wtg button{position:relative;width:46px;height:26px;border-radius:13px;border:1px solid var(--line);background:#1d4a35;cursor:pointer;flex:none;transition:.3s;padding:0}
+.wtg button:after{content:"";position:absolute;top:3px;left:23px;width:18px;height:18px;border-radius:50%;background:var(--green);transition:.3s}
+.win.off .wtg button{background:#161d2b}.win.off .wtg button:after{left:3px;background:#5b6478}
+.win .two{padding:16px;gap:14px}
+.win .two .card{background:#0a0e16;transition:opacity .4s,filter .4s}
+.win .two li{opacity:0;transform:translateX(-10px);transition:.5s;transition-delay:calc(var(--k,0)*70ms + 250ms)}
+.win.on .two li{opacity:1;transform:none}
+.win.off .two .yes{opacity:.3;filter:grayscale(1)}
+.wnote{padding:0 18px 16px;color:var(--dim);font-size:14px;min-height:34px}
+@media(prefers-reduced-motion:reduce){.tint i,.dpg i,.dh b,.dbr{transition:none}#trail{display:none}.win .two li{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
 <div class="sp" id="sp"></div>
+<div class="tint" id="tint"><i class="tb on"></i><i class="tg"></i><i class="ty"></i></div>
+<canvas id="trail"></canvas>
 <div class="fx"><svg class="ecg" viewBox="0 0 1800 140"><path d="M0.0 70.0 L180.0 70.0 L216.0 81.3 L252.0 70.0 L300.0 70.0 L324.0 54.2 L360.0 133.0 L396.0 35.3 L432.0 70.0 L480.0 70.0 L528.0 87.6 L570.0 70.0 L600.0 70.0 L780.0 70.0 L816.0 81.3 L852.0 70.0 L900.0 70.0 L924.0 54.2 L960.0 133.0 L996.0 35.3 L1032.0 70.0 L1080.0 70.0 L1128.0 87.6 L1170.0 70.0 L1200.0 70.0 L1380.0 70.0 L1416.0 81.3 L1452.0 70.0 L1500.0 70.0 L1524.0 54.2 L1560.0 133.0 L1596.0 35.3 L1632.0 70.0 L1680.0 70.0 L1728.0 87.6 L1770.0 70.0 L1800.0 70.0" fill="none" stroke="#5aa2ff" stroke-width="2" stroke-linejoin="round"/></svg><svg class="ecg e2" viewBox="0 0 1800 140"><path d="M0.0 70.0 L180.0 70.0 L216.0 81.3 L252.0 70.0 L300.0 70.0 L324.0 54.2 L360.0 133.0 L396.0 35.3 L432.0 70.0 L480.0 70.0 L528.0 87.6 L570.0 70.0 L600.0 70.0 L780.0 70.0 L816.0 81.3 L852.0 70.0 L900.0 70.0 L924.0 54.2 L960.0 133.0 L996.0 35.3 L1032.0 70.0 L1080.0 70.0 L1128.0 87.6 L1170.0 70.0 L1200.0 70.0 L1380.0 70.0 L1416.0 81.3 L1452.0 70.0 L1500.0 70.0 L1524.0 54.2 L1560.0 133.0 L1596.0 35.3 L1632.0 70.0 L1680.0 70.0 L1728.0 87.6 L1770.0 70.0 L1800.0 70.0" fill="none" stroke="#4cd08a" stroke-width="2" stroke-linejoin="round"/></svg><div class="rb"><i style="--h:20;--d:0.0"></i><i style="--h:57;--d:1.1"></i><i style="--h:33;--d:2.2"></i><i style="--h:70;--d:3.3"></i><i style="--h:46;--d:0.2"></i><i style="--h:22;--d:1.3"></i><i style="--h:59;--d:2.4"></i><i style="--h:35;--d:3.5"></i><i style="--h:72;--d:0.4"></i><i style="--h:48;--d:1.5"></i><i style="--h:24;--d:2.6"></i><i style="--h:61;--d:3.7"></i><i style="--h:37;--d:0.6"></i><i style="--h:74;--d:1.7"></i><i style="--h:50;--d:2.8"></i><i style="--h:26;--d:3.9"></i><i style="--h:63;--d:0.8"></i><i style="--h:39;--d:1.9"></i><i style="--h:76;--d:3.0"></i><i style="--h:52;--d:4.1"></i><i style="--h:28;--d:1.0"></i><i style="--h:65;--d:2.1"></i><i style="--h:41;--d:3.2"></i><i style="--h:78;--d:0.1"></i><i style="--h:54;--d:1.2"></i><i style="--h:30;--d:2.3"></i><i style="--h:67;--d:3.4"></i><i style="--h:43;--d:0.3"></i><i style="--h:80;--d:1.4"></i><i style="--h:56;--d:2.5"></i><i style="--h:32;--d:3.6"></i><i style="--h:69;--d:0.5"></i><i style="--h:45;--d:1.6"></i><i style="--h:21;--d:2.7"></i><i style="--h:58;--d:3.8"></i><i style="--h:34;--d:0.7"></i></div></div>
 <div class="wrap">
 <nav><div class="brand"><img src="logo.png" alt="" width="34" height="34"><b>Маячок</b><span>для України</span></div><a href="#faq">Питання</a></nav>
@@ -272,6 +329,15 @@ h2.reveal.on:after{width:64px}
 <li style="--k:5"><b>«Хвиля»</b>: вбудований стрес-тест для перевірки в роботі</li></ul></div>
 </div>
 
+<h2 id="try" class="reveal">Спробуйте самі</h2>
+<div class="demo reveal"><div class="dtabs" id="dtabs"><button type="button" data-s="ok" class="on" style="--c:#4cd08a">Усе добре</button><button type="button" data-s="div" style="--c:#f2c14e">Джерела розходяться</button><button type="button" data-s="out" style="--c:#ff6b75">Світла немає</button><button type="button" data-s="alarm" style="--c:#ff6b75">Тривога</button></div>
+<div class="dwin" id="dwin"><div class="dl"><div class="dst"><i></i><span id="dlab">Світло є</span></div><div class="dbig" id="dbig">3:42</div><div class="dsub" id="dsub">до відключення о 20:30</div><div class="dpg"><i id="dpg"></i></div>
+<div class="dchip" id="dchip"><i></i><span id="dchipt">Джерела збігаються</span></div>
+<div class="dh" id="dh"></div><div class="dhint" id="dhint">Натисніть на годину</div></div>
+<div class="dr"><div class="dal"><small>Повітряна тривога</small><div class="t" id="dalt">Тихо · Миколаївська обл.</div><div class="dd" id="ddots"><i></i><i></i><i></i><i></i><i class="n"></i></div></div>
+<div class="dck"><span class="emb" id="demb" style="color:#4cd08a"><i class="gl"></i><i class="wv"></i><svg viewBox="0 0 30 30" fill="none" width="30" height="30"><circle cx="15" cy="15" r="12" stroke="#1b2230" stroke-width="2"/><circle cx="15" cy="15" r="12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="64 12" transform="rotate(-90 15 15)"/><path d="M16.5 7 10.5 16h4l-1 7 6-9.5h-4z" fill="currentColor"/></svg></span><span id="dck">Чуйка: усе гаразд</span></div></div></div>
+<p class="dnote" id="dnote">Це макет, а не живі дані: він показує, як програма поводиться в різних ситуаціях.</p></div>
+
 <h2 class="reveal">Як це працює</h2>
 <div class="how">
 <div class="card g reveal"><div class="vis"><div class="core"><i class="sdot"></i><i class="sdot"></i><i class="sdot"></i><div class="verdict"><span>Джерела збігаються</span></div></div></div>
@@ -291,12 +357,15 @@ h2.reveal.on:after{width:64px}
 </div>
 
 <h2 class="reveal">Що бачить розробник</h2>
-<div class="two reveal">
+<div class="win reveal" id="win"><div class="wbar"><i></i><i></i><i></i><span>Що бачить розробник</span></div>
+<div class="wtg"><span>Надсилати анонімні звіти про збої</span><button type="button" id="wtg" aria-label="Звіти про збої: увімкнено/вимкнено" aria-pressed="true"></button></div>
+<div class="two">
 <div class="card g yes"><h3>Надсилається</h3><ul>
 <li>Версія програми й Windows</li><li>Клас потужності ПК: слабкий, середній чи потужний</li><li>Область, оператор і номер черги</li><li>Помилки з журналу програми й час, коли вони були</li><li>Раз на добу анонімний сигнал «я жив» (вимикається в налаштуваннях)</li><li>Ваш опис і контакт: лише якщо ви самі їх написали</li></ul></div>
 <div class="card r no"><h3>Ніколи не надсилається</h3><ul>
 <li>Ваше ім'я та ім'я профілю Windows</li><li>Ім'я комп'ютера, IP-адреса, пошта</li><li>Ваша адреса й точка на карті</li><li>Ваші файли, папки та паролі</li><li>Знімки екрана: лише ті, що ви самі додали</li></ul></div>
 </div>
+<div class="wnote" id="wnote">Так виглядає вікно в програмі: ви бачите все, що піде розробнику, і можете вимкнути.</div></div>
 <h2 class="reveal">Довіра і спокій</h2>
 <div class="note reveal">
 <p><b>Безкоштовно</b> для особистого некомерційного використання. Це бета: можливі помилки, а Маячок не замінює сирени й офіційні сповіщення.</p>
@@ -320,6 +389,47 @@ document.querySelectorAll('.fact b').forEach(function(b){var n=+b.dataset.n,plus
 var sp=document.getElementById('sp');function upd(){var h=document.documentElement;sp.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight||1)*100)+'%'}addEventListener('scroll',upd,{passive:true});upd();
 document.querySelectorAll('.grid,.how,.facts,.two,.feat').forEach(function(g){Array.prototype.forEach.call(g.children,function(c,i){c.style.setProperty('--rd',(i*90)+'ms')})});
 document.querySelectorAll('.card').forEach(function(c){c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')})});
+
+(function(){
+var H={ok:"gggggggggyrrggrrggggrrgy",div:"gggggggggyyyggrrggggrrgy",out:"ggggggggggrrrrggggggggrr",alarm:"gggggggggyrrggrrggggrrgy"};
+var CUR={ok:6,div:6,out:10,alarm:6};
+var G="#4cd08a",Y="#f2c14e",R="#ff6b75";
+var S={
+ok:{c:G,ac:G,lab:"Світло є",sub:"до відключення о 20:30",p:"28%",secs:3*3600+42*60,dir:-1,chip:["Джерела збігаються",G],al:"Тихо · Миколаївська обл.",dots:"gggg n",ck:"Чуйка: усе гаразд",ckc:G,note:"Усе спокійно: графік збігається із сайтом оператора, тривог немає."},
+"div":{c:G,ac:G,lab:"Світло є",sub:"до відключення о 20:30",p:"28%",secs:3*3600+42*60,dir:-1,chip:["Джерела розходяться",Y],al:"Тихо · Миколаївська обл.",dots:"gggg n",ck:"Чуйка: джерела графіка розходяться до 40 хв",ckc:Y,note:"Два джерела графіка не збіглися: чип жовтіє, а під годинами з'являється жовта скобка. Маячок не вгадує, а чесно каже про це."},
+out:{c:R,ac:G,lab:"Світла немає",sub:"до світла о 12:30",p:"62%",secs:72*60,dir:-1,chip:["Джерела збігаються",G],al:"Тихо · Миколаївська обл.",dots:"gggg n",ck:"Чуйка: усе гаразд",ckc:G,note:"Відключення за графіком: відлік до повернення світла, а наступна жовта зона видна заздалегідь."},
+alarm:{c:G,ac:R,lab:"Світло є",sub:"до відключення о 20:30",p:"28%",secs:3*3600+42*60,dir:-1,chip:["Джерела збігаються",G],al:"Тривога · Миколаївська обл.",dots:"rrrrg",ck:"Чуйка: 4 джерела кажуть «тривога», 1 каже «тихо»",ckc:R,note:"Голосують п'ять джерел, кожне зважене довірою. Більшість каже «тривога», тож Маячок оголошує тривогу й озвучує її."}};
+var cur="ok",left=S.ok.secs,box=document.getElementById("dwin");if(!box)return;
+var dh=document.getElementById("dh"),hint=document.getElementById("dhint");
+function hhmm(n){n=Math.max(0,n);var h=Math.floor(n/3600),m=Math.floor(n%3600/60),s=n%60;return h>0?h+":"+(m<10?"0":"")+m:m+":"+(s<10?"0":"")+s}
+function build(st){dh.innerHTML="";var str=H[st];for(var i=0;i<24;i++){var b=document.createElement("b");var ch=str[i];if(ch==="y")b.className="y";if(ch==="r")b.className="r";if(i<CUR[st])b.className+=" p";if(i===CUR[st])b.className+=" c";(function(i,ch){b.addEventListener("click",function(){var w={g:"світло є",y:"жовта зона: світло, але скоро відключення",r:"відключення"}[ch];hint.textContent=(i<10?"0":"")+i+":00 · "+w})})(i,ch);dh.appendChild(b)}var br=document.createElement("div");br.className="dbr";dh.appendChild(br)}
+function set(st){cur=st;var d=S[st];left=d.secs;box.className="dwin "+st;box.style.setProperty("--c",d.c);box.style.setProperty("--ac",d.ac);
+document.getElementById("dlab").textContent=d.lab;document.getElementById("dsub").textContent=d.sub;document.getElementById("dpg").style.setProperty("--p",d.p);document.getElementById("dpg").parentNode.style.setProperty("--c",d.c);
+var chip=document.getElementById("dchip");chip.style.setProperty("--cc",d.chip[1]);document.getElementById("dchipt").textContent=d.chip[0];
+document.getElementById("dalt").textContent=d.al;var dots=document.querySelectorAll("#ddots i");var ds=d.dots.replace(/\s/g,"");for(var i=0;i<5;i++){dots[i].className=ds[i]==="r"?"r":ds[i]==="n"?"n":""}
+document.getElementById("dck").textContent=d.ck;document.getElementById("demb").style.color=d.ckc;document.getElementById("dnote").textContent=d.note;hint.textContent="Натисніть на годину";
+build(st);document.getElementById("dbig").textContent=hhmm(left)}
+document.getElementById("dtabs").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;Array.prototype.forEach.call(this.children,function(x){x.classList.remove("on")});b.classList.add("on");set(b.dataset.s)});
+setInterval(function(){left+=S[cur].dir;if(left<0)left=0;document.getElementById("dbig").textContent=hhmm(left)},1000);
+set("ok");
+})();
+(function(){
+var tint=document.getElementById("tint"),layers=tint.children,tones=["tb","tg","ty"];
+var hs=[].slice.call(document.querySelectorAll("h2.reveal"));hs.forEach(function(h,i){h.dataset.tone=tones[(i+1)%3]});
+var hero=document.querySelector(".hero");if(hero)hero.dataset.tone="tb";
+var pts=[hero].concat(hs).filter(Boolean);var last=-1;
+function pick(){var y=innerHeight*.45,k=0;for(var i=0;i<pts.length;i++){if(pts[i].getBoundingClientRect().top<y)k=i}if(k===last)return;last=k;var t=pts[k].dataset.tone;[].forEach.call(layers,function(l){l.classList.toggle("on",l.className.indexOf(t)>-1)})}
+addEventListener("scroll",pick,{passive:true});pick();
+var tg=document.getElementById("wtg"),w=document.getElementById("win"),wn=document.getElementById("wnote");
+if(tg){[].forEach.call(w.querySelectorAll(".two ul"),function(u){[].forEach.call(u.children,function(li,i){li.style.setProperty("--k",i)})});
+tg.addEventListener("click",function(){var off=w.classList.toggle("off");tg.setAttribute("aria-pressed",off?"false":"true");wn.textContent=off?"Звіти вимкнено: нічого з лівого списку не надсилається.":"Так виглядає вікно в програмі: ви бачите все, що піде розробнику, і можете вимкнути."})}
+if(!matchMedia("(hover:hover)").matches||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+var cv=document.getElementById("trail"),cx=cv.getContext("2d"),P=[],lx=0,ly=0,run=false,dpr=Math.min(2,devicePixelRatio||1);
+function rs(){cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}rs();addEventListener("resize",rs);
+var col={tb:"90,162,255",tg:"76,208,138",ty:"242,193,78"};
+addEventListener("pointermove",function(e){var dx=e.clientX-lx,dy=e.clientY-ly;if(dx*dx+dy*dy<900)return;lx=e.clientX;ly=e.clientY;P.push({x:lx,y:ly,t:performance.now(),c:col[pts[Math.max(0,last)].dataset.tone]||col.tb});if(P.length>40)P.shift();if(!run){run=true;requestAnimationFrame(fr)}});
+function fr(now){cx.clearRect(0,0,innerWidth,innerHeight);P=P.filter(function(p){return now-p.t<900});P.forEach(function(p){var k=(now-p.t)/900;cx.beginPath();cx.arc(p.x,p.y,4+k*22,0,6.283);cx.strokeStyle="rgba("+p.c+","+(0.5*(1-k)).toFixed(3)+")";cx.lineWidth=1.4;cx.stroke()});if(P.length)requestAnimationFrame(fr);else run=false}
+})();
 </script>
 </body>
 </html>
