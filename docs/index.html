@@ -24,7 +24,7 @@ nav b{font-size:20px;letter-spacing:.3px}nav span{color:var(--dim);font-size:15p
 .dot{width:10px;height:10px;border-radius:50%;background:var(--green);animation:p 2.4s infinite}
 @keyframes p{50%{box-shadow:0 0 0 7px rgba(76,208,138,0)}0%{box-shadow:0 0 0 0 rgba(76,208,138,.5)}}
 h2{font-size:30px;margin:70px 0 24px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
 .card h3{margin:0 0 8px;font-size:18px}.card p{margin:0;color:var(--dim);font-size:15.5px}
 .b{border-color:#1f3a63}.g{border-color:#1d4a35}.y{border-color:#5b4a1d}.r{border-color:#5a2429}
@@ -97,10 +97,10 @@ body{overflow-x:hidden}
 @media(prefers-reduced-motion:reduce){body:before,.mchip,.mtxt span,.brk,.plate,.hours b,.hours b.ch u,.hours b.ch u:after,.dotw .ring,.mini svg,.emb,.emb .gl,.emb .wv,.chk .t span,.bg .ecg,.bg .rb i,.dot{animation:none}.mtxt span:first-child,.chk .t span:first-child{opacity:1}.brk{opacity:1}.reveal{opacity:1;transform:none;transition:none}}
 
 .fx{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
-.fx .ecg{position:absolute;left:0;top:22%;width:1800px;height:140px;opacity:.13;animation:ecgrun 16s linear infinite}
-.fx .ecg.e2{top:62%;opacity:.09;animation-duration:23s;animation-direction:reverse}
+.fx .ecg{position:absolute;left:0;top:22%;width:1800px;height:140px;opacity:.34;filter:drop-shadow(0 0 7px rgba(90,162,255,.55));animation:ecgrun 16s linear infinite}
+.fx .ecg.e2{top:62%;opacity:.26;filter:drop-shadow(0 0 7px rgba(76,208,138,.5));animation-duration:23s;animation-direction:reverse}
 .fx .rb{position:absolute;left:0;right:0;bottom:0;height:42%;display:flex;align-items:flex-end;gap:10px;padding:0 3%}
-.fx .rb i{flex:1;height:calc(var(--h)*1%);background:linear-gradient(var(--blue),transparent);opacity:.07;border-radius:3px 3px 0 0;transform-origin:bottom;animation:rb 4.2s ease-in-out infinite alternate;animation-delay:calc(var(--d)*-1s)}
+.fx .rb i{flex:1;height:calc(var(--h)*1%);background:linear-gradient(var(--blue),transparent);opacity:.17;border-radius:3px 3px 0 0;transform-origin:bottom;animation:rb 4.2s ease-in-out infinite alternate;animation-delay:calc(var(--d)*-1s)}
 .wrap{position:relative;z-index:1}
 .ic{height:46px;margin-bottom:12px;display:flex;align-items:flex-end;gap:5px}
 .ic .bars{display:flex;align-items:flex-end;gap:4px;height:40px}
@@ -121,7 +121,7 @@ body{overflow-x:hidden}
 .ic .q span{position:absolute;left:0;top:2px;background:#16202e;border:1px solid var(--line);border-radius:12px;padding:3px 10px;font-size:13px;color:var(--text);opacity:0;animation:qa 6s infinite}
 .ic .q span:nth-child(2){animation-delay:3s}
 @keyframes qa{0%{opacity:0;transform:translateY(8px)}10%,40%{opacity:1;transform:none}50%,100%{opacity:0}}
-.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(400px,1fr));gap:16px}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(400px,100%),1fr));gap:16px}
 .how .card{padding:24px}
 .how .lead{color:var(--dim);font-size:15.5px;margin:0 0 16px}
 .vis{height:130px;border-radius:12px;background:#080b11;border:1px solid var(--line);margin-bottom:16px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
@@ -146,11 +146,11 @@ body{overflow-x:hidden}
 .bc i{flex:1;border-radius:4px 4px 0 0;background:linear-gradient(var(--blue),#1f3a63);height:calc(var(--h)*1%);transform-origin:bottom;animation:bcg 7s infinite;animation-delay:calc(var(--k)*.12s)}
 .bc.r i{background:linear-gradient(var(--green),#1d4a35)}
 @keyframes bcg{0%{transform:scaleY(.04)}18%,82%{transform:scaleY(1)}95%,100%{transform:scaleY(.04)}}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:16px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:14px;margin-top:16px}
 .fact{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
 .fact b{display:block;font-size:34px;color:var(--blue);line-height:1.1}
 .fact span{color:var(--dim);font-size:14px}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:16px}
 .two ul{margin:0;padding:0;list-style:none}
 .two li{padding:8px 0 8px 26px;position:relative;color:var(--dim);font-size:15.5px;border-bottom:1px solid #121826}
 .two li:last-child{border:none}
@@ -159,9 +159,57 @@ body{overflow-x:hidden}
 .two .no li:before{background:var(--red)}
 .two .yes h3{color:var(--green)}.two .no h3{color:var(--red)}
 @media(prefers-reduced-motion:reduce){.fx .ecg,.fx .rb i,.ic *,.core *,.chks div,.bc i{animation:none!important}.chks div{opacity:1}.bc i{transform:none}.core .sdot{display:none}}
+
+/* 28.11: адаптив, помітніший фон, поява блоків */
+.reveal{transition-delay:var(--rd,0ms)}
+.sp{position:fixed;left:0;top:0;height:3px;width:0;z-index:50;background:linear-gradient(90deg,var(--blue),var(--green));box-shadow:0 0 10px rgba(90,162,255,.6)}
+.card{position:relative;overflow:hidden;transition:transform .25s,border-color .25s}
+.card:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(90,162,255,.13),transparent 70%)}
+@media(hover:hover){.card:hover{transform:translateY(-3px)}.card:hover:before{opacity:1}}
+h2.reveal:after{content:"";display:block;height:3px;width:0;margin-top:10px;border-radius:2px;background:linear-gradient(90deg,var(--blue),var(--green));transition:width .9s .25s cubic-bezier(.2,.7,.2,1)}
+h2.reveal.on:after{width:64px}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px}
+.feat .card h3{display:flex;align-items:center;gap:10px}
+.feat .card h3:before{content:"";width:10px;height:10px;border-radius:50%;background:currentColor;flex:none;animation:p 2.6s infinite}
+.feat ul{margin:12px 0 0;padding:0;list-style:none}
+.feat li{position:relative;padding:7px 0 7px 22px;color:var(--dim);font-size:15.5px;border-bottom:1px solid #121826;opacity:0;transform:translateX(-10px);transition:.5s;transition-delay:calc(var(--k,0)*70ms + 200ms)}
+.feat .on li{opacity:1;transform:none}
+.feat li:last-child{border:none}
+.feat li:before{content:"";position:absolute;left:3px;top:15px;width:8px;height:8px;border-radius:2px;background:currentColor;opacity:.7}
+.feat li b{color:var(--text);font-weight:600}
+.feat .b h3,.feat .b li:before{color:var(--blue)}.feat .g h3,.feat .g li:before{color:var(--green)}
+.feat .y h3,.feat .y li:before{color:var(--yellow)}.feat .r h3,.feat .r li:before{color:var(--red)}
+.feat li{color:var(--dim)}
+@media(max-width:640px){
+ body{font-size:16px}
+ .wrap{padding:0 16px}
+ nav span{display:none}
+ .hero{padding:34px 0 30px}
+ .hero p{font-size:17px}
+ .chip{font-size:14px;padding:8px 14px;text-align:left}
+ .btn{display:block;max-width:340px;margin:0 auto}
+ .ghost{margin:12px auto 0}
+ .mock{padding:16px 14px 14px;margin-top:34px}
+ .mtop{flex-wrap:wrap;gap:8px 10px}
+ .mtop>b{font-size:17px}
+ .mtxt{min-width:150px}
+ .mchip{font-size:13px}
+ .mnext{white-space:nowrap;font-size:14px;margin-left:auto}
+ h2{font-size:26px;margin:52px 0 18px}
+ .card{padding:18px}
+ .how .card{padding:18px}
+ .ic .q{width:120px}
+ .ic .q span{white-space:nowrap}
+ .fx .ecg{width:1400px}
+ .fx{-webkit-mask-image:none;mask-image:none}
+}
+@media(max-width:380px){h2{font-size:23px}.hero h1{font-size:31px}}
+@media(max-width:1100px) and (min-width:641px){.how{grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr))}}
+@media(prefers-reduced-motion:reduce){.feat li{opacity:1;transform:none;transition:none}.sp{display:none}h2.reveal:after{width:64px;transition:none}}
 </style>
 </head>
 <body>
+<div class="sp" id="sp"></div>
 <div class="fx"><svg class="ecg" viewBox="0 0 1800 140"><path d="M0.0 70.0 L180.0 70.0 L216.0 81.3 L252.0 70.0 L300.0 70.0 L324.0 54.2 L360.0 133.0 L396.0 35.3 L432.0 70.0 L480.0 70.0 L528.0 87.6 L570.0 70.0 L600.0 70.0 L780.0 70.0 L816.0 81.3 L852.0 70.0 L900.0 70.0 L924.0 54.2 L960.0 133.0 L996.0 35.3 L1032.0 70.0 L1080.0 70.0 L1128.0 87.6 L1170.0 70.0 L1200.0 70.0 L1380.0 70.0 L1416.0 81.3 L1452.0 70.0 L1500.0 70.0 L1524.0 54.2 L1560.0 133.0 L1596.0 35.3 L1632.0 70.0 L1680.0 70.0 L1728.0 87.6 L1770.0 70.0 L1800.0 70.0" fill="none" stroke="#5aa2ff" stroke-width="2" stroke-linejoin="round"/></svg><svg class="ecg e2" viewBox="0 0 1800 140"><path d="M0.0 70.0 L180.0 70.0 L216.0 81.3 L252.0 70.0 L300.0 70.0 L324.0 54.2 L360.0 133.0 L396.0 35.3 L432.0 70.0 L480.0 70.0 L528.0 87.6 L570.0 70.0 L600.0 70.0 L780.0 70.0 L816.0 81.3 L852.0 70.0 L900.0 70.0 L924.0 54.2 L960.0 133.0 L996.0 35.3 L1032.0 70.0 L1080.0 70.0 L1128.0 87.6 L1170.0 70.0 L1200.0 70.0 L1380.0 70.0 L1416.0 81.3 L1452.0 70.0 L1500.0 70.0 L1524.0 54.2 L1560.0 133.0 L1596.0 35.3 L1632.0 70.0 L1680.0 70.0 L1728.0 87.6 L1770.0 70.0 L1800.0 70.0" fill="none" stroke="#4cd08a" stroke-width="2" stroke-linejoin="round"/></svg><div class="rb"><i style="--h:20;--d:0.0"></i><i style="--h:57;--d:1.1"></i><i style="--h:33;--d:2.2"></i><i style="--h:70;--d:3.3"></i><i style="--h:46;--d:0.2"></i><i style="--h:22;--d:1.3"></i><i style="--h:59;--d:2.4"></i><i style="--h:35;--d:3.5"></i><i style="--h:72;--d:0.4"></i><i style="--h:48;--d:1.5"></i><i style="--h:24;--d:2.6"></i><i style="--h:61;--d:3.7"></i><i style="--h:37;--d:0.6"></i><i style="--h:74;--d:1.7"></i><i style="--h:50;--d:2.8"></i><i style="--h:26;--d:3.9"></i><i style="--h:63;--d:0.8"></i><i style="--h:39;--d:1.9"></i><i style="--h:76;--d:3.0"></i><i style="--h:52;--d:4.1"></i><i style="--h:28;--d:1.0"></i><i style="--h:65;--d:2.1"></i><i style="--h:41;--d:3.2"></i><i style="--h:78;--d:0.1"></i><i style="--h:54;--d:1.2"></i><i style="--h:30;--d:2.3"></i><i style="--h:67;--d:3.4"></i><i style="--h:43;--d:0.3"></i><i style="--h:80;--d:1.4"></i><i style="--h:56;--d:2.5"></i><i style="--h:32;--d:3.6"></i><i style="--h:69;--d:0.5"></i><i style="--h:45;--d:1.6"></i><i style="--h:21;--d:2.7"></i><i style="--h:58;--d:3.8"></i><i style="--h:34;--d:0.7"></i></div></div>
 <div class="wrap">
 <nav><div class="brand"><img src="logo.png" alt="" width="34" height="34"><b>Маячок</b><span>для України</span></div><a href="#faq">Питання</a></nav>
@@ -194,6 +242,35 @@ body{overflow-x:hidden}
 <div class="card g reveal"><div class="ic"><div class="q"><span>Було світло?</span><span>Дякую!</span></div></div><h3>Тихі запитання</h3><p>Після відключення може спитати, чи справді не було світла. Ваші відповіді ідуть у «Підсумки» й «Ритм».</p></div>
 </div>
 
+
+<h2 id="all" class="reveal">Усі можливості</h2>
+<div class="feat">
+<div class="card b reveal"><h3>Світло</h3><ul>
+<li style="--k:0"><b>Графік вашої черги</b> на головному екрані: години відключень, жовті зони, відлік до події</li>
+<li style="--k:1"><b>Завтра</b> і кілька місць: вкладки «Дім», «Робота» й інші</li>
+<li style="--k:2"><b>Пошук за адресою</b> для Миколаївобленерго, ДТЕК (Дніпро, Одеса) і ЗТОЕ, або вибір черги вручну</li>
+<li style="--k:3"><b>Два джерела графіка</b> звіряються; розбіжність видно скобкою й панеллю «Звідки цей графік»</li>
+<li style="--k:4"><b>Ритм світла</b>: чи тримається графік, без вигаданих відсотків</li></ul></div>
+<div class="card r reveal"><h3>Тривоги</h3><ul>
+<li style="--k:0"><b>П'ять джерел</b> повітряних тривог, голоси зважені довірою до кожного</li>
+<li style="--k:1"><b>Голос і звук</b>, окрема гучність тривоги, нові фрази про повернення світла</li>
+<li style="--k:2"><b>Не псує гру й стрім</b>: озвучує, але не згортає вікно на весь екран</li>
+<li style="--k:3"><b>Режими</b> «Стрім», «Гра», «Сон», «Робота» і «Тихо на 1 годину» з трею</li>
+<li style="--k:4"><b>Плашки й меню трею</b> по правій кнопці миші</li></ul></div>
+<div class="card g reveal"><h3>Чесність і розум</h3><ul>
+<li style="--k:0"><b>Чуйка</b>: простими словами каже, чому даним можна чи не можна вірити</li>
+<li style="--k:1"><b>Швидка перевірка</b> одним кліком: джерела, свіжість графіка, місце на диску, звук</li>
+<li style="--k:2"><b>Тихі питання</b> після відключення, щоб знати, що було насправді</li>
+<li style="--k:3"><b>Підсумки</b>: тривоги й відключення за тиждень, місяць і весь час, лише справжні записи</li>
+<li style="--k:4"><b>Захист від «тихої порожнечі»</b>: дивний графік не показується, лишається останній справний</li></ul></div>
+<div class="card y reveal"><h3>Надійність і довіра</h3><ul>
+<li style="--k:0"><b>Контроль SHA-256</b>: перевірка, що файли саме ті, які випустив автор</li>
+<li style="--k:1"><b>Ізольовані блоки</b>: зламався один, решта працює, а він перезапускається сам</li>
+<li style="--k:2"><b>Оновлення</b> прямо з вікна програми, з історією версій</li>
+<li style="--k:3"><b>Резервна копія налаштувань</b> і перевірка годинника ПК</li>
+<li style="--k:4"><b>«Що бачить розробник»</b>: наочно видно, що надсилається, і це можна вимкнути</li>
+<li style="--k:5"><b>«Хвиля»</b>: вбудований стрес-тест для перевірки в роботі</li></ul></div>
+</div>
 
 <h2 class="reveal">Як це працює</h2>
 <div class="how">
@@ -239,6 +316,10 @@ body{overflow-x:hidden}
 var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}})},{threshold:.12});
 document.querySelectorAll('.reveal').forEach(function(n){io.observe(n)});
 document.querySelectorAll('.fact b').forEach(function(b){var n=+b.dataset.n,plus=b.dataset.plus;if(!n){return}var o=new IntersectionObserver(function(e){if(!e[0].isIntersecting)return;o.disconnect();var t0=performance.now();(function f(t){var k=Math.min(1,(t-t0)/1200);b.textContent=Math.round(n*(1-Math.pow(1-k,3)))+(plus&&k>=1?'+':'');if(k<1)requestAnimationFrame(f)})(t0)},{threshold:.6});o.observe(b)});
+
+var sp=document.getElementById('sp');function upd(){var h=document.documentElement;sp.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight||1)*100)+'%'}addEventListener('scroll',upd,{passive:true});upd();
+document.querySelectorAll('.grid,.how,.facts,.two,.feat').forEach(function(g){Array.prototype.forEach.call(g.children,function(c,i){c.style.setProperty('--rd',(i*90)+'ms')})});
+document.querySelectorAll('.card').forEach(function(c){c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')})});
 </script>
 </body>
 </html>
