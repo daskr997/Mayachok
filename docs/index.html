@@ -261,6 +261,39 @@ h2.reveal.on:after{width:64px}
 .win.off .two .yes{opacity:.3;filter:grayscale(1)}
 .wnote{padding:0 18px 16px;color:var(--dim);font-size:14px;min-height:34px}
 @media(prefers-reduced-motion:reduce){.tint i,.dpg i,.dh b,.dbr{transition:none}#trail{display:none}.win .two li{opacity:1;transform:none;transition:none}}
+
+/* ритм: робочий макет */
+.rh{margin-top:18px;border:1px solid var(--line);border-radius:14px;padding:16px;background:rgba(255,255,255,.015)}
+.rh .rt{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.rh .rt b{font-size:15px}
+.rh .rw{width:96px;height:24px;overflow:hidden;flex:none}
+.rh .rw svg{width:288px;height:24px;animation:run3b 2.4s linear infinite}
+@keyframes run3b{to{transform:translateX(-96px)}}
+.rh .rs{color:var(--dim);font-size:14px;transition:color .5s}
+.rh .rcells{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;margin:14px 0 6px}
+.rh .rcells i{height:16px;border-radius:4px;background:#121826;transition:background .4s,transform .4s}
+.rh .rcells i.g{background:var(--green);transform:scaleY(1.15)}.rh .rcells i.r{background:var(--red);transform:scaleY(1.15)}
+.rh .rq{margin-top:12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.rh .rq span{color:var(--text);font-size:14.5px;margin-right:4px}
+.rh button{font:inherit;font-size:13.5px;color:var(--dim);background:transparent;border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;transition:.25s}
+.rh button:hover{color:var(--text);border-color:#2b3548}
+.rh button.yes:hover{border-color:var(--green)}.rh button.no:hover{border-color:var(--red)}
+.rh .rbig{font-size:26px;font-weight:700;margin-left:auto;transition:color .5s}
+/* що нового */
+.news{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 16px;scrollbar-width:thin;scrollbar-color:#2b3548 transparent}
+.news .nc{flex:0 0 min(290px,82%);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;transition:transform .3s,border-color .3s}
+.news .nc:hover{transform:translateY(-4px);border-color:#2b3548}
+.news .nv{font-size:12px;letter-spacing:.09em;color:var(--dim);text-transform:uppercase}
+.news .ni{width:46px;height:46px;margin:10px 0 12px;color:var(--c,var(--blue))}
+.news .ni svg{width:46px;height:46px;overflow:visible}
+.news h3{margin:0 0 6px;font-size:17px}.news p{margin:0;color:var(--dim);font-size:14.5px}
+.news .ni .a1{animation:nfl 3s ease-in-out infinite;transform-origin:center}
+.news .ni .a2{animation:nsp 2.4s ease-in-out infinite;transform-origin:center}
+.news .ni .a3{animation:ndr 2.2s ease-in infinite}
+@keyframes nfl{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes nsp{0%,100%{opacity:.35;transform:scale(.9)}50%{opacity:1;transform:scale(1.1)}}
+@keyframes ndr{0%{transform:translateY(-8px);opacity:0}30%{opacity:1}100%{transform:translateY(8px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.news .ni *,.rh .rw svg{animation:none}}
 </style>
 </head>
 <body>
@@ -336,6 +369,9 @@ h2.reveal.on:after{width:64px}
 <div class="dh" id="dh"></div><div class="dhint" id="dhint">Натисніть на годину</div></div>
 <div class="dr"><div class="dal"><small>Повітряна тривога</small><div class="t" id="dalt">Тихо · Миколаївська обл.</div><div class="dd" id="ddots"><i></i><i></i><i></i><i></i><i class="n"></i></div></div>
 <div class="dck"><span class="emb" id="demb" style="color:#4cd08a"><i class="gl"></i><i class="wv"></i><svg viewBox="0 0 30 30" fill="none" width="30" height="30"><circle cx="15" cy="15" r="12" stroke="#1b2230" stroke-width="2"/><circle cx="15" cy="15" r="12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="64 12" transform="rotate(-90 15 15)"/><path d="M16.5 7 10.5 16h4l-1 7 6-9.5h-4z" fill="currentColor"/></svg></span><span id="dck">Чуйка: усе гаразд</span></div></div></div>
+<div class="rh" id="rh"><div class="rt"><b>Ритм світла</b><div class="rw"><svg viewBox="0 0 96 24"><path id="rpath" d="" fill="none" stroke="#8d99ad" stroke-width="1.6" stroke-linejoin="round"/></svg></div><span class="rs" id="rs">Надійність графіка: збираємо дані · 0 з 14 днів</span><span class="rbig" id="rbig"></span></div>
+<div class="rcells" id="rcells"></div>
+<div class="rq"><span>Тихе запитання: «Було світло з 14:00 до 16:30?»</span><button type="button" class="yes" data-a="1">Так, було</button><button type="button" class="no" data-a="0">Ні, не було</button><button type="button" data-a="2">День без відповіді</button><button type="button" data-a="r">Спочатку</button></div></div>
 <p class="dnote" id="dnote">Це макет, а не живі дані: він показує, як програма поводиться в різних ситуаціях.</p></div>
 
 <h2 class="reveal">Як це працює</h2>
@@ -352,7 +388,7 @@ h2.reveal.on:after{width:64px}
 <div class="facts reveal">
 <div class="fact"><b data-n="5">5</b><span>джерел повітряних тривог</span></div>
 <div class="fact"><b data-n="2">2</b><span>джерела графіка відключень</span></div>
-<div class="fact"><b data-n="600" data-plus="1">600+</b><span>автоматичних тестів</span></div>
+<div class="fact"><b data-n="800" data-plus="1">800+</b><span>автоматичних тестів</span></div>
 <div class="fact"><b data-n="0">0</b><span>вигаданих відсотків</span></div>
 </div>
 
@@ -372,6 +408,10 @@ h2.reveal.on:after{width:64px}
 <p><b>Windows Defender.</b> Наш файл перевірили вручну аналітики Microsoft: це не шкідлива програма. Нова збірка ще не встигла набрати репутацію, тому Windows іноді показує «Windows захистила ваш ПК». Натисніть «Докладніше» → «Виконати в будь-якому разі».</p>
 <p><b>Приватність.</b> Налаштування й адреси лишаються на вашому ПК. Місце визначається лише після вашої кнопки. Звіти й анонімний сигнал можна вимкнути в налаштуваннях, а що саме надсилається, програма показує у вікні «Що бачить розробник».</p>
 </div>
+
+<h2 id="news" class="reveal">Що нового</h2>
+<p class="reveal" style="color:var(--dim);margin:-6px 0 14px">Гортайте вбік: найважливіше з версії 6.1.</p>
+<div class="news reveal"><div class="nc" style="--c:#4cd08a"><div class="nv">6.1.15</div><div class="ni"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path class="a1" d="M23 5 L33 20 H27 L36 32 H10 L19 20 H13 Z"/><path d="M23 32 V41"/><circle class="a2" cx="23" cy="5" r="2.2" fill="currentColor"/></svg></div><h3>Святковий настрій</h3><p>Ялинка під кнопкою «Режим» і ніжний сніг. Під час тривоги гасне лише гірлянда, решта лишається.</p></div><div class="nc" style="--c:#5aa2ff"><div class="nv">6.1.13</div><div class="ni"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="6" y="8" width="34" height="9" rx="4.5"/><rect class="a1" x="6" y="23" width="34" height="9" rx="4.5"/><path class="a2" d="M12 39 H34"/></svg></div><h3>Сповіщення по одному</h3><p>Плашки більше не налазять одна на одну. Тривога завжди йде першою, а звук і голос лунають разом із плашкою.</p></div><div class="nc" style="--c:#f2c14e"><div class="nv">6.1.12</div><div class="ni"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 36 H40"/><rect class="a1" x="9" y="22" width="5" height="14" rx="1.5"/><rect class="a1" x="19" y="14" width="5" height="22" rx="1.5" style="animation-delay:.3s"/><rect class="a1" x="29" y="8" width="5" height="28" rx="1.5" style="animation-delay:.6s"/></svg></div><h3>Підсумок під шкалою доби</h3><p>Скільки годин зі світлом, без світла й «можливо». Натисніть пункт, і відповідні клітинки підсвітяться.</p></div><div class="nc" style="--c:#5aa2ff"><div class="nv">6.1.10</div><div class="ni"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path class="a3" d="M23 4 C28 12 31 16 31 20 A8 8 0 0 1 15 20 C15 16 18 12 23 4Z"/><ellipse class="a2" cx="23" cy="38" rx="12" ry="3.5"/></svg></div><h3>Нова анімація води</h3><p>На вкладці «Вода» крапля падає, а від неї розходяться кола.</p></div><div class="nc" style="--c:#4cd08a"><div class="nv">6.1.6</div><div class="ni"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M23 5 L38 11 V23 C38 32 31 38 23 41 C15 38 8 32 8 23 V11Z"/><path class="a2" d="M16 23 L21 28 L31 17"/></svg></div><h3>Вартовий</h3><p>Програма стежить за пульсом своїх функцій і чесно показує, яка з них мовчить.</p></div><div class="nc" style="--c:#f2c14e"><div class="nv">6.1.11</div><div class="ni"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="7" y="12" width="32" height="24" rx="5"/><path class="a2" d="M14 24 H20 L23 18 L27 30 L30 24 H33"/></svg></div><h3>Чуйка пам'ятає, чому закрилась</h3><p>Вихід із меню, перезапуск, оновлення чи вимкнення Windows: причина записується з кодом.</p></div></div>
 
 <h2 id="faq" class="reveal">Питання</h2>
 <details><summary>Для яких міст працює?</summary><p>Для Миколаєва й інших областей України: ви обираєте своє місто та чергу, до п'яти місць одночасно. Для частини міст є лише одне джерело графіка, і тоді звіряти нема з чим: програма про це чесно пише.</p></details>
@@ -429,6 +469,25 @@ function rs(){cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;cx.setTransform(
 var col={tb:"90,162,255",tg:"76,208,138",ty:"242,193,78"};
 addEventListener("pointermove",function(e){var dx=e.clientX-lx,dy=e.clientY-ly;if(dx*dx+dy*dy<900)return;lx=e.clientX;ly=e.clientY;P.push({x:lx,y:ly,t:performance.now(),c:col[pts[Math.max(0,last)].dataset.tone]||col.tb});if(P.length>40)P.shift();if(!run){run=true;requestAnimationFrame(fr)}});
 function fr(now){cx.clearRect(0,0,innerWidth,innerHeight);P=P.filter(function(p){return now-p.t<900});P.forEach(function(p){var k=(now-p.t)/900;cx.beginPath();cx.arc(p.x,p.y,4+k*22,0,6.283);cx.strokeStyle="rgba("+p.c+","+(0.5*(1-k)).toFixed(3)+")";cx.lineWidth=1.4;cx.stroke()});if(P.length)requestAnimationFrame(fr);else run=false}
+})();
+
+(function(){
+var rh=document.getElementById("rh");if(!rh)return;
+var cells=document.getElementById("rcells"),rs=document.getElementById("rs"),rb=document.getElementById("rbig"),pa=document.getElementById("rpath");
+var days=[];
+for(var i=0;i<14;i++){cells.appendChild(document.createElement("i"))}
+function line(amp,col){var d="M0 12",x=0;for(var k=0;k<3;k++){var o=k*32;d+=" L"+(o+8)+" 12 L"+(o+10)+" "+(12-0.5*amp)+" L"+(o+13)+" 12 L"+(o+16)+" 12 L"+(o+18)+" "+(12-1.5*amp)+" L"+(o+21)+" "+(12+4*amp)+" L"+(o+24)+" "+(12-4*amp)+" L"+(o+27)+" 12 L"+(o+32)+" 12"}pa.setAttribute("d",d);pa.setAttribute("stroke",col)}
+function draw(){
+ var n=days.length,bad=days.filter(function(v){return v===0}).length;
+ for(var i=0;i<14;i++){cells.children[i].className=i<n?(days[i]?"g":"r"):""}
+ if(n<14){rs.textContent="Надійність графіка: збираємо дані · "+n+" з 14 днів";rs.style.color="";rb.textContent="";line(0.35,"#8d99ad");return}
+ var pc=Math.round((14-bad)/14*100),col,t;
+ if(pc>=85){col="#4cd08a";t="графік тримається"}else if(pc>=60){col="#f2c14e";t="графік іноді підводить"}else{col="#ff6b75";t="графіку не варто вірити"}
+ rs.textContent="Надійність графіка за 14 днів: "+t;rs.style.color=col;rb.textContent=pc+"%";rb.style.color=col;line(pc>=85?0.5:pc>=60?1:1.8,col)}
+rh.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var a=b.dataset.a;
+ if(a==="r"){days=[];draw();return}
+ if(days.length>=14)return;days.push(a==="0"?0:1);draw()});
+draw();
 })();
 </script>
 </body>
