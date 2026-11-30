@@ -455,6 +455,61 @@ body[data-mood="radar"] .mood.radar,body[data-mood="vote"] .mood.vote,body[data-
 .wa.c{background:#16202e;color:var(--blue);border:1px solid #1f3a63}
 .wl{display:flex;gap:6px;align-items:center}.wl i{width:8px;height:8px;border-radius:50%;background:var(--blue);animation:wd 1.6s ease-in-out infinite}.wl i:nth-child(2){animation-delay:.25s}.wl i:nth-child(3){animation-delay:.5s}
 @keyframes wd{0%,100%{opacity:.2;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
+
+/* чипи-підсумки */
+.hchips{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:12px}
+.hchips button{font:inherit;font-size:12.5px;color:var(--dim);background:transparent;border:1px solid transparent;border-radius:999px;padding:4px 10px 4px 8px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:.25s}
+.hchips button i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.hchips button:hover{color:var(--text);border-color:#2b3548}
+.hchips button.sel{color:var(--text);border-color:var(--c);background:rgba(255,255,255,.04);box-shadow:0 0 14px -6px var(--c)}
+.f-g b:not([data-t="g"]),.f-y b:not([data-t="y"]),.f-r b:not([data-t="r"]){opacity:.18!important;transition:opacity .35s}
+.trust{margin-top:18px;color:var(--dim);font-size:13.5px}
+.mfoot span.sw{transition:opacity .35s,transform .35s}.mfoot span.sw.out{opacity:0;transform:translateY(4px)}
+.totop{position:fixed;right:18px;bottom:18px;z-index:5;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(12,16,24,.9);color:var(--text);cursor:pointer;opacity:0;pointer-events:none;transform:translateY(10px);transition:.35s;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px)}
+.totop.on{opacity:1;pointer-events:auto;transform:none}.totop:hover{border-color:var(--blue)}
+.totop svg{width:18px;height:18px}
+
+/* ===== вліт елементів сайту ===== */
+.reveal{opacity:0;transform:translateY(64px) scale(.96);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}
+.reveal.on{opacity:1;transform:none}
+.reveal[data-a="l"]{transform:translateX(-90px) rotate(-1.6deg) scale(.96)}
+.reveal[data-a="r"]{transform:translateX(90px) rotate(1.6deg) scale(.96)}
+.reveal[data-a="z"]{transform:scale(.82)}
+.reveal[data-a="f"]{transform:perspective(1000px) rotateX(16deg) translateY(70px) scale(.96);transform-origin:50% 0}
+.reveal[data-a="l"].on,.reveal[data-a="r"].on,.reveal[data-a="z"].on,.reveal[data-a="f"].on{transform:none}
+h2.reveal.words{opacity:1;transform:none}
+h2.reveal .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.12em;margin-bottom:-.12em}
+h2.reveal .w i{display:inline-block;font-style:normal;transform:translateY(115%) rotate(4deg);transition:transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--wi)*70ms + 100ms)}
+h2.reveal.on .w i{transform:none}
+.tn.reveal{transform:translateX(var(--fx,-70px)) scale(.97)}.tn.reveal.on{transform:none}
+.fx .ecg{translate:0 calc(var(--sy,0)*-.05px)}.fx .ecg.e2{translate:0 calc(var(--sy,0)*-.11px)}.fx .rb{translate:0 calc(var(--sy,0)*.07px)}
+/* ===== слайди дорожньої карти ===== */
+.pin{position:relative;margin:10px 0 0}
+.pst{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pbg{position:absolute;left:50%;top:50%;transform:translate(-50%,-52%);font-size:clamp(160px,30vw,380px);font-weight:800;letter-spacing:-.04em;color:rgba(90,162,255,.07);white-space:nowrap;pointer-events:none;transition:opacity .5s,transform .8s}
+.pslides{position:relative;width:min(760px,92%);height:min(520px,78vh)}
+.ps{position:absolute;inset:0;background:linear-gradient(160deg,#0f1520,#0b0f17);border:1px solid var(--line);border-radius:24px;padding:34px 38px;box-shadow:0 40px 100px rgba(0,0,0,.55);opacity:0;transform:translate(16%,22%) scale(.86) rotate(4deg);transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .6s,border-color .5s;pointer-events:none;overflow:auto}
+.ps.in{opacity:1;transform:none;pointer-events:auto;border-color:var(--cc,#2b3548)}
+.ps.out{opacity:0;transform:translate(-18%,-18%) scale(.86) rotate(-4deg)}
+.ps .pv{font-size:clamp(40px,8vw,72px);font-weight:800;line-height:1;background:linear-gradient(90deg,var(--cc,var(--blue)),#e7ecf5);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ps .pc{display:inline-block;margin-left:14px;vertical-align:middle;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;padding:3px 11px;border-radius:999px;border:1px solid var(--cc,#2b3548);color:var(--cc,var(--dim))}
+.ps h3{margin:16px 0 8px;font-size:clamp(20px,3vw,26px)}
+.ps p{margin:0 0 12px;color:var(--dim);font-size:16px}
+.ps ul{margin:8px 0 0;padding:0;list-style:none}
+.ps li{position:relative;padding:7px 0 7px 22px;color:var(--dim);font-size:15.5px;border-bottom:1px solid #121826;opacity:0;transform:translateX(24px);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.ps li:last-child{border:none}.ps li:before{content:"";position:absolute;left:3px;top:15px;width:8px;height:8px;border-radius:2px;background:var(--cc,var(--blue))}
+.ps.in li{opacity:1;transform:none;transition-delay:calc(var(--k)*110ms + 350ms)}
+.ps li b{color:var(--text)}
+.pnav{position:absolute;right:max(10px,calc(50% - 470px));top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px}
+.pnav button{all:unset;cursor:pointer;width:10px;height:10px;border-radius:50%;background:#2b3548;transition:.3s}
+.pnav button:hover{background:var(--dim)}.pnav button.on{background:var(--blue);box-shadow:0 0 12px var(--blue);transform:scale(1.4)}
+.pprog{position:absolute;left:0;right:0;bottom:0;height:3px;background:#121826}.pprog i{display:block;height:100%;width:calc(var(--pr,0)*100%);background:linear-gradient(90deg,var(--blue),var(--green))}
+.phint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);color:var(--dim);font-size:13px;transition:opacity .5s}
+.phint:after{content:"";display:block;width:2px;height:22px;margin:8px auto 0;background:linear-gradient(var(--blue),transparent);animation:ph 1.6s ease-in-out infinite}
+@keyframes ph{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media(min-width:900px) and (min-height:560px){#tl,#tl2,.tlbtn,.tlh{display:none}}
+@media(max-width:899px),(max-height:559px){.pin{display:none}}
+@media(prefers-reduced-motion:reduce){.pin{display:none}#tl,#tl2,.tlbtn,.tlh{display:block!important}.reveal,.reveal[data-a]{opacity:1!important;transform:none!important;transition:none}h2.reveal .w i{transform:none;transition:none}.fx .ecg,.fx .rb{translate:none}}
 </style>
 </head>
 <body>
@@ -471,12 +526,14 @@ body[data-mood="radar"] .mood.radar,body[data-mood="vote"] .mood.vote,body[data-
 <p>Маячок показує графік відключень вашої черги й повітряні тривоги, говорить голосом, коли треба, і чесно каже, коли не впевнений.</p>
 <a class="btn" href="https://github.com/daskr997/Mayachok/releases/latest">Завантажити для Windows</a>
 <a class="btn ghost" href="#what">Що вміє</a>
+<div class="trust">Безкоштовно · Налаштування й адреси лишаються на вашому ПК</div>
 
 <div class="mock">
 <div class="mtop"><b>Сьогодні</b><span class="mchip"><span class="dotw"><i class="ring"></i><i class="d"></i></span><span class="mtxt"><span>Джерела збігаються</span><span>Джерела розходяться</span></span><em>›</em></span><span class="mnext">Завтра →</span></div>
 <div class="hours"><b class="g p" style="--i:0"></b><b class="g p" style="--i:1"></b><b class="g p" style="--i:2"></b><b class="g p" style="--i:3"></b><b class="g p" style="--i:4"></b><b class="g p" style="--i:5"></b><b class="g c" style="--i:6"></b><b class="g" style="--i:7"></b><b class="g" style="--i:8"></b><b class="y" style="--i:9"></b><b class="r" style="--i:10"></b><b class="r" style="--i:11"></b><b class="g ch" style="--i:12"><u></u></b><b class="g" style="--i:13"></b><b class="r" style="--i:14"></b><b class="r" style="--i:15"></b><b class="g" style="--i:16"></b><b class="g" style="--i:17"></b><b class="g" style="--i:18"></b><b class="g" style="--i:19"></b><b class="r" style="--i:20"></b><b class="r" style="--i:21"></b><b class="g" style="--i:22"></b><b class="y" style="--i:23"></b><div class="brk"></div></div>
 <div class="hl"><span>00</span><span>06</span><span>12</span><span>18</span></div>
-<div class="hhint" id="hhint">Натисніть на годину, на Ритм або на Чуйку: усе клікабельне</div>
+<div class="hchips" id="hchips"></div>
+<div class="hhint" id="hhint">Натисніть на годину, підсумок, Ритм або Чуйку: усе клікабельне</div>
 <div class="mfoot" id="hmf" role="button" tabindex="0" aria-expanded="false" aria-label="Показати, як працює Ритм світла"><div class="mini"><svg viewBox="0 0 192 20"><path d="M0.0 10.0 L19.2 10.0 L23.0 10.7 L26.9 10.0 L32.0 10.0 L34.6 9.0 L38.4 14.1 L42.2 7.8 L46.1 10.0 L51.2 10.0 L56.3 11.1 L60.8 10.0 L64.0 10.0 L83.2 10.0 L87.0 10.7 L90.9 10.0 L96.0 10.0 L98.6 9.0 L102.4 14.1 L106.2 7.8 L110.1 10.0 L115.2 10.0 L120.3 11.1 L124.8 10.0 L128.0 10.0 L147.2 10.0 L151.0 10.7 L154.9 10.0 L160.0 10.0 L162.6 9.0 L166.4 14.1 L170.2 7.8 L174.1 10.0 L179.2 10.0 L184.3 11.1 L188.8 10.0 L192.0 10.0" fill="none" stroke="#8d99ad" stroke-width="1.6" stroke-linejoin="round"/></svg></div><span>Надійність графіка: збираємо дані · 2 з 14 днів</span></div>
 <div class="hpn" id="hrp"><div class="hcells" id="hcells"></div><div class="hres" id="hres">Ритм щодня порівнює графік із тим, що справді було.</div></div>
 <div class="chk" id="hck" role="button" tabindex="0" aria-expanded="false" aria-label="Показати швидку перевірку Чуйки"><span class="emb"><i class="gl"></i><i class="wv"></i><svg viewBox="0 0 30 30" fill="none"><circle cx="15" cy="15" r="12" stroke="#1b2230" stroke-width="2"/><circle cx="15" cy="15" r="12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="64 12" transform="rotate(-90 15 15)"/><path d="M16.5 7 10.5 16h4l-1 7 6-9.5h-4z" fill="currentColor"/></svg></span><span class="t"><span>Чуйка: усе гаразд</span><span>Чуйка: джерела розходяться, перевіряю</span></span></div>
@@ -531,7 +588,7 @@ body[data-mood="radar"] .mood.radar,body[data-mood="vote"] .mood.vote,body[data-
 <div class="demo reveal"><div class="dtabs" id="dtabs"><button type="button" data-s="ok" class="on" style="--c:#4cd08a">Усе добре</button><button type="button" data-s="div" style="--c:#f2c14e">Джерела розходяться</button><button type="button" data-s="out" style="--c:#ff6b75">Світла немає</button><button type="button" data-s="alarm" style="--c:#ff6b75">Тривога</button></div>
 <div class="dwin" id="dwin"><div class="dl"><div class="dst"><i></i><span id="dlab">Світло є</span></div><div class="dbig" id="dbig">3:42</div><div class="dsub" id="dsub">до відключення о 20:30</div><div class="dpg"><i id="dpg"></i></div>
 <div class="dchip" id="dchip"><i></i><span id="dchipt">Джерела збігаються</span></div>
-<div class="dh" id="dh"></div><div class="dhint" id="dhint">Натисніть на годину</div></div>
+<div class="dh" id="dh"></div><div class="hchips" id="dchips"></div><div class="dhint" id="dhint">Натисніть на годину</div></div>
 <div class="dr"><div class="dal"><small>Повітряна тривога</small><div class="t" id="dalt">Тихо · Миколаївська обл.</div><div class="dd" id="ddots"><i></i><i></i><i></i><i></i><i class="n"></i></div></div>
 <div class="dck"><span class="emb" id="demb" style="color:#4cd08a"><i class="gl"></i><i class="wv"></i><svg viewBox="0 0 30 30" fill="none" width="30" height="30"><circle cx="15" cy="15" r="12" stroke="#1b2230" stroke-width="2"/><circle cx="15" cy="15" r="12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="64 12" transform="rotate(-90 15 15)"/><path d="M16.5 7 10.5 16h4l-1 7 6-9.5h-4z" fill="currentColor"/></svg></span><span id="dck">Чуйка: усе гаразд</span></div></div></div>
 <div class="rh" id="rh"><div class="rt"><b>Ритм світла</b><div class="rw"><svg viewBox="0 0 96 24" id="rsvg"><path id="rpath" d="" fill="none" stroke="#8d99ad" stroke-width="1.6" stroke-linejoin="round"/></svg></div><span class="rbig" id="rbig"></span></div>
@@ -609,6 +666,7 @@ body[data-mood="radar"] .mood.radar,body[data-mood="vote"] .mood.vote,body[data-
 
 <h2 id="road" class="reveal" data-mood="vote">Шлях і плани</h2>
 <p class="reveal" style="color:var(--dim);margin:-6px 0 14px;max-width:760px">Від першої трей-програми для стрімера до програми, яка сама стежить за своєю чесністю. Натисніть на пункт, щоб розгорнути. Точних дат тут немає навмисно: обіцяти їх чесно не вийде.</p>
+<div class="pin" id="pin" aria-label="Шлях і плани: слайди"><div class="pst"><div class="pbg" id="pbg"></div><div class="pslides" id="pslides"></div><div class="pnav" id="pnav"></div><div class="pprog"><i id="ppb"></i></div><div class="phint" id="phint">Гортайте вниз</div></div></div>
 <button type="button" class="tlbtn reveal" id="tlbtn">Показати ранні версії</button>
 <div class="tl" id="tl">
 <div class="tn old reveal"><i class="dot"></i><button type="button" class="th" aria-expanded="false"><span class="v">1.x–3.x</span><span class="tt">«Stream Guard»: перша трей-програма</span><span class="chip f">Історія</span></button><div class="tb"><p>Програма почалася як маленький помічник для стрімера: показувала графік світла й повітряні тривоги в треї Windows.</p><ul><li>Перша назва: Stream Guard</li><li>З версії 3.5 програма оновлюється сама через GitHub</li></ul></div></div>
@@ -638,6 +696,7 @@ body[data-mood="radar"] .mood.radar,body[data-mood="vote"] .mood.vote,body[data-
 <details><summary>Чи працює на Mac і Linux?</summary><p>Поки тільки Windows.</p></details>
 <details><summary>Як зв'язатися з автором?</summary><p>Через <a href="https://t.me/maychokua">Telegram-канал</a> або розділ Issues на <a href="https://github.com/daskr997/Mayachok">GitHub</a>.</p></details>
 
+<button type="button" class="totop" id="totop" aria-label="Нагору"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 16V4M4 9l6-6 6 6"/></svg></button>
 <footer>Маячок · автор Грибов Владислав Володимирович · <a href="https://t.me/maychokua">Telegram</a> · <a href="https://github.com/daskr997/Mayachok">GitHub</a></footer>
 </div>
 <script>
@@ -661,13 +720,13 @@ alarm:{c:G,ac:R,lab:"Світло є",sub:"до відключення о 20:30"
 var cur="ok",left=S.ok.secs,box=document.getElementById("dwin");if(!box)return;
 var dh=document.getElementById("dh"),hint=document.getElementById("dhint");
 function hhmm(n){n=Math.max(0,n);var h=Math.floor(n/3600),m=Math.floor(n%3600/60),s=n%60;return h>0?h+":"+(m<10?"0":"")+m:m+":"+(s<10?"0":"")+s}
-function build(st){dh.innerHTML="";var str=H[st];for(var i=0;i<24;i++){var b=document.createElement("b");var ch=str[i];if(ch==="y")b.className="y";if(ch==="r")b.className="r";if(i<CUR[st])b.className+=" p";if(i===CUR[st])b.className+=" c";(function(i,ch){b.addEventListener("click",function(){var w={g:"світло є",y:"жовта зона: світло, але скоро відключення",r:"відключення"}[ch];hint.textContent=(i<10?"0":"")+i+":00 · "+w})})(i,ch);dh.appendChild(b)}var br=document.createElement("div");br.className="dbr";dh.appendChild(br)}
+function build(st){dh.innerHTML="";var str=H[st];for(var i=0;i<24;i++){var b=document.createElement("b");var ch=str[i];b.dataset.t=ch;if(ch==="y")b.className="y";if(ch==="r")b.className="r";if(i<CUR[st])b.className+=" p";if(i===CUR[st])b.className+=" c";(function(i,ch){b.addEventListener("click",function(){var w={g:"світло є",y:"жовта зона: світло, але скоро відключення",r:"відключення"}[ch];hint.textContent=(i<10?"0":"")+i+":00 · "+w})})(i,ch);dh.appendChild(b)}var br=document.createElement("div");br.className="dbr";dh.appendChild(br)}
 function set(st){cur=st;var d=S[st];left=d.secs;box.className="dwin "+st;box.style.setProperty("--c",d.c);box.style.setProperty("--ac",d.ac);
 document.getElementById("dlab").textContent=d.lab;document.getElementById("dsub").textContent=d.sub;document.getElementById("dpg").style.setProperty("--p",d.p);document.getElementById("dpg").parentNode.style.setProperty("--c",d.c);
 var chip=document.getElementById("dchip");chip.style.setProperty("--cc",d.chip[1]);document.getElementById("dchipt").textContent=d.chip[0];
 document.getElementById("dalt").textContent=d.al;var dots=document.querySelectorAll("#ddots i");var ds=d.dots.replace(/\s/g,"");for(var i=0;i<5;i++){dots[i].className=ds[i]==="r"?"r":ds[i]==="n"?"n":""}
 document.getElementById("dck").textContent=d.ck;document.getElementById("demb").style.color=d.ckc;document.getElementById("dnote").textContent=d.note;hint.textContent="Натисніть на годину";
-build(st);document.getElementById("dbig").textContent=hhmm(left)}
+build(st);chips(document.getElementById("dchips"),dh);document.getElementById("dbig").textContent=hhmm(left)}
 document.getElementById("dtabs").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;Array.prototype.forEach.call(this.children,function(x){x.classList.remove("on")});b.classList.add("on");set(b.dataset.s)});
 setInterval(function(){left+=S[cur].dir;if(left<0)left=0;document.getElementById("dbig").textContent=hhmm(left)},1000);
 set("ok");
@@ -700,7 +759,7 @@ var mf=document.getElementById("hmf"),rp=document.getElementById("hrp"),hc=docum
 var mt=mf.querySelector("span"),mp=mf.querySelector(".mini path"),tmr=null;
 for(var i=0;i<14;i++)hc.appendChild(document.createElement("i"));
 var PAT=[1,1,1,1,0,1,1,1,1,1,1,1,1,1];
-function rhReset(){clearInterval(tmr);[].forEach.call(hc.children,function(c){c.className=""});mt.textContent="Надійність графіка: збираємо дані · 2 з 14 днів";mt.style.color="";mp.setAttribute("stroke","#8d99ad");hr.textContent="Ритм щодня порівнює графік із тим, що справді було."}
+function rhReset(){clearInterval(tmr);[].forEach.call(hc.children,function(c){c.className=""});mt.textContent="Надійність графіка: збираємо дані · 2 з 14 днів";mt.style.color="";mp.setAttribute("stroke","#8d99ad");mp.style.transform="scaleY(.35)";hr.textContent="Ритм щодня порівнює графік із тим, що справді було."}
 function rhPlay(){rhReset();var k=0;hr.textContent="Збираємо дані: кожен день порівнюємо графік із реальністю…";tmr=setInterval(function(){if(k<14){hc.children[k].className=PAT[k]?"g":"r";k++;mt.textContent="Надійність графіка: збираємо дані · "+k+" з 14 днів"}else{clearInterval(tmr);var bad=PAT.filter(function(v){return!v}).length,pc=Math.round((14-bad)/14*100);mt.textContent="Надійність графіка: "+pc+"% · графік дотримується";mt.style.color="#4cd08a";mp.setAttribute("stroke","#4cd08a");hr.textContent="Один червоний день: графік розійшовся з реальністю. Решта збіглася, тож Ритм каже «Графік дотримується»."}},170)}
 function tog(btn,pn,on,off){var o=!pn.classList.contains("open");pn.classList.toggle("open",o);btn.setAttribute("aria-expanded",o?"true":"false");if(o)on();else off&&off()}
 function key(el){el.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();el.click()}})}
@@ -826,6 +885,73 @@ function road(){tls.forEach(function(t){var r=t.getBoundingClientRect(),p=Math.m
  var best=null,bd=1e9;tn.forEach(function(n){n.classList.remove("act");var r=n.getBoundingClientRect();if(!r.height)return;var d=Math.abs(r.top+r.height/2-innerHeight*.5);if(d<bd&&r.top<innerHeight&&r.bottom>0){bd=d;best=n}});if(best&&bd<innerHeight*.35)best.classList.add("act")}
 function on(){mood();road()}
 addEventListener("scroll",on,{passive:true});addEventListener("resize",on);on();
+})();
+
+function chips(box,hours){
+ if(!box||!hours)return;box.innerHTML="";var n={g:0,y:0,r:0};[].forEach.call(hours.querySelectorAll("b"),function(b){var t=b.dataset.t;if(n[t]!==undefined)n[t]++});
+ var D=[["g","#4cd08a","год світла"],["r","#ff6b75","год без світла"],["y","#f2c14e","год можливо"]];
+ D.forEach(function(d){var b=document.createElement("button");b.type="button";b.style.setProperty("--c",d[1]);b.innerHTML="<i></i>"+n[d[0]]+" "+d[2];
+  b.addEventListener("click",function(){var on=!b.classList.contains("sel");[].forEach.call(box.children,function(x){x.classList.remove("sel")});hours.classList.remove("f-g","f-y","f-r");if(on){b.classList.add("sel");hours.classList.add("f-"+d[0])}});box.appendChild(b)})}
+(function(){
+/* hero: чипи + автоперемикання Ритму */
+var hrs=document.querySelector(".mock .hours");if(!hrs)return;
+[].forEach.call(hrs.querySelectorAll("b"),function(b){b.dataset.t=b.classList.contains("y")?"y":b.classList.contains("r")?"r":"g"});
+chips(document.getElementById("hchips"),hrs);
+var mf=document.getElementById("hmf"),mt=mf.querySelector(":scope > span"),mp=mf.querySelector(".mini path"),sv=mf.querySelector(".mini svg"),rp=document.getElementById("hrp");
+mt.classList.add("sw");mp.style.transformBox="fill-box";mp.style.transformOrigin="center";mp.style.transition="stroke .6s,transform .6s";
+var G="#4cd08a",Y="#f2c14e",R="#ff6b75",N="#8d99ad";
+var ST=[["Надійність графіка: збираємо дані · 2 з 14 днів",N,.35,1],["За 4 дн. графік змінювався 1 раз",N,.5,1],["Попередньо · Графік дотримується · 93%",G,.9,1],["Графік дотримується · 93%",G,1,1],["Графік іноді міняється · 78%",Y,1.5,1.5],["Графік часто міняється · 48%",R,2.2,2.1],["Пауза: немає свіжих даних",N,.35,1]];
+var i=0,t=null;
+function show(k){var s=ST[k];mt.classList.add("out");setTimeout(function(){mt.textContent=s[0];mt.style.color=s[1]===N?"":s[1];mt.classList.remove("out")},300);mp.setAttribute("stroke",s[1]);mp.style.transform="scaleY("+s[2]+")";sv.style.animationDuration=(2.4/s[3])+"s"}
+function tick(){if(rp.classList.contains("open"))return;i=(i+1)%ST.length;show(i)}
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches){t=setInterval(tick,3200)}
+window.__heroRhythmResume=function(){i=0;show(0)};
+mf.addEventListener("click",function(){if(!rp.classList.contains("open")){setTimeout(function(){i=-1},0)}});
+})();
+(function(){
+var b=document.getElementById("totop");if(!b)return;
+addEventListener("scroll",function(){b.classList.toggle("on",scrollY>700)},{passive:true});
+b.addEventListener("click",function(){scrollTo({top:0,behavior:"smooth"})});
+})();
+
+(function(){
+/* ===== вліт: автопризначення анімацій ===== */
+var reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+document.querySelectorAll(".grid,.how,.feat,.diff,.facts,.two,.who").forEach(function(g){[].forEach.call(g.children,function(c,i){if(c.classList.contains("reveal")&&!c.dataset.a){c.dataset.a=["l","","r"][i%3]||""}})});
+document.querySelectorAll(".demo,.pil,.sim,.win,.mock").forEach(function(e){if(e.classList.contains("reveal"))e.dataset.a="f"});
+document.querySelectorAll(".fact").forEach(function(e,i){e.dataset.a="z"});
+document.querySelectorAll("h2.reveal").forEach(function(h){if(h.dataset.split)return;h.dataset.split=1;var w=h.textContent.trim().split(/\s+/);h.innerHTML=w.map(function(x,i){return '<span class="w"><i style="--wi:'+i+'">'+x+'</i></span>'}).join(" ");h.classList.add("words")});
+/* паралакс фону */
+var ticking=false;addEventListener("scroll",function(){if(ticking)return;ticking=true;requestAnimationFrame(function(){document.documentElement.style.setProperty("--sy",scrollY);ticking=false})},{passive:true});
+})();
+(function(){
+/* ===== слайди дорожньої карти ===== */
+var pin=document.getElementById("pin");if(!pin)return;
+var nodes=[].slice.call(document.querySelectorAll(".tn"));if(!nodes.length)return;
+function info(n){var c=n.querySelector(".chip");return{v:n.querySelector(".v").textContent,t:n.querySelector(".tt").textContent,cc:c.className.replace("chip","").trim(),ct:c.textContent,p:(n.querySelector(".tb p")||{}).textContent||"",li:[].map.call(n.querySelectorAll(".tb li"),function(l){return l.textContent})}}
+var COL={d:"#4cd08a",n:"#5aa2ff",x:"#f2c14e",f:"#8d99ad"};
+var all=nodes.map(info),old=all.filter(function(a){return nodes[all.indexOf(a)].classList.contains("old")}),rest=all.filter(function(a){return!nodes[all.indexOf(a)].classList.contains("old")});
+var slides=[];
+if(old.length)slides.push({v:"Початок",t:"Від «Stream Guard» до «Маячка»",cc:"f",ct:"Історія",p:"Версії 1.x–5.x: від маленької трей-програми для стрімера до бета-тесту, який зібрав список проблем для 6.0.",li:old.map(function(o){return o.v+": "+o.t})});
+rest.forEach(function(r){slides.push(r)});
+var box=document.getElementById("pslides"),nav=document.getElementById("pnav"),bg=document.getElementById("pbg"),pb=document.getElementById("ppb"),hint=document.getElementById("phint");
+slides.forEach(function(sl,i){var d=document.createElement("div");d.className="ps";d.style.setProperty("--cc",COL[sl.cc]||COL.f);
+ d.innerHTML='<div><span class="pv">'+sl.v+'</span><span class="pc">'+sl.ct+'</span></div><h3>'+sl.t+'</h3>'+(sl.p?'<p>'+sl.p+'</p>':'')+(sl.li.length?'<ul>'+sl.li.map(function(x,k){return '<li style="--k:'+k+'">'+x+'</li>'}).join("")+'</ul>':'');box.appendChild(d);
+ var b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Слайд "+(i+1)+": "+sl.v);b.addEventListener("click",function(){go(i)});nav.appendChild(b)});
+var N=slides.length,step=.7;
+function size(){pin.style.height=((N-1)*step*100+100)+"vh"}size();
+function top(){return pin.getBoundingClientRect().top+scrollY}
+function go(i){scrollTo({top:top()+i*step*innerHeight+2,behavior:"smooth"})}
+var cur=-1;
+function upd(){var r=pin.getBoundingClientRect(),vh=innerHeight,total=r.height-vh,p=Math.min(1,Math.max(0,-r.top/total));
+ pb.parentNode.style.setProperty("--pr",p.toFixed(3));pb.parentNode.style.opacity=(r.top<vh&&r.bottom>0)?1:0;
+ var i=Math.min(N-1,Math.max(0,Math.round(p*(N-1))));if(r.top>vh*.4)i=0;
+ hint.style.opacity=(p<.04)?1:0;
+ if(i===cur)return;cur=i;
+ [].forEach.call(box.children,function(c,k){c.classList.toggle("in",k===i);c.classList.toggle("out",k<i)});
+ [].forEach.call(nav.children,function(c,k){c.classList.toggle("on",k===i)});
+ bg.style.opacity=0;setTimeout(function(){bg.textContent=slides[i].v==="Початок"?"1–5":slides[i].v;bg.style.opacity=1},220)}
+addEventListener("scroll",upd,{passive:true});addEventListener("resize",function(){size();upd()});upd();
 })();
 </script>
 </body>
