@@ -380,13 +380,88 @@ h2.reveal.on:after{width:64px}
 .tlbtn:hover{color:var(--text);border-color:var(--blue)}
 .tlh{margin:22px 0 10px;color:var(--dim);font-size:13px;letter-spacing:.1em;text-transform:uppercase}
 @media(prefers-reduced-motion:reduce){.tl:before{transform:none;transition:none}.pcol,.slog div,.tl.all .tn.old{animation:none}.frow .fd:after{animation:none}}
+
+/* ритм: стани */
+.rh .rs{margin-top:10px;font-size:15px;color:var(--text);transition:color .5s;min-height:1.5em}
+.rh .rmeta{margin-top:10px;color:var(--dim);font-size:13.5px}.rh .rmeta em{font-style:normal}
+.rconf{display:inline-flex;gap:3px;vertical-align:middle;margin:0 6px}.rconf i{width:16px;height:5px;border-radius:3px;background:#1b2230;transition:background .4s}.rconf i.on{background:var(--c,var(--green))}
+.rctl{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px;color:var(--dim);font-size:14px}
+.rctl input{flex:1;min-width:160px;accent-color:#5aa2ff}
+.rsc{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.rsc button.on{color:var(--text);border-color:var(--blue);background:rgba(90,162,255,.08)}
+.rnote{margin:12px 0 0;padding-top:10px;border-top:1px solid #121826;color:var(--dim);font-size:14px}
+.rh .rq{display:none}
+/* сітки без дірок */
+.diff{grid-template-columns:repeat(3,1fr)}
+.feat{grid-template-columns:repeat(2,1fr)}
+@media(max-width:860px){.diff{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.diff,.feat{grid-template-columns:1fr}.how{grid-template-columns:1fr}}
+/* ticker */
+.tick{overflow:hidden;margin:18px auto 0;max-width:600px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.tk{display:inline-flex;gap:26px;white-space:nowrap;color:var(--dim);font-size:13px;animation:tkr 28s linear infinite;padding-left:26px}
+.tk span:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);margin-right:10px;vertical-align:middle}
+@keyframes tkr{to{transform:translateX(-50%)}}
+/* глосарій */
+.gf{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.gf button{font:inherit;font-size:14px;color:var(--dim);background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer;transition:.25s}
+.gf button:hover{color:var(--text);border-color:#2b3548}
+.gf button.on{color:var(--text);border-color:var(--blue);background:rgba(90,162,255,.08);box-shadow:0 0 18px -8px var(--blue)}
+.gg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:start}
+@media(max-width:900px){.gg{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){.gg{grid-template-columns:1fr}}
+.gc{all:unset;box-sizing:border-box;display:block;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;transition:border-color .3s,transform .3s;animation:pin .45s both;animation-delay:calc(var(--i,0)*35ms)}
+.gc:hover{border-color:#2b3548;transform:translateY(-3px)}.gc:focus-visible{outline:2px solid var(--blue)}
+.gc small{display:block;font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;margin-bottom:6px}
+.gc h3{margin:0;font-size:16.5px;color:var(--text)}
+.gc .gs{margin:6px 0 0;color:var(--dim);font-size:14px}
+.gc .gb{max-height:0;overflow:hidden;opacity:0;transition:max-height .5s cubic-bezier(.2,.7,.2,1),opacity .4s}
+.gc.open .gb{max-height:420px;opacity:1}.gc.open{border-color:var(--cc,var(--blue))}
+.gc .gb div{margin-top:10px;font-size:14px;color:var(--dim)}.gc .gb b{display:block;color:var(--text);font-size:12px;letter-spacing:.07em;text-transform:uppercase;margin-bottom:2px;font-weight:600}
+.gc[data-c="Світло"]{--cc:#5aa2ff}.gc[data-c="Світло"] small{color:#5aa2ff}
+.gc[data-c="Тривоги"]{--cc:#ff6b75}.gc[data-c="Тривоги"] small{color:#ff6b75}
+.gc[data-c="Чесність"]{--cc:#4cd08a}.gc[data-c="Чесність"] small{color:#4cd08a}
+.gc[data-c="Довіра"]{--cc:#f2c14e}.gc[data-c="Довіра"] small{color:#f2c14e}
+.gc[data-c="Вигляд"]{--cc:#b08cff}.gc[data-c="Вигляд"] small{color:#b08cff}
+/* фонові настрої */
+.mood{position:absolute;inset:0;opacity:0;transition:opacity 1s;pointer-events:none}
+body[data-mood="radar"] .mood.radar,body[data-mood="vote"] .mood.vote,body[data-mood="mon"] .mood.mon{opacity:1}
+.radar i{position:absolute;left:50%;top:50%;border:1px solid rgba(90,162,255,.35);border-radius:50%;transform:translate(-50%,-50%);width:260px;height:260px;animation:rd 6s ease-out infinite}
+.radar i:nth-child(2){animation-delay:2s}.radar i:nth-child(3){animation-delay:4s}
+@keyframes rd{0%{width:60px;height:60px;opacity:.9}100%{width:900px;height:900px;opacity:0}}
+.radar b{position:absolute;left:50%;top:50%;width:760px;height:760px;margin:-380px 0 0 -380px;border-radius:50%;background:conic-gradient(from 0deg,rgba(90,162,255,.22),transparent 28%);animation:sw 7s linear infinite;-webkit-mask-image:radial-gradient(circle,#000 20%,transparent 70%);mask-image:radial-gradient(circle,#000 20%,transparent 70%)}
+@keyframes sw{to{transform:rotate(360deg)}}
+.vote i{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--green);box-shadow:0 0 14px rgba(76,208,138,.7);animation:vt 7s ease-in-out infinite}
+.vote i:nth-child(1){left:8%;top:18%}.vote i:nth-child(2){left:90%;top:26%;animation-delay:.5s}.vote i:nth-child(3){left:12%;top:72%;animation-delay:1s}.vote i:nth-child(4){left:86%;top:76%;animation-delay:1.5s}.vote i:nth-child(5){left:50%;top:8%;animation-delay:2s;background:var(--yellow);box-shadow:0 0 14px rgba(242,193,78,.7)}
+@keyframes vt{0%,100%{transform:translate(0,0);opacity:.35}50%{transform:translate(calc((50vw - 100%)*var(--dx,0)),0);opacity:.9}}
+.vote i{--dx:0}
+.vote b{position:absolute;left:50%;top:50%;width:140px;height:140px;margin:-70px 0 0 -70px;border-radius:50%;border:1px solid rgba(76,208,138,.35);animation:vb 3.5s ease-out infinite}
+@keyframes vb{0%{transform:scale(.4);opacity:.8}100%{transform:scale(3);opacity:0}}
+.mon{background:radial-gradient(circle,rgba(76,208,138,.55) 1.3px,transparent 1.8px) 0 0/28px 28px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 50%,transparent);mask-image:linear-gradient(90deg,transparent,#000 50%,transparent);-webkit-mask-size:40% 100%;mask-size:40% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;animation:mn 6s linear infinite}
+@keyframes mn{from{-webkit-mask-position:-40% 0;mask-position:-40% 0}to{-webkit-mask-position:140% 0;mask-position:140% 0}}
+/* дорожня карта: виліт при скролі */
+.tn.reveal{opacity:0;transform:translateX(var(--fx,-70px)) scale(.97);transition:opacity .7s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.tn.reveal.on{opacity:1;transform:none}
+.tl:before{transform:none}.tl.on:before{transform:none}
+.tl:after{content:"";position:absolute;left:11px;top:6px;width:2px;height:calc(var(--pp,0)*(100% - 12px));background:linear-gradient(var(--green),var(--blue));border-radius:2px;box-shadow:0 0 10px rgba(90,162,255,.6)}
+.tl:before{background:#1b2230}
+.tn.act button.th{border-color:var(--blue);box-shadow:0 0 22px -8px var(--blue)}
+@media(max-width:640px){.tn .tt{font-size:14.5px}.tn .v{min-width:48px;font-size:14.5px}.tn button.th{flex-wrap:wrap;gap:6px 10px}.tn .chip{order:3}.tl{padding-left:28px}.tn .dot{left:-26px}.rcells{gap:3px}.mock{padding:16px 14px}.dwin{gap:16px}.slog{min-height:180px}.dtabs button,.ptabs button{padding:7px 12px;font-size:13.5px}.rbig{font-size:22px}}
+@media(prefers-reduced-motion:reduce){.mood,.radar i,.radar b,.vote i,.vote b,.mon,.tk{animation:none}.tn.reveal{opacity:1;transform:none;transition:none}}
+
+.who{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch}.who .wl{align-self:center}
+@media(max-width:700px){.who{grid-template-columns:1fr}.wl{height:30px;width:3px;margin:0 auto;flex-direction:column}}
+.wc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.wc h3{margin:12px 0 6px;font-size:17px}.wc p{margin:0;color:var(--dim);font-size:15px}
+.wa{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:#06101f;background:linear-gradient(135deg,var(--blue),var(--green))}
+.wa.c{background:#16202e;color:var(--blue);border:1px solid #1f3a63}
+.wl{display:flex;gap:6px;align-items:center}.wl i{width:8px;height:8px;border-radius:50%;background:var(--blue);animation:wd 1.6s ease-in-out infinite}.wl i:nth-child(2){animation-delay:.25s}.wl i:nth-child(3){animation-delay:.5s}
+@keyframes wd{0%,100%{opacity:.2;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
 </style>
 </head>
 <body>
 <div class="sp" id="sp"></div>
 <div class="tint" id="tint"><i class="tb on"></i><i class="tg"></i><i class="ty"></i></div>
 <canvas id="trail"></canvas>
-<div class="fx"><svg class="ecg" viewBox="0 0 1800 140"><path d="M0.0 70.0 L180.0 70.0 L216.0 81.3 L252.0 70.0 L300.0 70.0 L324.0 54.2 L360.0 133.0 L396.0 35.3 L432.0 70.0 L480.0 70.0 L528.0 87.6 L570.0 70.0 L600.0 70.0 L780.0 70.0 L816.0 81.3 L852.0 70.0 L900.0 70.0 L924.0 54.2 L960.0 133.0 L996.0 35.3 L1032.0 70.0 L1080.0 70.0 L1128.0 87.6 L1170.0 70.0 L1200.0 70.0 L1380.0 70.0 L1416.0 81.3 L1452.0 70.0 L1500.0 70.0 L1524.0 54.2 L1560.0 133.0 L1596.0 35.3 L1632.0 70.0 L1680.0 70.0 L1728.0 87.6 L1770.0 70.0 L1800.0 70.0" fill="none" stroke="#5aa2ff" stroke-width="2" stroke-linejoin="round"/></svg><svg class="ecg e2" viewBox="0 0 1800 140"><path d="M0.0 70.0 L180.0 70.0 L216.0 81.3 L252.0 70.0 L300.0 70.0 L324.0 54.2 L360.0 133.0 L396.0 35.3 L432.0 70.0 L480.0 70.0 L528.0 87.6 L570.0 70.0 L600.0 70.0 L780.0 70.0 L816.0 81.3 L852.0 70.0 L900.0 70.0 L924.0 54.2 L960.0 133.0 L996.0 35.3 L1032.0 70.0 L1080.0 70.0 L1128.0 87.6 L1170.0 70.0 L1200.0 70.0 L1380.0 70.0 L1416.0 81.3 L1452.0 70.0 L1500.0 70.0 L1524.0 54.2 L1560.0 133.0 L1596.0 35.3 L1632.0 70.0 L1680.0 70.0 L1728.0 87.6 L1770.0 70.0 L1800.0 70.0" fill="none" stroke="#4cd08a" stroke-width="2" stroke-linejoin="round"/></svg><div class="rb"><i style="--h:20;--d:0.0"></i><i style="--h:57;--d:1.1"></i><i style="--h:33;--d:2.2"></i><i style="--h:70;--d:3.3"></i><i style="--h:46;--d:0.2"></i><i style="--h:22;--d:1.3"></i><i style="--h:59;--d:2.4"></i><i style="--h:35;--d:3.5"></i><i style="--h:72;--d:0.4"></i><i style="--h:48;--d:1.5"></i><i style="--h:24;--d:2.6"></i><i style="--h:61;--d:3.7"></i><i style="--h:37;--d:0.6"></i><i style="--h:74;--d:1.7"></i><i style="--h:50;--d:2.8"></i><i style="--h:26;--d:3.9"></i><i style="--h:63;--d:0.8"></i><i style="--h:39;--d:1.9"></i><i style="--h:76;--d:3.0"></i><i style="--h:52;--d:4.1"></i><i style="--h:28;--d:1.0"></i><i style="--h:65;--d:2.1"></i><i style="--h:41;--d:3.2"></i><i style="--h:78;--d:0.1"></i><i style="--h:54;--d:1.2"></i><i style="--h:30;--d:2.3"></i><i style="--h:67;--d:3.4"></i><i style="--h:43;--d:0.3"></i><i style="--h:80;--d:1.4"></i><i style="--h:56;--d:2.5"></i><i style="--h:32;--d:3.6"></i><i style="--h:69;--d:0.5"></i><i style="--h:45;--d:1.6"></i><i style="--h:21;--d:2.7"></i><i style="--h:58;--d:3.8"></i><i style="--h:34;--d:0.7"></i></div></div>
+<div class="fx"><div class="mood radar"><i></i><i></i><i></i><b></b></div><div class="mood vote"><i></i><i></i><i></i><i></i><i></i><b></b></div><div class="mood mon"></div><svg class="ecg" viewBox="0 0 1800 140"><path d="M0.0 70.0 L180.0 70.0 L216.0 81.3 L252.0 70.0 L300.0 70.0 L324.0 54.2 L360.0 133.0 L396.0 35.3 L432.0 70.0 L480.0 70.0 L528.0 87.6 L570.0 70.0 L600.0 70.0 L780.0 70.0 L816.0 81.3 L852.0 70.0 L900.0 70.0 L924.0 54.2 L960.0 133.0 L996.0 35.3 L1032.0 70.0 L1080.0 70.0 L1128.0 87.6 L1170.0 70.0 L1200.0 70.0 L1380.0 70.0 L1416.0 81.3 L1452.0 70.0 L1500.0 70.0 L1524.0 54.2 L1560.0 133.0 L1596.0 35.3 L1632.0 70.0 L1680.0 70.0 L1728.0 87.6 L1770.0 70.0 L1800.0 70.0" fill="none" stroke="#5aa2ff" stroke-width="2" stroke-linejoin="round"/></svg><svg class="ecg e2" viewBox="0 0 1800 140"><path d="M0.0 70.0 L180.0 70.0 L216.0 81.3 L252.0 70.0 L300.0 70.0 L324.0 54.2 L360.0 133.0 L396.0 35.3 L432.0 70.0 L480.0 70.0 L528.0 87.6 L570.0 70.0 L600.0 70.0 L780.0 70.0 L816.0 81.3 L852.0 70.0 L900.0 70.0 L924.0 54.2 L960.0 133.0 L996.0 35.3 L1032.0 70.0 L1080.0 70.0 L1128.0 87.6 L1170.0 70.0 L1200.0 70.0 L1380.0 70.0 L1416.0 81.3 L1452.0 70.0 L1500.0 70.0 L1524.0 54.2 L1560.0 133.0 L1596.0 35.3 L1632.0 70.0 L1680.0 70.0 L1728.0 87.6 L1770.0 70.0 L1800.0 70.0" fill="none" stroke="#4cd08a" stroke-width="2" stroke-linejoin="round"/></svg><div class="rb"><i style="--h:20;--d:0.0"></i><i style="--h:57;--d:1.1"></i><i style="--h:33;--d:2.2"></i><i style="--h:70;--d:3.3"></i><i style="--h:46;--d:0.2"></i><i style="--h:22;--d:1.3"></i><i style="--h:59;--d:2.4"></i><i style="--h:35;--d:3.5"></i><i style="--h:72;--d:0.4"></i><i style="--h:48;--d:1.5"></i><i style="--h:24;--d:2.6"></i><i style="--h:61;--d:3.7"></i><i style="--h:37;--d:0.6"></i><i style="--h:74;--d:1.7"></i><i style="--h:50;--d:2.8"></i><i style="--h:26;--d:3.9"></i><i style="--h:63;--d:0.8"></i><i style="--h:39;--d:1.9"></i><i style="--h:76;--d:3.0"></i><i style="--h:52;--d:4.1"></i><i style="--h:28;--d:1.0"></i><i style="--h:65;--d:2.1"></i><i style="--h:41;--d:3.2"></i><i style="--h:78;--d:0.1"></i><i style="--h:54;--d:1.2"></i><i style="--h:30;--d:2.3"></i><i style="--h:67;--d:3.4"></i><i style="--h:43;--d:0.3"></i><i style="--h:80;--d:1.4"></i><i style="--h:56;--d:2.5"></i><i style="--h:32;--d:3.6"></i><i style="--h:69;--d:0.5"></i><i style="--h:45;--d:1.6"></i><i style="--h:21;--d:2.7"></i><i style="--h:58;--d:3.8"></i><i style="--h:34;--d:0.7"></i></div></div>
 <div class="wrap">
 <nav><div class="brand"><img src="logo.png" alt="" width="34" height="34"><b>Маячок</b><span>для України</span></div><a href="#faq">Питання</a></nav>
 
@@ -408,6 +483,7 @@ h2.reveal.on:after{width:64px}
 <div class="hpn" id="hcp"><ul class="hrows" id="hrows"></ul></div>
 <div class="plate"><span>Повітряна тривога</span><span>твоя область</span></div>
 </div>
+<div class="tick" aria-hidden="true"><div class="tk"><span>0 вигаданих відсотків</span><span>5 джерел тривог</span><span>2 джерела графіка</span><span>Вартовий слухає пульс</span><span>800+ автотестів</span><span>Безкоштовно</span><span>0 вигаданих відсотків</span><span>5 джерел тривог</span><span>2 джерела графіка</span><span>Вартовий слухає пульс</span><span>800+ автотестів</span><span>Безкоштовно</span></div></div>
 <div class="cap">Так живе Маячок: шкала доби, чип стає жовтим, коли два джерела графіка розходяться, Чуйка дихає й стежить</div>
 </section>
 
@@ -458,21 +534,26 @@ h2.reveal.on:after{width:64px}
 <div class="dh" id="dh"></div><div class="dhint" id="dhint">Натисніть на годину</div></div>
 <div class="dr"><div class="dal"><small>Повітряна тривога</small><div class="t" id="dalt">Тихо · Миколаївська обл.</div><div class="dd" id="ddots"><i></i><i></i><i></i><i></i><i class="n"></i></div></div>
 <div class="dck"><span class="emb" id="demb" style="color:#4cd08a"><i class="gl"></i><i class="wv"></i><svg viewBox="0 0 30 30" fill="none" width="30" height="30"><circle cx="15" cy="15" r="12" stroke="#1b2230" stroke-width="2"/><circle cx="15" cy="15" r="12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="64 12" transform="rotate(-90 15 15)"/><path d="M16.5 7 10.5 16h4l-1 7 6-9.5h-4z" fill="currentColor"/></svg></span><span id="dck">Чуйка: усе гаразд</span></div></div></div>
-<div class="rh" id="rh"><div class="rt"><b>Ритм світла</b><div class="rw"><svg viewBox="0 0 96 24"><path id="rpath" d="" fill="none" stroke="#8d99ad" stroke-width="1.6" stroke-linejoin="round"/></svg></div><span class="rs" id="rs">Надійність графіка: збираємо дані · 0 з 14 днів</span><span class="rbig" id="rbig"></span></div>
+<div class="rh" id="rh"><div class="rt"><b>Ритм світла</b><div class="rw"><svg viewBox="0 0 96 24" id="rsvg"><path id="rpath" d="" fill="none" stroke="#8d99ad" stroke-width="1.6" stroke-linejoin="round"/></svg></div><span class="rbig" id="rbig"></span></div>
+<div class="rs" id="rs"></div>
 <div class="rcells" id="rcells"></div>
-<div class="rq"><span>Тихе запитання: «Було світло з 14:00 до 16:30?»</span><button type="button" class="yes" data-a="1">Так, було</button><button type="button" class="no" data-a="0">Ні, не було</button><button type="button" data-a="2">День без відповіді</button><button type="button" data-a="r">Спочатку</button></div></div>
+<div class="rmeta"><span>Впевненість: <span class="rconf" id="rconf"><i></i><i></i><i></i></span> <em id="rconft"></em></span></div>
+<div class="rctl"><label for="rrange">Днів даних: <b id="rdays">2</b> з 14</label><input type="range" id="rrange" min="0" max="14" value="2" aria-label="Скільки днів даних зібрано"></div>
+<div class="rsc" id="rsc"><button type="button" data-k="ok" class="on">Графік збігається</button><button type="button" data-k="some">Оператор іноді міняє</button><button type="button" data-k="often">Оператор часто міняє</button><button type="button" data-k="pause">Пауза: даних немає</button></div>
+<p class="rnote" id="rnote"></p></div>
 <p class="dnote" id="dnote">Це макет, а не живі дані: він показує, як програма поводиться в різних ситуаціях.</p></div>
 
-<h2 id="diff" class="reveal">Чим Маячок інший</h2>
+<h2 id="diff" class="reveal" data-mood="vote">Чим Маячок інший</h2>
 <p class="reveal" style="color:var(--dim);margin:-6px 0 18px;max-width:760px">Звичайна програма про світло просто показує те, що їй дали, і вигляд має впевнений завжди. Маячок будували навпаки: спершу чесність, потім красиво.</p>
 <div class="diff">
 <div class="card g reveal"><h3>Каже, коли не впевнений</h3><p>Джерела розходяться, дані застарілі, графік ще не перевірений: усе це видно на екрані, а не ховається за зеленою галочкою.</p></div>
 <div class="card b reveal"><h3>Не вірить одному джерелу</h3><p>Графік звіряється із сайтом оператора. Тривогу «голосують» п'ять джерел, кожне зважене довірою, а довірене джерело може підняти її одразу.</p></div>
 <div class="card y reveal"><h3>Стежить за собою</h3><p>Вартовий слухає пульс кожної функції, Чуйка+ вирішує, що робити, а «клітки» не дають одному збою зупинити решту.</p></div>
 <div class="card g reveal"><h3>Не заважає</h3><p>У грі й на стрімі плашка не з'являється, тривогу озвучує голос. Сповіщення йдуть по одному, а тривога завжди першою.</p></div>
+<div class="card y reveal"><h3>Чесно про межі</h3><p>Маячок не обіцяє 100%: дані беруться зі сторонніх джерел і можуть запізнюватися. У питаннях безпеки орієнтуйтеся на сирени й офіційні додатки.</p></div>
 <div class="card b reveal"><h3>Прозорість</h3><p>Є вікно «Що бачить розробник»: видно, що саме піде в звіті, і це можна вимкнути.</p></div>
 </div>
-<h2 id="why" class="reveal">Навіщо Ритм, Чуйка і Вартовий</h2>
+<h2 id="why" class="reveal" data-mood="radar">Навіщо Ритм, Чуйка і Вартовий</h2>
 <div class="pil reveal"><div class="ptabs" id="ptabs"><button type="button" data-p="r" class="on">Ритм світла</button><button type="button" data-p="c">Чуйка</button><button type="button" data-p="v">Вартовий</button></div>
 <div class="pcols" id="pcols"></div><p class="pwhy" id="pwhy"></p></div>
 
@@ -487,11 +568,16 @@ h2.reveal.on:after{width:64px}
 <div class="card y reveal"><div class="vis"><div class="bc"><i style="--h:35;--k:0"></i><i style="--h:60;--k:1"></i><i style="--h:25;--k:2"></i><i style="--h:80;--k:3"></i><i style="--h:55;--k:4"></i><i style="--h:90;--k:5"></i><i style="--h:45;--k:6"></i></div></div>
 <h3>Підсумки</h3><p class="lead">Усе, що Маячок бачив за тиждень чи місяць: скільки було тривог і відключень. Лише справжні записи, нічого «на око».</p></div>
 </div>
-<h2 id="watch" class="reveal">Вартовий і Чуйка+: програма стежить за собою</h2>
+<h2 id="watch" class="reveal" data-mood="mon">Вартовий і Чуйка+: програма стежить за собою</h2>
 <p class="reveal" style="color:var(--dim);margin:-6px 0 18px;max-width:780px">Кожна функція Маячка регулярно подає «пульс». Вартовий його слухає. Якщо пульс зникає, Чуйка+ не панікує, а діє сходинками: спершу чекає, потім перезапускає лише цей блок, а якщо не допомогло, діє залежно від того, наскільки блок важливий. Зламайте щось нижче й подивіться.</p>
 <div class="sim reveal"><div class="simg"><div id="frows"></div><div class="slog" id="slog" aria-live="polite"><div><b>00:00</b>Усі функції подають пульс.</div></div></div>
 <div class="sbar"><span class="emb" id="semb" style="color:#4cd08a"><i class="gl"></i><i class="wv"></i><svg viewBox="0 0 30 30" fill="none" width="30" height="30"><circle cx="15" cy="15" r="12" stroke="#1b2230" stroke-width="2"/><circle cx="15" cy="15" r="12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="64 12" transform="rotate(-90 15 15)"/><path d="M16.5 7 10.5 16h4l-1 7 6-9.5h-4z" fill="currentColor"/></svg></span><span id="sv">Чуйка: усе гаразд</span><button type="button" id="sreset" style="margin-left:auto">Скинути</button></div>
 <p class="dnote">Це макет: у програмі пороги довші (хвилини, а не секунди). Критичні блоки (тривоги й графік) Маячок ніколи не вимикає сам, він лише повідомляє автора. Відкат до попередньої версії й «Вахтер Плюс» ще в роботі, див. «Шлях і плани».</p></div>
+
+<h2 id="gloss" class="reveal" data-mood="radar">Що до чого: докладно</h2>
+<p class="reveal" style="color:var(--dim);margin:-6px 0 14px;max-width:780px">Усе, що є в Маячку, і навіщо воно. Оберіть розділ, а потім натисніть на картку.</p>
+<div class="gf reveal" id="gf"></div>
+<div class="gg" id="gg"></div>
 
 <div class="facts reveal">
 <div class="fact"><b data-n="5">5</b><span>джерел повітряних тривог</span></div>
@@ -521,7 +607,7 @@ h2.reveal.on:after{width:64px}
 <p class="reveal" style="color:var(--dim);margin:-6px 0 14px">Гортайте вбік: найважливіше з версії 6.1.</p>
 <div class="news reveal"><div class="nc" style="--c:#4cd08a"><div class="nv">6.1.15</div><div class="ni"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path class="a1" d="M23 5 L33 20 H27 L36 32 H10 L19 20 H13 Z"/><path d="M23 32 V41"/><circle class="a2" cx="23" cy="5" r="2.2" fill="currentColor"/></svg></div><h3>Святковий настрій</h3><p>Ялинка під кнопкою «Режим» і ніжний сніг. Під час тривоги гасне лише гірлянда, решта лишається.</p></div><div class="nc" style="--c:#5aa2ff"><div class="nv">6.1.13</div><div class="ni"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="6" y="8" width="34" height="9" rx="4.5"/><rect class="a1" x="6" y="23" width="34" height="9" rx="4.5"/><path class="a2" d="M12 39 H34"/></svg></div><h3>Сповіщення по одному</h3><p>Плашки більше не налазять одна на одну. Тривога завжди йде першою, а звук і голос лунають разом із плашкою.</p></div><div class="nc" style="--c:#f2c14e"><div class="nv">6.1.12</div><div class="ni"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 36 H40"/><rect class="a1" x="9" y="22" width="5" height="14" rx="1.5"/><rect class="a1" x="19" y="14" width="5" height="22" rx="1.5" style="animation-delay:.3s"/><rect class="a1" x="29" y="8" width="5" height="28" rx="1.5" style="animation-delay:.6s"/></svg></div><h3>Підсумок під шкалою доби</h3><p>Скільки годин зі світлом, без світла й «можливо». Натисніть пункт, і відповідні клітинки підсвітяться.</p></div><div class="nc" style="--c:#5aa2ff"><div class="nv">6.1.10</div><div class="ni"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path class="a3" d="M23 4 C28 12 31 16 31 20 A8 8 0 0 1 15 20 C15 16 18 12 23 4Z"/><ellipse class="a2" cx="23" cy="38" rx="12" ry="3.5"/></svg></div><h3>Нова анімація води</h3><p>На вкладці «Вода» крапля падає, а від неї розходяться кола.</p></div><div class="nc" style="--c:#4cd08a"><div class="nv">6.1.6</div><div class="ni"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M23 5 L38 11 V23 C38 32 31 38 23 41 C15 38 8 32 8 23 V11Z"/><path class="a2" d="M16 23 L21 28 L31 17"/></svg></div><h3>Вартовий</h3><p>Програма стежить за пульсом своїх функцій і чесно показує, яка з них мовчить.</p></div><div class="nc" style="--c:#f2c14e"><div class="nv">6.1.11</div><div class="ni"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="7" y="12" width="32" height="24" rx="5"/><path class="a2" d="M14 24 H20 L23 18 L27 30 L30 24 H33"/></svg></div><h3>Чуйка пам'ятає, чому закрилась</h3><p>Вихід із меню, перезапуск, оновлення чи вимкнення Windows: причина записується з кодом.</p></div></div>
 
-<h2 id="road" class="reveal">Шлях і плани</h2>
+<h2 id="road" class="reveal" data-mood="vote">Шлях і плани</h2>
 <p class="reveal" style="color:var(--dim);margin:-6px 0 14px;max-width:760px">Від першої трей-програми для стрімера до програми, яка сама стежить за своєю чесністю. Натисніть на пункт, щоб розгорнути. Точних дат тут немає навмисно: обіцяти їх чесно не вийде.</p>
 <button type="button" class="tlbtn reveal" id="tlbtn">Показати ранні версії</button>
 <div class="tl" id="tl">
@@ -535,10 +621,16 @@ h2.reveal.on:after{width:64px}
 <div class="tl" id="tl2">
 <div class="tn nx reveal"><i class="dot"></i><button type="button" class="th" aria-expanded="false"><span class="v">6.2</span><span class="tt">«Самолікування»</span><span class="chip x">Наступне</span></button><div class="tb"><p>Мета: щоб кожна обіцянка про «програма стежить за собою» справді виконувалась. Спершу доробляємо логіку, потім нові красиві блоки.</p><ul><li>Вартовий слухає пульс усіх функцій, а не лише чотирьох</li><li>Чуйка+ з рівнями дій і реальним відкатом до попередньої версії, якщо нова поводиться підозріло</li><li>«Вахтер Плюс»: другий, зовнішній страж, який стежить за Вартовим</li><li>Довідник кодів помилок: кожен збій має свій код і зрозуміле пояснення</li><li>Чесне «немає зв’язку» з сервером тривог чи графіка: свій голос і свій код</li><li>Теми та майстер першого запуску («Швидке» або «Докладно»)</li></ul></div></div>
 <div class="tn nx reveal"><i class="dot"></i><button type="button" class="th" aria-expanded="false"><span class="v">Погода</span><span class="tt">Розумна погода в головному вікні</span><span class="chip x">У плані</span></button><div class="tb"><p>Невеликий блок із анімацією за реальною погодою: сонце, хмари, дощ, сніг, вітер, туман, паморозь. Без інтернету ефектів немає, а під час тривоги вони гаснуть.</p></div></div>
-<div class="tn ft reveal"><i class="dot"></i><button type="button" class="th" aria-expanded="false"><span class="v">7.0</span><span class="tt">3D-карта й повна погода</span><span class="chip f">Задум</span></button><div class="tb"><p>Справжні контури областей (не плитки), плавне обертання на 360°, висування області з тривогою. Погоду можна буде вимкнути або показувати лише для обраних областей.</p></div></div>
+<div class="tn ft reveal"><i class="dot"></i><button type="button" class="th" aria-expanded="false"><span class="v">7.0</span><span class="tt">3D-карта й повна погода</span><span class="chip f">Задум</span></button><div class="tb"><p>Карта тривог по областях: справжні контури (не плитки), плавне обертання на 360°, висування області з тривогою. Доступ до потрібних для цього даних уже є, тож будемо вбудовувати карту. Погоду можна буде вимкнути або показувати лише для обраних областей.</p></div></div>
 <div class="tn ft reveal"><i class="dot"></i><button type="button" class="th" aria-expanded="false"><span class="v">Віджети</span><span class="tt">Віджет на робочому столі</span><span class="chip f">Задум</span></button><div class="tb"><p>Невелике вікно, яке можна перетягнути: світло, тривога й погода на вибір, клік відкриває Маячок або Чуйку. Робимо після того, як логіка самолікування стане стабільною.</p></div></div>
 <div class="tn ft reveal"><i class="dot"></i><button type="button" class="th" aria-expanded="false"><span class="v">Далі</span><span class="tt">Інші системи й відгуки</span><span class="chip f">Задум</span></button><div class="tb"><p>Linux, macOS, Android — коли Windows-версія стане по-справжньому спокійною. Також плануємо розділ відгуків лише від тих, хто користується програмою.</p></div></div>
 </div>
+
+<h2 id="who" class="reveal" data-mood="radar">Хто це робить</h2>
+<div class="who reveal"><div class="wc"><div class="wa">В</div><h3>Владислав Грибов</h3><p>Ідеї, рішення, характер програми. Сам користується Маячком і перевіряє його на справжніх відключеннях і тривогах. Не програміст, і чесно про це каже.</p></div>
+<div class="wl" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="wc"><div class="wa c"><svg viewBox="0 0 30 30" width="26" height="26" fill="none"><path d="M16.5 7 10.5 16h4l-1 7 6-9.5h-4z" fill="currentColor"/></svg></div><h3>Claude, ШІ від Anthropic</h3><p>Пише код, тести й перевірки за рішеннями Владислава. Тому в програмі 800+ автотестів і чесні підписи: що не перевірено, те так і названо.</p></div></div>
+<p class="reveal" style="color:var(--dim);margin:14px 0 0;max-width:760px">Мозок і рішення належать людині, руки для коду ми ділимо з ШІ. Ми не ховаємо цього, бо вся програма про чесність.</p>
 
 <h2 id="faq" class="reveal">Питання</h2>
 <details><summary>Для яких міст працює?</summary><p>Для Миколаєва й інших областей України: ви обираєте своє місто та чергу, до п'яти місць одночасно. Для частини міст є лише одне джерело графіка, і тоді звіряти нема з чим: програма про це чесно пише.</p></details>
@@ -598,24 +690,7 @@ addEventListener("pointermove",function(e){var dx=e.clientX-lx,dy=e.clientY-ly;i
 function fr(now){cx.clearRect(0,0,innerWidth,innerHeight);P=P.filter(function(p){return now-p.t<900});P.forEach(function(p){var k=(now-p.t)/900;cx.beginPath();cx.arc(p.x,p.y,4+k*22,0,6.283);cx.strokeStyle="rgba("+p.c+","+(0.5*(1-k)).toFixed(3)+")";cx.lineWidth=1.4;cx.stroke()});if(P.length)requestAnimationFrame(fr);else run=false}
 })();
 
-(function(){
-var rh=document.getElementById("rh");if(!rh)return;
-var cells=document.getElementById("rcells"),rs=document.getElementById("rs"),rb=document.getElementById("rbig"),pa=document.getElementById("rpath");
-var days=[];
-for(var i=0;i<14;i++){cells.appendChild(document.createElement("i"))}
-function line(amp,col){var d="M0 12",x=0;for(var k=0;k<3;k++){var o=k*32;d+=" L"+(o+8)+" 12 L"+(o+10)+" "+(12-0.5*amp)+" L"+(o+13)+" 12 L"+(o+16)+" 12 L"+(o+18)+" "+(12-1.5*amp)+" L"+(o+21)+" "+(12+4*amp)+" L"+(o+24)+" "+(12-4*amp)+" L"+(o+27)+" 12 L"+(o+32)+" 12"}pa.setAttribute("d",d);pa.setAttribute("stroke",col)}
-function draw(){
- var n=days.length,bad=days.filter(function(v){return v===0}).length;
- for(var i=0;i<14;i++){cells.children[i].className=i<n?(days[i]?"g":"r"):""}
- if(n<14){rs.textContent="Надійність графіка: збираємо дані · "+n+" з 14 днів";rs.style.color="";rb.textContent="";line(0.35,"#8d99ad");return}
- var pc=Math.round((14-bad)/14*100),col,t;
- if(pc>=85){col="#4cd08a";t="графік тримається"}else if(pc>=60){col="#f2c14e";t="графік іноді підводить"}else{col="#ff6b75";t="графіку не варто вірити"}
- rs.textContent="Надійність графіка за 14 днів: "+t;rs.style.color=col;rb.textContent=pc+"%";rb.style.color=col;line(pc>=85?0.5:pc>=60?1:1.8,col)}
-rh.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var a=b.dataset.a;
- if(a==="r"){days=[];draw();return}
- if(days.length>=14)return;days.push(a==="0"?0:1);draw()});
-draw();
-})();
+
 
 (function(){
 /* hero */
@@ -624,9 +699,9 @@ document.querySelectorAll(".mock .hours b").forEach(function(b,i){b.addEventList
 var mf=document.getElementById("hmf"),rp=document.getElementById("hrp"),hc=document.getElementById("hcells"),hr=document.getElementById("hres");
 var mt=mf.querySelector("span"),mp=mf.querySelector(".mini path"),tmr=null;
 for(var i=0;i<14;i++)hc.appendChild(document.createElement("i"));
-var PAT=[1,1,1,1,0,1,1,1,1,1,0,1,1,1];
+var PAT=[1,1,1,1,0,1,1,1,1,1,1,1,1,1];
 function rhReset(){clearInterval(tmr);[].forEach.call(hc.children,function(c){c.className=""});mt.textContent="Надійність графіка: збираємо дані · 2 з 14 днів";mt.style.color="";mp.setAttribute("stroke","#8d99ad");hr.textContent="Ритм щодня порівнює графік із тим, що справді було."}
-function rhPlay(){rhReset();var k=0;hr.textContent="Збираємо дані: кожен день порівнюємо графік із реальністю…";tmr=setInterval(function(){if(k<14){hc.children[k].className=PAT[k]?"g":"r";k++;mt.textContent="Надійність графіка: збираємо дані · "+k+" з 14 днів"}else{clearInterval(tmr);var bad=PAT.filter(function(v){return!v}).length,pc=Math.round((14-bad)/14*100);mt.textContent="Надійність графіка: "+pc+"% · графік тримається";mt.style.color="#4cd08a";mp.setAttribute("stroke","#4cd08a");hr.textContent="Два червоні дні: графік розійшовся з реальністю. Решта збіглася, тож Ритм каже «тримається»."}},170)}
+function rhPlay(){rhReset();var k=0;hr.textContent="Збираємо дані: кожен день порівнюємо графік із реальністю…";tmr=setInterval(function(){if(k<14){hc.children[k].className=PAT[k]?"g":"r";k++;mt.textContent="Надійність графіка: збираємо дані · "+k+" з 14 днів"}else{clearInterval(tmr);var bad=PAT.filter(function(v){return!v}).length,pc=Math.round((14-bad)/14*100);mt.textContent="Надійність графіка: "+pc+"% · графік дотримується";mt.style.color="#4cd08a";mp.setAttribute("stroke","#4cd08a");hr.textContent="Один червоний день: графік розійшовся з реальністю. Решта збіглася, тож Ритм каже «Графік дотримується»."}},170)}
 function tog(btn,pn,on,off){var o=!pn.classList.contains("open");pn.classList.toggle("open",o);btn.setAttribute("aria-expanded",o?"true":"false");if(o)on();else off&&off()}
 function key(el){el.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();el.click()}})}
 mf.addEventListener("click",function(){tog(mf,rp,rhPlay,rhReset)});key(mf);
@@ -675,6 +750,82 @@ var tb=document.getElementById("tlbtn"),tl=document.getElementById("tl");
 if(tb)tb.addEventListener("click",function(){var o=tl.classList.toggle("all");tb.textContent=o?"Сховати ранні версії":"Показати ранні версії"});
 var io2=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add("on");io2.unobserve(x.target)}})},{threshold:.1});
 document.querySelectorAll(".tl").forEach(function(t){io2.observe(t)});
+})();
+
+(function(){
+/* ритм: стани за реальною логікою програми */
+var rh=document.getElementById("rh");if(!rh)return;
+var cells=document.getElementById("rcells"),rs=document.getElementById("rs"),rb=document.getElementById("rbig"),pa=document.getElementById("rpath"),sv=document.getElementById("rsvg");
+var rr=document.getElementById("rrange"),rd=document.getElementById("rdays"),conf=document.getElementById("rconf"),ct=document.getElementById("rconft"),nt=document.getElementById("rnote"),sc=document.getElementById("rsc");
+var K="ok",NEED=14,FACT=3,PRE=5,RATE={ok:0,some:.3,often:.7},PCT={ok:96,some:78,often:48};
+var CT=["мало даних","дуже мало днів","середня: ще мало днів","висока"];
+for(var i=0;i<14;i++)cells.appendChild(document.createElement("i"));
+function line(amp,sp,col){var d="M0 12";for(var k=0;k<3;k++){var o=k*32;d+=" L"+(o+8)+" 12 L"+(o+10)+" "+(12-.5*amp)+" L"+(o+13)+" 12 L"+(o+16)+" 12 L"+(o+18)+" "+(12-1.5*amp)+" L"+(o+21)+" "+(12+5*amp)+" L"+(o+24)+" "+(12-5*amp)+" L"+(o+27)+" 12 L"+(o+32)+" 12"}pa.setAttribute("d",d);pa.setAttribute("stroke",col);sv.style.animationDuration=(2.4/sp)+"s"}
+function draw(){
+ var d=+rr.value,pause=K==="pause";rd.textContent=d;
+ var miss=K==="some"?4:K==="often"?2:0;
+ for(var i=0;i<14;i++){var c="";if(i<d)c=(miss&&(i%miss===miss-1))?"r":"g";cells.children[i].className=pause?"":c}
+ var stage=d>=NEED?3:d>=PRE?2:d>=FACT?1:0,col="#8d99ad",big="",txt,note;
+ if(pause){txt="Пауза: немає свіжих даних";note="Коли дані зараз ненадійні, Ритм нічого не оцінює й ніколи не червонить через погані дані.";line(.2,.6,col)}
+ else if(stage===0){txt="Збираємо дані: "+d+" з "+NEED+" днів";note="Менше 3 повних діб: жодної цифри, тільки чесне «збираємо дані».";line(.2,.6,col)}
+ else if(stage===1){var ch=Math.round(d*RATE[K]);txt="За "+d+" дн. графік "+(ch?"змінювався "+ch+" раз":"не змінювався");note="Від 3 діб: лише факти про зміни графіка, але ще без відсотка.";line(.35,.8,col)}
+ else{var p=PCT[K],g=p>=90?"Графік дотримується":p>=70?"Графік іноді міняється":"Графік часто міняється";col=p>=80?"#4cd08a":p>=60?"#f2c14e":"#ff6b75";big=p+"%";txt=(stage===2?"Попередньо · ":"")+g;
+  note=stage===2?"Від 5 діб показується відсоток, але чесно з позначкою «Попередньо».":"Від 14 діб позначка «Попередньо» зникає: це повна оцінка.";line(p>=80?.45:p>=60?.75:1,p>=80?1:p>=60?1.5:2.1,col)}
+ rs.textContent=txt;rs.style.color=col==="#8d99ad"?"":col;rb.textContent=big;rb.style.color=col;
+ var n=pause?0:(stage===0?0:stage===1?1:stage===2?2:3);[].forEach.call(conf.children,function(x,i){x.className=i<n?"on":"";x.style.setProperty("--c",col)});ct.textContent=pause?"оцінки немає":CT[stage];nt.textContent=note;
+ sc.querySelectorAll("button").forEach(function(b){b.classList.toggle("on",b.dataset.k===K)})}
+rr.addEventListener("input",draw);
+sc.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;K=b.dataset.k;if(K!=="pause"&&+rr.value<14&&b.dataset.k!=="pause"&&+rr.value<5){}draw()});
+draw();
+})();
+(function(){
+/* глосарій */
+var G=[
+["Світло","Графік вашої черги","Години відключень, жовті зони й відлік до події.","Щоб знати, коли світло зникне й коли повернеться, не відкриваючи сайтів.","Бере розклад оператора для вашої черги й малює шкалу доби з 24 годин.","Головний екран."],
+["Світло","Пошук черги за адресою","Знаходить чергу за вулицею.","Щоб не гадати, яка черга ваша. Для Миколаївобленерго, ДТЕК (Дніпро, Одеса) і ЗТОЕ, або вибір черги вручну.","Порядок слів не важливий, дужки на кшталт «(Таромське)» не заважають, а при помилці в назві програма підказує схожі вулиці.","Налаштування місця."],
+["Світло","Два джерела графіка","Копія графіка звіряється із сайтом оператора.","Щоб не вірити одному джерелу.","Якщо джерела розходяться, чип жовтіє, а під годинами з'являється жовта скобка. Програма не вгадує, а каже про це.","Чип над шкалою й панель «Звідки цей графік»."],
+["Світло","Ритм світла","Оцінка того, чи тримається графік.","Щоб знати, наскільки графіку можна вірити.","Щодня порівнює, яким графік був спершу й яким став. Поки даних мало, чесно пише «збираємо дані», без вигаданих відсотків.","Рядок під шкалою й вікно «Ритм»."],
+["Світло","Підсумок під шкалою","Скільки годин зі світлом, без світла й «можливо».","Щоб одним поглядом бачити, який вийшов день.","Рахує за графіком. Натисніть пункт, і відповідні клітинки підсвітяться.","Під шкалою доби."],
+["Світло","Тихі запитання","Після відключення програма може спитати: «Було світло?»","Щоб Ритм рахував по правді, а не лише за графіком.","Ваші відповіді йдуть у «Підсумки» й «Ритм». Програма чесно пояснює, чому запитання з'явилось чи ні.","Невелика плашка після відключення."],
+["Тривоги","П'ять джерел тривог","Тривогу «голосують» п'ять джерел.","Щоб одне помилкове джерело не підняло хибну тривогу чи не промовчало.","Кожне джерело зважене довірою. Якщо довірене джерело каже «тривога», вона лунає одразу, ніщо її не затримує.","Рядок «Повітряна тривога» й крапки джерел."],
+["Тривоги","Голос, звук і черга сповіщень","Окрема гучність, голос і нові фрази про повернення світла.","Щоб почути головне, навіть коли ви не дивитесь на екран.","Сповіщення йдуть по одному й не налазять, а тривога завжди першою. Звук і голос лунають разом із плашкою.","Налаштування звуку."],
+["Тривоги","Режими «Стрім», «Гра», «Сон», «Робота»","Плашка не заважає, а тривогу озвучують.","Щоб програма не згортала гру й не ламала трансляцію.","У грі на весь екран плашки немає, а тривогу озвучують голос і звук. Також є «Тихо на 1 годину».","Меню в треї."],
+["Чесність","Чуйка","Стежить за джерелами й самою програмою.","Щоб програма була чесною не лише тоді, коли все добре.","Простими словами каже, що саме не так і чи можна зараз вірити тому, що ви бачите.","Смуга внизу головного вікна."],
+["Чесність","Швидка перевірка","Один клік: що працює, а що ні.","Щоб за секунди зрозуміти, чи все гаразд.","Перевіряє джерела, свіжість графіка, місце на диску й звук. Не вважає джерело мовчущим, якщо воно відповідає у фонових опитуваннях.","Кнопка в Чуйці."],
+["Чесність","Вартовий","Слухає пульс кожної функції.","Щоб тихий збій не лишився непоміченим.","Кожна функція регулярно подає пульс. Якщо він зникає, Вартовий чесно показує, яка саме мовчить.","Працює у фоні, видно в Чуйці."],
+["Чесність","Чуйка+","Вирішує, що робити зі збоєм.","Щоб програма не панікувала й не ігнорувала проблему.","Діє сходинками: почекати, перезапустити лише цей блок або повідомити автора.","Працює у фоні, видно в Чуйці."],
+["Чесність","«Клітки» ізоляції","Блоки живуть окремо.","Щоб збій одного блока не зупинив решту.","Тривоги, графік, годинник і Вартовий працюють у власних «клітках». Критичні блоки (тривоги й графік) сам Маячок не вимикає.","Працює у фоні."],
+["Чесність","Чорна скринька","Запис того, що сталося.","Щоб розуміти причину збою, а не гадати.","Чуйка записує, чому минулий сеанс закрився (вихід із меню, перезапуск, оновлення чи вимкнення Windows), а також збої рівня системи.","Журнал і звіти."],
+["Чесність","Захист від «тихої порожнечі»","Дивний порожній графік не показується.","Щоб порожній чи зламаний розклад не виглядав як «світло буде завжди».","Лишається останній справжній графік, а програма чесно каже, що оновлення не було.","Головний екран."],
+["Довіра","«Що бачить розробник»","Вікно з усім, що піде в звіті.","Щоб ви самі бачили, що надсилається.","Показує приклад звіту, а також те, чого не надсилається ніколи. Звіти можна вимкнути одним перемикачем.","Налаштування."],
+["Довіра","Перевірка оновлень","Оновлення прямо з вікна програми.","Щоб ви ставили лише те, що випустив автор.","Контроль SHA-256 перевіряє, що файли саме ті. Після оновлення 10 хвилин суворого нагляду, а історія версій у вікні «Що нового».","Вікно «Оновлення»."],
+["Довіра","Безпечні налаштування","Файли налаштувань пишуться з резервною копією.","Щоб після збою живлення нічого не зламалося.","Запис безпечний, є версія схеми для майбутніх оновлень, а також перевірка годинника ПК.","Працює у фоні."],
+["Довіра","Рубильник терміновості","Екстрений вимикач для автора.","Щоб у разі серйозної помилки можна було швидко зупинити шкоду.","Автор може віддалено вимкнути некритичний блок, показати повідомлення без звуку чи вимагати підписане оновлення. Критичне вимкнути не можна.","Банер угорі, який закривається одним кліком."],
+["Вигляд","Святковий настрій","Ялинка, гірлянда й легкий сніг на головному екрані.","Щоб програма мала настрій.","Під час тривоги гасне лише гірлянда, а ялинка й сніг залишаються. На інших вкладках і вікнах ефектів немає.","Налаштування, режим «Святковий»."],
+["Вигляд","Дизайн «Мінімал»","Спокійний вигляд без зайвого.","Щоб важливе читалось одразу.","Темна тема, чіткі кільця й плашки, плавні анімації, які не відволікають.","Скрізь."]
+];
+var gf=document.getElementById("gf"),gg=document.getElementById("gg");if(!gf)return;
+var CATS=["Усе","Світло","Тривоги","Чесність","Довіра","Вигляд"],cur="Усе";
+CATS.forEach(function(c){var b=document.createElement("button");b.type="button";b.textContent=c==="Чесність"?"Чесність і стабільність":c;b.dataset.c=c;if(c==="Усе")b.className="on";gf.appendChild(b)});
+function render(){gg.innerHTML="";var n=0;G.forEach(function(g){if(cur!=="Усе"&&g[0]!==cur)return;var a=document.createElement("button");a.type="button";a.className="gc";a.dataset.c=g[0];a.style.setProperty("--i",n++);a.setAttribute("aria-expanded","false");
+ a.innerHTML='<small>'+g[0]+'</small><h3>'+g[1]+'</h3><p class="gs">'+g[2]+'</p><div class="gb"><div><b>Навіщо</b>'+g[3]+'</div><div><b>Як працює</b>'+g[4]+'</div><div><b>Де побачити</b>'+g[5]+'</div></div>';
+ a.addEventListener("click",function(){var o=!a.classList.contains("open");a.classList.toggle("open",o);a.setAttribute("aria-expanded",o?"true":"false")});gg.appendChild(a)})}
+gf.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;[].forEach.call(gf.children,function(x){x.classList.remove("on")});b.classList.add("on");cur=b.dataset.c;render()});
+render();
+})();
+(function(){
+/* настрій фону за розділом + дорожня карта на скролі */
+var hs=[].slice.call(document.querySelectorAll("[data-mood]"));
+function mood(){var y=innerHeight*.5,m="base";hs.forEach(function(h){if(h.getBoundingClientRect().top<y)m=h.dataset.mood});
+ var last=document.getElementById("faq");if(last&&last.getBoundingClientRect().top<y)m="base";
+ var sec=document.getElementById("all");if(sec&&sec.getBoundingClientRect().top<y&&sec.getBoundingClientRect().top>-600&&!hs.some(function(h){return h.getBoundingClientRect().top<y&&h.getBoundingClientRect().top>sec.getBoundingClientRect().top}))m="base";
+ if(document.body.dataset.mood!==m)document.body.dataset.mood=m}
+var tn=[].slice.call(document.querySelectorAll(".tn"));tn.forEach(function(n,i){n.style.setProperty("--fx",(i%2?"70px":"-70px"))});
+var tls=[].slice.call(document.querySelectorAll(".tl"));
+function road(){tls.forEach(function(t){var r=t.getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight*.6-r.top)/r.height));t.style.setProperty("--pp",p.toFixed(3))});
+ var best=null,bd=1e9;tn.forEach(function(n){n.classList.remove("act");var r=n.getBoundingClientRect();if(!r.height)return;var d=Math.abs(r.top+r.height/2-innerHeight*.5);if(d<bd&&r.top<innerHeight&&r.bottom>0){bd=d;best=n}});if(best&&bd<innerHeight*.35)best.classList.add("act")}
+function on(){mood();road()}
+addEventListener("scroll",on,{passive:true});addEventListener("resize",on);on();
 })();
 </script>
 </body>
