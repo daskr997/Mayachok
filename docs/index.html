@@ -33,7 +33,7 @@ h2{font-size:30px;margin:70px 0 24px}
 .note b{color:var(--text)}
 details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px}
 summary{cursor:pointer;font-weight:600}details p{color:var(--dim);margin:10px 0 0}
-footer{border-top:1px solid var(--line);margin-top:80px;padding:30px 0 50px;color:var(--dim);font-size:14.5px;text-align:center}
+.thx{max-width:560px;margin:0 auto 18px;line-height:1.55}.thx a{color:var(--blue,#5aa2ff)}footer{border-top:1px solid var(--line);margin-top:80px;padding:30px 0 50px;color:var(--dim);font-size:14.5px;text-align:center}
 
 body:before{content:"";position:fixed;inset:-20% -10% auto -10%;height:70vh;background:radial-gradient(40% 50% at 30% 30%,rgba(90,162,255,.16),transparent 70%),radial-gradient(35% 45% at 75% 20%,rgba(242,193,78,.10),transparent 70%);z-index:-1;animation:drift 18s ease-in-out infinite alternate}
 @keyframes drift{to{transform:translate(40px,30px) scale(1.08)}}
@@ -554,7 +554,8 @@ html,body{overflow-x:clip}
 .bhint:after{content:"";display:block;width:2px;height:22px;margin:8px auto 0;background:linear-gradient(var(--blue),transparent);animation:ph 1.6s ease-in-out infinite}
 .bbar{position:absolute;left:0;right:0;bottom:0;height:3px;background:#121826}.bbar i{display:block;height:100%;width:calc(var(--p,0)*100%);background:linear-gradient(90deg,#5aa2ff,#4cd08a)}
 @media(max-width:700px){.bsc{height:330vh}}
-@media(prefers-reduced-motion:reduce){.bsc{display:none}}
+/* вступ рухається лише від вашої прокрутки, тому його лишаємо й за «менше анімацій»: тільки пульсації й мерехтіння завмирають */
+@media(prefers-reduced-motion:reduce){.bhint:after{animation:none}}
 
 /* ===== дорожня карта-стежка ===== */
 .pin,#tl,#tl2,.tlbtn,.tlh{display:none!important}
@@ -593,38 +594,6 @@ html,body{overflow-x:clip}
 .rd h5{margin:0 0 8px;font-size:15px;color:var(--text)}.rd p{margin:0 0 8px}.rd ul{margin:0;padding-left:18px}.rd li{margin:4px 0}
 .rsep{position:absolute;z-index:1;transform:translate(-50%,-50%);background:#0b1019;border:1px solid #26324c;color:var(--dim);font-size:11px;letter-spacing:.2em;text-transform:uppercase;padding:5px 12px;border-radius:999px;white-space:nowrap}
 @media(prefers-reduced-motion:reduce){.rn{opacity:1;transform:translate(-50%,-50%)}.rn.in{animation:none}.rme,.k-now .rc:after{animation:none}}
-
-/* ===== концепт: прелоадер, рейка розділів, курсор, бігова стрічка, тихий режим ===== */
-#pre{position:fixed;inset:0;z-index:99;background:#070a10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .8s .1s,visibility .8s .1s}
-#pre.gone{opacity:0;visibility:hidden}
-.prl{width:46px;height:46px;border-radius:50%;background:#1b2230;position:relative;animation:prl 1.5s ease-out forwards}
-.prl i{position:absolute;inset:-30px;border-radius:50%;border:2px solid rgba(76,208,138,0);animation:plr 1.5s ease-out forwards}
-@keyframes prl{0%{background:#1b2230;box-shadow:none}55%{background:#4cd08a;box-shadow:0 0 50px 12px rgba(76,208,138,.55)}100%{background:#4cd08a;box-shadow:0 0 70px 18px rgba(76,208,138,.4)}}
-@keyframes plr{0%,40%{border-color:rgba(76,208,138,0);transform:scale(.6)}70%{border-color:rgba(76,208,138,.5)}100%{border-color:rgba(76,208,138,0);transform:scale(1.8)}}
-.prt{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
-#rail{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:14px;opacity:0;transition:opacity .5s}
-#rail.on{opacity:1}
-#rail a{position:relative;display:block;width:10px;height:10px;border-radius:50%;background:#2a3346;transition:all .35s}
-#rail a:hover{background:#5aa2ff}
-#rail a.cur{background:var(--bc,#4cd08a);box-shadow:0 0 14px var(--bc,#4cd08a);transform:scale(1.5)}
-#rail a span{position:absolute;right:22px;top:50%;transform:translateY(-50%) translateX(8px);white-space:nowrap;font-size:12px;color:var(--text);background:#0e1420;border:1px solid #1e2638;padding:5px 10px;border-radius:8px;opacity:0;pointer-events:none;transition:all .25s}
-#rail a:hover span,#rail a.cur span{opacity:1;transform:translateY(-50%)}
-#rail a:not(:hover).cur span{opacity:0}
-.chn{display:block;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
-#cur{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:1.5px solid rgba(90,162,255,.55);z-index:98;pointer-events:none;opacity:0;transition:width .25s,height .25s,margin .25s,background .25s,border-color .25s,opacity .3s}
-#cur.on{opacity:1}#cur.big{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(90,162,255,.12);border-color:rgba(90,162,255,.9)}
-.mq{overflow:hidden;margin:26px 0;border-block:1px solid #151b29;padding:12px 0;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
-.mqi{display:flex;gap:46px;width:max-content;animation:mq 34s linear infinite;color:var(--dim);font-size:14px;letter-spacing:.08em;text-transform:uppercase}
-.mqi span:after{content:"✦";margin-left:46px;color:#2a3d5a}
-@keyframes mq{to{transform:translateX(-50%)}}
-#calm{position:fixed;left:16px;bottom:16px;z-index:60;background:#0e1420;color:var(--dim);border:1px solid #1e2638;border-radius:999px;padding:8px 14px;font:inherit;font-size:12px;cursor:pointer;transition:all .25s}
-#calm:hover{color:var(--text);border-color:#5aa2ff}
-html.calm #calm{color:#4cd08a;border-color:#4cd08a}
-html.calm #pre,html.calm #cur,html.calm .bsc{display:none!important}
-html.calm .mqi{animation:none}
-html.calm .reveal{opacity:1!important;transform:none!important;translate:none!important}
-@media(max-width:900px){#rail,#cur{display:none}}
-@media(pointer:coarse){#cur{display:none}}
 </style>
 </head>
 <body>
@@ -635,9 +604,6 @@ html.calm .reveal{opacity:1!important;transform:none!important;translate:none!im
 <div class="wrap">
 <nav><div class="brand"><img src="logo.png" alt="" width="34" height="34"><b>Маячок</b><span>для України</span></div><a href="#faq">Питання</a></nav>
 
-<div id="pre" aria-hidden="true"><div class="prl"><i></i></div><div class="prt">Перевіряю світло…</div></div>
-<div id="rail" aria-label="Розділи"></div><div id="cur" aria-hidden="true"></div>
-<button id="calm" type="button" aria-pressed="false" title="Вимкнути ефекти">Тихий режим</button>
 <section class="bsc" id="bsc" aria-label="Маячок: вступ"><div class="bst"><canvas id="bcv" aria-hidden="true"></canvas>
 <div class="bcap"><div class="bc1 on"><div class="bk">Маячок</div><div class="bh">Тихо стежить<br>за світлом</div></div><div class="bc2"><div class="bk">Уся країна</div><div class="bh">Працюю по всій<br>Україні</div></div><div class="bc3"><div class="bk">Ваше місто</div><div class="bh">Будь-яке місто,<br>будь-яка область</div></div><div class="bc4"><div class="bk">Тривога</div><div class="bh">Скажу одразу,<br>без метушні</div></div><div class="bc5"><div class="bk">Світло є</div><div class="bh">І чесно скажу,<br>коли не впевнений</div></div></div>
 <div class="bhint" id="bhint">Гортайте вниз</div><div class="bbar"><i id="bbar"></i></div></div></section>
@@ -648,7 +614,6 @@ html.calm .reveal{opacity:1!important;transform:none!important;translate:none!im
 <a class="btn" href="https://github.com/daskr997/Mayachok/releases/latest">Завантажити для Windows</a>
 <a class="btn ghost" href="#what">Що вміє</a>
 <div class="trust">Безкоштовно · Налаштування й адреси лишаються на вашому ПК</div>
-<div class="mq" aria-hidden="true"><div class="mqi"><span>Без реклами</span><span>Без реєстрації</span><span>Дані лишаються на ПК</span><span>Тривога за секунди</span><span>Ритм світла</span><span>Чуйка</span><span>Вартовий</span><span>Миколаїв</span></div></div>
 
 <div class="mock">
 <div class="mtop"><b>Сьогодні</b><span class="mchip"><span class="dotw"><i class="ring"></i><i class="d"></i></span><span class="mtxt"><span>Джерела збігаються</span><span>Джерела розходяться</span></span><em>›</em></span><span class="mnext">Завтра →</span></div>
@@ -689,7 +654,7 @@ html.calm .reveal{opacity:1!important;transform:none!important;translate:none!im
 <li style="--k:3"><b>Два джерела графіка</b> звіряються; розбіжність видно скобкою й панеллю «Звідки цей графік»</li>
 <li style="--k:4"><b>Ритм світла</b>: чи тримається графік, без вигаданих відсотків</li></ul></div>
 <div class="card r reveal"><h3>Тривоги</h3><ul>
-<li style="--k:0"><b>П'ять джерел</b> повітряних тривог, голоси зважені довірою до кожного</li>
+<li style="--k:0"><b>Шість джерел</b> повітряних тривог, голоси зважені довірою до кожного</li>
 <li style="--k:1"><b>Голос і звук</b>, окрема гучність тривоги, нові фрази про повернення світла</li>
 <li style="--k:2"><b>Не псує гру й стрім</b>: озвучує, але не згортає вікно на весь екран</li>
 <li style="--k:3"><b>Режими</b> «Стрім», «Гра», «Сон», «Робота» і «Тихо на 1 годину» з трею</li>
@@ -714,7 +679,7 @@ html.calm .reveal{opacity:1!important;transform:none!important;translate:none!im
 <div class="dwin" id="dwin"><div class="dl"><div class="dst"><i></i><span id="dlab">Світло є</span></div><div class="dbig" id="dbig">3:42</div><div class="dsub" id="dsub">до відключення о 20:30</div><div class="dpg"><i id="dpg"></i></div>
 <div class="dchip" id="dchip"><i></i><span id="dchipt">Джерела збігаються</span></div>
 <div class="dh" id="dh"></div><div class="hchips" id="dchips"></div><div class="dhint" id="dhint">Натисніть на годину</div></div>
-<div class="dr"><div class="dal"><small>Повітряна тривога</small><div class="t" id="dalt">Тихо · Миколаївська обл.</div><div class="dd" id="ddots"><i></i><i></i><i></i><i></i><i class="n"></i></div></div>
+<div class="dr"><div class="dal"><small>Повітряна тривога</small><div class="t" id="dalt">Тихо · Миколаївська обл.</div><div class="dd" id="ddots"><i></i><i></i><i></i><i></i><i></i><i class="n"></i></div></div>
 <div class="dck"><span class="emb" id="demb" style="color:#4cd08a"><i class="gl"></i><i class="wv"></i><svg viewBox="0 0 30 30" fill="none" width="30" height="30"><circle cx="15" cy="15" r="12" stroke="#1b2230" stroke-width="2"/><circle cx="15" cy="15" r="12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="64 12" transform="rotate(-90 15 15)"/><path d="M16.5 7 10.5 16h4l-1 7 6-9.5h-4z" fill="currentColor"/></svg></span><span id="dck">Чуйка: усе гаразд</span></div></div></div>
 <div class="rh" id="rh"><div class="rt"><b>Ритм світла</b><div class="rw"><svg viewBox="0 0 96 24" id="rsvg"><path id="rpath" d="" fill="none" stroke="#8d99ad" stroke-width="1.6" stroke-linejoin="round"/></svg></div><span class="rbig" id="rbig"></span></div>
 <div class="rs" id="rs"></div>
@@ -729,7 +694,7 @@ html.calm .reveal{opacity:1!important;transform:none!important;translate:none!im
 <p class="reveal" style="color:var(--dim);margin:-6px 0 18px;max-width:760px">Звичайна програма про світло просто показує те, що їй дали, і вигляд має впевнений завжди. Маячок будували навпаки: спершу чесність, потім красиво.</p>
 <div class="diff">
 <div class="card g reveal"><h3>Каже, коли не впевнений</h3><p>Джерела розходяться, дані застарілі, графік ще не перевірений: усе це видно на екрані, а не ховається за зеленою галочкою.</p></div>
-<div class="card b reveal"><h3>Не вірить одному джерелу</h3><p>Графік звіряється із сайтом оператора. Тривогу «голосують» п'ять джерел, кожне зважене довірою, а довірене джерело може підняти її одразу.</p></div>
+<div class="card b reveal"><h3>Не вірить одному джерелу</h3><p>Графік звіряється із сайтом оператора. Тривогу «голосують» шість джерел, кожне зважене довірою, а довірене джерело може підняти її одразу.</p></div>
 <div class="card y reveal"><h3>Стежить за собою</h3><p>Вартовий слухає пульс кожної функції, Чуйка+ вирішує, що робити, а «клітки» не дають одному збою зупинити решту.</p></div>
 <div class="card g reveal"><h3>Не заважає</h3><p>У грі й на стрімі плашка не з'являється, тривогу озвучує голос. Сповіщення йдуть по одному, а тривога завжди першою.</p></div>
 <div class="card y reveal"><h3>Чесно про межі</h3><p>Маячок не обіцяє 100%: дані беруться зі сторонніх джерел і можуть запізнюватися. У питаннях безпеки орієнтуйтеся на сирени й офіційні додатки.</p></div>
@@ -786,8 +751,8 @@ html.calm .reveal{opacity:1!important;transform:none!important;translate:none!im
 </div>
 
 <h2 id="news" class="reveal">Що нового</h2>
-<p class="reveal" style="color:var(--dim);margin:-6px 0 14px">Гортайте вбік: найважливіше з версії 6.1.</p>
-<div class="news reveal"><div class="nc" style="--c:#4cd08a"><div class="nv">6.1.15</div><div class="ni"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path class="a1" d="M23 5 L33 20 H27 L36 32 H10 L19 20 H13 Z"/><path d="M23 32 V41"/><circle class="a2" cx="23" cy="5" r="2.2" fill="currentColor"/></svg></div><h3>Святковий настрій</h3><p>Ялинка під кнопкою «Режим» і ніжний сніг. Під час тривоги гасне лише гірлянда, решта лишається.</p></div><div class="nc" style="--c:#5aa2ff"><div class="nv">6.1.13</div><div class="ni"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="6" y="8" width="34" height="9" rx="4.5"/><rect class="a1" x="6" y="23" width="34" height="9" rx="4.5"/><path class="a2" d="M12 39 H34"/></svg></div><h3>Сповіщення по одному</h3><p>Плашки більше не налазять одна на одну. Тривога завжди йде першою, а звук і голос лунають разом із плашкою.</p></div><div class="nc" style="--c:#f2c14e"><div class="nv">6.1.12</div><div class="ni"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 36 H40"/><rect class="a1" x="9" y="22" width="5" height="14" rx="1.5"/><rect class="a1" x="19" y="14" width="5" height="22" rx="1.5" style="animation-delay:.3s"/><rect class="a1" x="29" y="8" width="5" height="28" rx="1.5" style="animation-delay:.6s"/></svg></div><h3>Підсумок під шкалою доби</h3><p>Скільки годин зі світлом, без світла й «можливо». Натисніть пункт, і відповідні клітинки підсвітяться.</p></div><div class="nc" style="--c:#5aa2ff"><div class="nv">6.1.10</div><div class="ni"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path class="a3" d="M23 4 C28 12 31 16 31 20 A8 8 0 0 1 15 20 C15 16 18 12 23 4Z"/><ellipse class="a2" cx="23" cy="38" rx="12" ry="3.5"/></svg></div><h3>Нова анімація води</h3><p>На вкладці «Вода» крапля падає, а від неї розходяться кола.</p></div><div class="nc" style="--c:#4cd08a"><div class="nv">6.1.6</div><div class="ni"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M23 5 L38 11 V23 C38 32 31 38 23 41 C15 38 8 32 8 23 V11Z"/><path class="a2" d="M16 23 L21 28 L31 17"/></svg></div><h3>Вартовий</h3><p>Програма стежить за пульсом своїх функцій і чесно показує, яка з них мовчить.</p></div><div class="nc" style="--c:#f2c14e"><div class="nv">6.1.11</div><div class="ni"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="7" y="12" width="32" height="24" rx="5"/><path class="a2" d="M14 24 H20 L23 18 L27 30 L30 24 H33"/></svg></div><h3>Чуйка пам'ятає, чому закрилась</h3><p>Вихід із меню, перезапуск, оновлення чи вимкнення Windows: причина записується з кодом.</p></div></div>
+<p class="reveal" style="color:var(--dim);margin:-6px 0 14px">Гортайте вбік: найважливіше з версій 6.2.1, 6.2 і 6.1.</p>
+<div class="news reveal"><div class="nc" style="--c:#4cd08a"><div class="nv">6.2.1</div><div class="ni"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="23" cy="23" r="15"/><path class="a1" d="M23 13 V23 L30 27"/><path class="a2" d="M23 4 V8 M23 38 V42"/></svg></div><h3>Вахтар</h3><p>Маячок упав або завис? Помічник сам його підніме. Закрили програму самі, і він не чіпає.</p></div><div class="nc" style="--c:#f2c14e"><div class="nv">6.2.1</div><div class="ni"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="a1" d="M30 12 H16 A9 9 0 0 0 16 30 H20"/><path d="M26 6 L31 12 L25 17"/><circle class="a2" cx="30" cy="36" r="2.6" fill="currentColor"/></svg></div><h3>Автовідкат</h3><p>Після невдалого оновлення програма сама повертає попередню версію. Є кнопка «Перевстановити поверх».</p></div><div class="nc" style="--c:#ff6b75"><div class="nv">6.2.1</div><div class="ni"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle class="a2" cx="23" cy="23" r="4" fill="currentColor"/><circle class="a1" cx="23" cy="23" r="10"/><circle cx="23" cy="23" r="17" opacity=".5"/></svg></div><h3>Масштаб тривоги</h3><p>Вся область, район чи ваша громада. Тривога в області, а у вас тихо? Плашка жовта, звук інший, голос так і скаже.</p></div><div class="nc" style="--c:#5aa2ff"><div class="nv">6.2.1</div><div class="ni"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 36 H40"/><rect class="a1" x="9" y="22" width="5" height="14" rx="1.5"/><rect class="a1" x="19" y="14" width="5" height="22" rx="1.5" style="animation-delay:.3s"/><rect class="a1" x="29" y="8" width="5" height="28" rx="1.5" style="animation-delay:.6s"/></svg></div><h3>Шосте джерело: alerts.in.ua</h3><p>Точніше за інші, бо бачить райони й громади. Його слово важить більше, але одне воно не вирішує.</p></div><div class="nc" style="--c:#f2c14e"><div class="nv">6.2</div><div class="ni"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="9" width="34" height="22" rx="6"/><path d="M14 31 L12 39 L21 31"/><circle class="a2" cx="23" cy="20" r="2.4" fill="currentColor"/></svg></div><h3>Питання про світло</h3><p>Коли графік і життя розходяться, Маячок тихо питає. Відповідь в один клік, працює й у режимі «Стрім». Про резервне живлення можна вибрати кілька варіантів.</p></div><div class="nc" style="--c:#4cd08a"><div class="nv">6.2</div><div class="ni"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 36 H40"/><path class="a1" d="M8 28 L17 20 L25 25 L38 11"/><circle class="a2" cx="38" cy="11" r="2.4" fill="currentColor"/></svg></div><h3>«Збіг із життям»</h3><p>Ритм показує, наскільки графік збігається з вашими відповідями. Поки даних мало, чесно пише «збираю дані».</p></div><div class="nc" style="--c:#5aa2ff"><div class="nv">6.2</div><div class="ni"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M23 6 L38 12 V23 C38 31 31 37 23 40 C15 37 8 31 8 23 V12 Z"/><path class="a1" d="M16 23 L21 28 L30 18"/></svg></div><h3>Самолікування</h3><p>Щогодини перевіряє файли, битий замінює справною копією, копія даних перед оновленням, відкат без інтернету, захист від петлі оновлень.</p></div><div class="nc" style="--c:#b48cff"><div class="nv">6.2</div><div class="ni"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="14" height="14" rx="3"/><rect class="a1" x="25" y="7" width="14" height="14" rx="3"/><rect x="7" y="25" width="14" height="14" rx="3"/><rect class="a2" x="25" y="25" width="14" height="14" rx="3"/></svg></div><h3>«Клітки» для збоїв</h3><p>Питання, статистика, чипи й свята працюють окремо: упав один блок, решта живе, а він сам перезапускається.</p></div><div class="nc" style="--c:#4cd08a"><div class="nv">6.1.15</div><div class="ni"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path class="a1" d="M23 5 L33 20 H27 L36 32 H10 L19 20 H13 Z"/><path d="M23 32 V41"/><circle class="a2" cx="23" cy="5" r="2.2" fill="currentColor"/></svg></div><h3>Святковий настрій</h3><p>Ялинка під кнопкою «Режим» і ніжний сніг. Під час тривоги гасне лише гірлянда, решта лишається.</p></div><div class="nc" style="--c:#5aa2ff"><div class="nv">6.1.13</div><div class="ni"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="6" y="8" width="34" height="9" rx="4.5"/><rect class="a1" x="6" y="23" width="34" height="9" rx="4.5"/><path class="a2" d="M12 39 H34"/></svg></div><h3>Сповіщення по одному</h3><p>Плашки більше не налазять одна на одну. Тривога завжди йде першою, а звук і голос лунають разом із плашкою.</p></div><div class="nc" style="--c:#f2c14e"><div class="nv">6.1.12</div><div class="ni"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 36 H40"/><rect class="a1" x="9" y="22" width="5" height="14" rx="1.5"/><rect class="a1" x="19" y="14" width="5" height="22" rx="1.5" style="animation-delay:.3s"/><rect class="a1" x="29" y="8" width="5" height="28" rx="1.5" style="animation-delay:.6s"/></svg></div><h3>Підсумок під шкалою доби</h3><p>Скільки годин зі світлом, без світла й «можливо». Натисніть пункт, і відповідні клітинки підсвітяться.</p></div><div class="nc" style="--c:#5aa2ff"><div class="nv">6.1.10</div><div class="ni"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path class="a3" d="M23 4 C28 12 31 16 31 20 A8 8 0 0 1 15 20 C15 16 18 12 23 4Z"/><ellipse class="a2" cx="23" cy="38" rx="12" ry="3.5"/></svg></div><h3>Нова анімація води</h3><p>На вкладці «Вода» крапля падає, а від неї розходяться кола.</p></div><div class="nc" style="--c:#4cd08a"><div class="nv">6.1.6</div><div class="ni"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M23 5 L38 11 V23 C38 32 31 38 23 41 C15 38 8 32 8 23 V11Z"/><path class="a2" d="M16 23 L21 28 L31 17"/></svg></div><h3>Вартовий</h3><p>Програма стежить за пульсом своїх функцій і чесно показує, яка з них мовчить.</p></div><div class="nc" style="--c:#f2c14e"><div class="nv">6.1.11</div><div class="ni"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="7" y="12" width="32" height="24" rx="5"/><path class="a2" d="M14 24 H20 L23 18 L27 30 L30 24 H33"/></svg></div><h3>Чуйка пам'ятає, чому закрилась</h3><p>Вихід із меню, перезапуск, оновлення чи вимкнення Windows: причина записується з кодом.</p></div></div>
 
 <h2 id="road" class="reveal" data-mood="vote">Шлях і плани</h2>
 <p class="reveal" style="color:var(--dim);margin:-6px 0 14px;max-width:760px">Від першої трей-програми для стрімера до програми, яка сама стежить за своєю чесністю. Натисніть на пункт, щоб розгорнути. Точних дат тут немає навмисно: обіцяти їх чесно не вийде.</p>
@@ -799,11 +764,13 @@ html.calm .reveal{opacity:1!important;transform:none!important;translate:none!im
 <div class="tn old reveal"><i class="dot"></i><button type="button" class="th" aria-expanded="false"><span class="v">4.x</span><span class="tt">Назва «Маячок» і звіти автору</span><span class="chip f">Історія</span></button><div class="tb"><p>Програма стала Маячком і почала працювати для всіх, а не лише для стрімів. З’явився канал звітів про збої до Telegram, щоб автор бачив, що ламається.</p><ul><li>Перші анонімні звіти про збої</li><li>Версії 4.x і 5.x були бета-тестом, який зібрав перелік проблем для 6.0</li></ul></div></div>
 <div class="tn old reveal"><i class="dot"></i><button type="button" class="th" aria-expanded="false"><span class="v">5.x</span><span class="tt">Черги графіка й справжня бета</span><span class="chip f">Історія</span></button><div class="tb"><p>Графік відключень за чергами й звіти тестерів. Усе, що ламалося в 5.1 BETA, потрапило в список «виправити в 6.0».</p></div></div>
 <div class="tn  reveal"><i class="dot"></i><button type="button" class="th" aria-expanded="false"><span class="v">6.0</span><span class="tt">Новий дім: Qt і дизайн «Мінімал»</span><span class="chip d">Готово</span></button><div class="tb"><p>Програму переписано на Qt: логіка окремо, вікна окремо. Новий вигляд «Мінімал», плашки, підсумки, перший Ритм світла з чесним «збираємо дані».</p><ul><li>Голос працює й у режимах «Стрім» та «Гра»</li><li>Чесне «Немає інтернету» замість «усі джерела мовчать»</li><li>Виправлено зсув графіка на 2 години в окремих областях</li></ul></div></div>
-<div class="tn now reveal"><i class="dot"></i><button type="button" class="th" aria-expanded="false"><span class="v">6.1</span><span class="tt">Чуйка, Вартовий, два джерела, Святковий</span><span class="chip n">Зараз</span></button><div class="tb"><p>Велике оновлення про чесність і самоконтроль. Поточна версія: 6.1.15.</p><ul><li>Два джерела графіка: дзеркало звіряється із сайтом оператора, чип жовтіє, коли вони розходяться</li><li>Вартовий і Чуйка+, «клітки» ізоляції для тривог, графіка, годинника й самого Вартового</li><li>Пошук черги за адресою: порядок слів не важливий, є підказки при помилці</li><li>Підсумок під шкалою доби, нова анімація води, сповіщення по одному</li><li>Святковий настрій: ялинка, гірлянда й сніг, які гаснуть під час тривоги</li></ul></div></div>
+<div class="tn  reveal"><i class="dot"></i><button type="button" class="th" aria-expanded="false"><span class="v">6.1</span><span class="tt">Чуйка, Вартовий, два джерела, Святковий</span><span class="chip d">Готово</span></button><div class="tb"><p>Велике оновлення про чесність і самоконтроль.</p><ul><li>Два джерела графіка: дзеркало звіряється із сайтом оператора, чип жовтіє, коли вони розходяться</li><li>Вартовий і Чуйка+, «клітки» ізоляції для тривог, графіка, годинника й самого Вартового</li><li>Пошук черги за адресою: порядок слів не важливий, є підказки при помилці</li><li>Підсумок під шкалою доби, нова анімація води, сповіщення по одному</li><li>Святковий настрій: ялинка, гірлянда й сніг, які гаснуть під час тривоги</li></ul></div></div>
+<div class="tn  reveal"><i class="dot"></i><button type="button" class="th" aria-expanded="false"><span class="v">6.2</span><span class="tt">Питання про світло й «Самолікування»</span><span class="chip d">Готово</span></button><div class="tb"><p>Оновлення про те, щоб усе, що Маячок обіцяє, справді працювало. Допрацювали те, що в 6.1 було лише наполовину.</p><ul><li>Питання про світло: окреме вікно й плашка, відповідь в один клік, працює й у режимі «Стрім», резервне живлення можна вибрати кількома варіантами</li><li>«Збіг із життям» і «Точність Маячка» в Ритмі: чесно «збираю дані», поки відповідей мало</li><li>Для кожного джерела графіка є вердикт і «Остання зміна»</li><li>Самолікування: перевірка файлів із відновленням із копії, копія даних перед оновленням, відкат без інтернету, захист від петлі «оновлення — відкат»</li><li>«Клітки» для питань, статистики, чипів і свят: збій одного блоку не зупиняє програму</li><li>Читабельніший звіт Чуйки: висновок угорі, дати, склеєні повтори</li></ul></div></div>
+<div class="tn now reveal"><i class="dot"></i><button type="button" class="th" aria-expanded="false"><span class="v">6.2.1</span><span class="tt">Надійність і масштаб тривоги</span><span class="chip n">Зараз</span></button><div class="tb"><p>Оновлення про те, щоб на Маячок можна було покластися, і про точнішу тривогу.</p><ul><li>Вахтар: якщо Маячок упав або завис, помічник сам його підніме; коли ви закрили програму самі, не чіпає</li><li>Автовідкат: якщо після оновлення програма тричі не запустилась нормально, повертається попередня версія; кнопка «Перевстановити поверх»</li><li>«Клітки» для звуку, показу плашок, перевірки оновлень і звітів, рядок «Самолікування» в Чуйці</li><li>Шосте джерело тривог, alerts.in.ua, точніше за інші, його слово важить більше</li><li>Масштаб тривоги: вся область, район або громада; окремий звук і фраза для «тривога в області, а у вас тихо» та для «відбій у вашій громаді»</li><li>Живі значки вікон, шкала доби за справжніми хвилинами, чесне «Тривога?», коли джерела розходяться</li></ul></div></div>
 </div>
 <div class="tlh reveal">Далі</div>
 <div class="tl" id="tl2">
-<div class="tn nx reveal"><i class="dot"></i><button type="button" class="th" aria-expanded="false"><span class="v">6.2</span><span class="tt">«Самолікування»</span><span class="chip x">Наступне</span></button><div class="tb"><p>Мета: щоб кожна обіцянка про «програма стежить за собою» справді виконувалась. Спершу доробляємо логіку, потім нові красиві блоки.</p><ul><li>Вартовий слухає пульс усіх функцій, а не лише чотирьох</li><li>Чуйка+ з рівнями дій і реальним відкатом до попередньої версії, якщо нова поводиться підозріло</li><li>«Вахтер Плюс»: другий, зовнішній страж, який стежить за Вартовим</li><li>Довідник кодів помилок: кожен збій має свій код і зрозуміле пояснення</li><li>Чесне «немає зв’язку» з сервером тривог чи графіка: свій голос і свій код</li><li>Теми та майстер першого запуску («Швидке» або «Докладно»)</li></ul></div></div>
+<div class="tn nx reveal"><i class="dot"></i><button type="button" class="th" aria-expanded="false"><span class="v">6.3</span><span class="tt">«Авто-режим» і майстер першого запуску</span><span class="chip x">У плані</span></button><div class="tb"><p>Маячок сам розуміє, що ви зараз робите, і підлаштовується.</p><ul><li>Сам визначає гру, стрім, роботу чи сон і вмикає потрібний режим</li><li>Майстер першого запуску з визначенням місця (лише після вашої кнопки)</li><li>Теми оформлення</li></ul></div></div>
 <div class="tn nx reveal"><i class="dot"></i><button type="button" class="th" aria-expanded="false"><span class="v">Погода</span><span class="tt">Розумна погода в головному вікні</span><span class="chip x">У плані</span></button><div class="tb"><p>Невеликий блок із анімацією за реальною погодою: сонце, хмари, дощ, сніг, вітер, туман, паморозь. Без інтернету ефектів немає, а під час тривоги вони гаснуть.</p></div></div>
 <div class="tn ft reveal"><i class="dot"></i><button type="button" class="th" aria-expanded="false"><span class="v">7.0</span><span class="tt">3D-карта й повна погода</span><span class="chip f">Задум</span></button><div class="tb"><p>Карта тривог по областях: справжні контури (не плитки), плавне обертання на 360°, висування області з тривогою. Доступ до потрібних для цього даних уже є, тож будемо вбудовувати карту. Погоду можна буде вимкнути або показувати лише для обраних областей.</p></div></div>
 <div class="tn ft reveal"><i class="dot"></i><button type="button" class="th" aria-expanded="false"><span class="v">Віджети</span><span class="tt">Віджет на робочому столі</span><span class="chip f">Задум</span></button><div class="tb"><p>Невелике вікно, яке можна перетягнути: світло, тривога й погода на вибір, клік відкриває Маячок або Чуйку. Робимо після того, як логіка самолікування стане стабільною.</p></div></div>
@@ -823,7 +790,7 @@ html.calm .reveal{opacity:1!important;transform:none!important;translate:none!im
 <details><summary>Як зв'язатися з автором?</summary><p>Через <a href="https://t.me/maychokua">Telegram-канал</a> або розділ Issues на <a href="https://github.com/daskr997/Mayachok">GitHub</a>.</p></details>
 
 <button type="button" class="totop" id="totop" aria-label="Нагору"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 16V4M4 9l6-6 6 6"/></svg></button>
-<footer>Маячок · автор Грибов Владислав Володимирович · <a href="https://t.me/maychokua">Telegram</a> · <a href="https://github.com/daskr997/Mayachok">GitHub</a></footer>
+<footer><div class="thx reveal">Дані про тривоги по районах і громадах нам надає <a href="https://alerts.in.ua" target="_blank" rel="noopener">alerts.in.ua</a>. Дякуємо команді за відкритий API та за роботу, яка допомагає людям.</div>Маячок · автор Грибов Владислав Володимирович · <a href="https://t.me/maychokua">Telegram</a> · <a href="https://github.com/daskr997/Mayachok">GitHub</a></footer>
 </div>
 <script>
 var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}})},{threshold:.12});
@@ -839,10 +806,10 @@ var H={ok:"gggggggggyrrggrrggggrrgy",div:"gggggggggyyyggrrggggrrgy",out:"ggggggg
 var CUR={ok:6,div:6,out:10,alarm:6};
 var G="#4cd08a",Y="#f2c14e",R="#ff6b75";
 var S={
-ok:{c:G,ac:G,lab:"Світло є",sub:"до відключення о 20:30",p:"28%",secs:3*3600+42*60,dir:-1,chip:["Джерела збігаються",G],al:"Тихо · Миколаївська обл.",dots:"gggg n",ck:"Чуйка: усе гаразд",ckc:G,note:"Усе спокійно: графік збігається із сайтом оператора, тривог немає."},
-"div":{c:G,ac:G,lab:"Світло є",sub:"до відключення о 20:30",p:"28%",secs:3*3600+42*60,dir:-1,chip:["Джерела розходяться",Y],al:"Тихо · Миколаївська обл.",dots:"gggg n",ck:"Чуйка: джерела графіка розходяться до 40 хв",ckc:Y,note:"Два джерела графіка не збіглися: чип жовтіє, а під годинами з'являється жовта скобка. Маячок не вгадує, а чесно каже про це."},
-out:{c:R,ac:G,lab:"Світла немає",sub:"до світла о 12:30",p:"62%",secs:72*60,dir:-1,chip:["Джерела збігаються",G],al:"Тихо · Миколаївська обл.",dots:"gggg n",ck:"Чуйка: усе гаразд",ckc:G,note:"Відключення за графіком: відлік до повернення світла, а наступна жовта зона видна заздалегідь."},
-alarm:{c:G,ac:R,lab:"Світло є",sub:"до відключення о 20:30",p:"28%",secs:3*3600+42*60,dir:-1,chip:["Джерела збігаються",G],al:"Тривога · Миколаївська обл.",dots:"rrrrg",ck:"Чуйка: 4 джерела кажуть «тривога», 1 каже «тихо»",ckc:R,note:"Голосують п'ять джерел, кожне зважене довірою. Більшість каже «тривога», тож Маячок оголошує тривогу й озвучує її."}};
+ok:{c:G,ac:G,lab:"Світло є",sub:"до відключення о 20:30",p:"28%",secs:3*3600+42*60,dir:-1,chip:["Джерела збігаються",G],al:"Тихо · Миколаївська обл.",dots:"ggggg n",ck:"Чуйка: усе гаразд",ckc:G,note:"Усе спокійно: графік збігається із сайтом оператора, тривог немає."},
+"div":{c:G,ac:G,lab:"Світло є",sub:"до відключення о 20:30",p:"28%",secs:3*3600+42*60,dir:-1,chip:["Джерела розходяться",Y],al:"Тихо · Миколаївська обл.",dots:"ggggg n",ck:"Чуйка: джерела графіка розходяться до 40 хв",ckc:Y,note:"Два джерела графіка не збіглися: чип жовтіє, а під годинами з'являється жовта скобка. Маячок не вгадує, а чесно каже про це."},
+out:{c:R,ac:G,lab:"Світла немає",sub:"до світла о 12:30",p:"62%",secs:72*60,dir:-1,chip:["Джерела збігаються",G],al:"Тихо · Миколаївська обл.",dots:"ggggg n",ck:"Чуйка: усе гаразд",ckc:G,note:"Відключення за графіком: відлік до повернення світла, а наступна жовта зона видна заздалегідь."},
+alarm:{c:G,ac:R,lab:"Світло є",sub:"до відключення о 20:30",p:"28%",secs:3*3600+42*60,dir:-1,chip:["Джерела збігаються",G],al:"Тривога · Миколаївська обл.",dots:"rrrrrg",ck:"Чуйка: 5 джерел кажуть «тривога», 1 каже «тихо»",ckc:R,note:"Голосують шість джерел, кожне зважене довірою. Більшість каже «тривога», тож Маячок оголошує тривогу й озвучує її."}};
 var cur="ok",left=S.ok.secs,box=document.getElementById("dwin");if(!box)return;
 var dh=document.getElementById("dh"),hint=document.getElementById("dhint");
 function hhmm(n){n=Math.max(0,n);var h=Math.floor(n/3600),m=Math.floor(n%3600/60),s=n%60;return h>0?h+":"+(m<10?"0":"")+m:m+":"+(s<10?"0":"")+s}
@@ -850,7 +817,7 @@ function build(st){dh.innerHTML="";var str=H[st];for(var i=0;i<24;i++){var b=doc
 function set(st){cur=st;var d=S[st];left=d.secs;box.className="dwin "+st;box.style.setProperty("--c",d.c);box.style.setProperty("--ac",d.ac);
 document.getElementById("dlab").textContent=d.lab;document.getElementById("dsub").textContent=d.sub;document.getElementById("dpg").style.setProperty("--p",d.p);document.getElementById("dpg").parentNode.style.setProperty("--c",d.c);
 var chip=document.getElementById("dchip");chip.style.setProperty("--cc",d.chip[1]);document.getElementById("dchipt").textContent=d.chip[0];
-document.getElementById("dalt").textContent=d.al;var dots=document.querySelectorAll("#ddots i");var ds=d.dots.replace(/\s/g,"");for(var i=0;i<5;i++){dots[i].className=ds[i]==="r"?"r":ds[i]==="n"?"n":""}
+document.getElementById("dalt").textContent=d.al;var dots=document.querySelectorAll("#ddots i");var ds=d.dots.replace(/\s/g,"");for(var i=0;i<6;i++){dots[i].className=ds[i]==="r"?"r":ds[i]==="n"?"n":""}
 document.getElementById("dck").textContent=d.ck;document.getElementById("demb").style.color=d.ckc;document.getElementById("dnote").textContent=d.note;hint.textContent="Натисніть на годину";
 build(st);chips(document.getElementById("dchips"),dh);document.getElementById("dbig").textContent=hhmm(left)}
 document.getElementById("dtabs").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;Array.prototype.forEach.call(this.children,function(x){x.classList.remove("on")});b.classList.add("on");set(b.dataset.s)});
@@ -891,7 +858,7 @@ function tog(btn,pn,on,off){var o=!pn.classList.contains("open");pn.classList.to
 function key(el){el.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();el.click()}})}
 mf.addEventListener("click",function(){tog(mf,rp,rhPlay,rhReset)});key(mf);
 var ck=document.getElementById("hck"),cp=document.getElementById("hcp"),rows=document.getElementById("hrows"),ct=null;
-var CR=[["Джерела графіка","2 з 2 збігаються"],["Джерела тривог","5 з 5 відповіли"],["Пульс функцій (Вартовий)","4 з 4 живі"],["Інтернет","є"]];
+var CR=[["Джерела графіка","2 з 2 збігаються"],["Джерела тривог","6 з 6 відповіли"],["Пульс функцій (Вартовий)","4 з 4 живі"],["Інтернет","є"]];
 function ckPlay(){rows.innerHTML="";var li,k=0;CR.forEach(function(r){li=document.createElement("li");li.innerHTML="<span>"+r[0]+"</span><b>"+r[1]+"</b>";rows.appendChild(li)});li=document.createElement("li");li.className="last";li.innerHTML="<span>Висновок Чуйки</span><b>усе гаразд</b>";rows.appendChild(li);var all=rows.children;clearInterval(ct);ct=setInterval(function(){if(k<all.length){all[k].classList.add("on");k++}else clearInterval(ct)},330)}
 ck.addEventListener("click",function(){tog(ck,cp,ckPlay,function(){clearInterval(ct);rows.innerHTML=""})});key(ck);
 })();
@@ -972,7 +939,7 @@ var G=[
 ["Світло","Ритм світла","Оцінка того, чи тримається графік.","Щоб знати, наскільки графіку можна вірити.","Щодня порівнює, яким графік був спершу й яким став. Поки даних мало, чесно пише «збираємо дані», без вигаданих відсотків.","Рядок під шкалою й вікно «Ритм»."],
 ["Світло","Підсумок під шкалою","Скільки годин зі світлом, без світла й «можливо».","Щоб одним поглядом бачити, який вийшов день.","Рахує за графіком. Натисніть пункт, і відповідні клітинки підсвітяться.","Під шкалою доби."],
 ["Світло","Тихі запитання","Після відключення програма може спитати: «Було світло?»","Щоб Ритм рахував по правді, а не лише за графіком.","Ваші відповіді йдуть у «Підсумки» й «Ритм». Програма чесно пояснює, чому запитання з'явилось чи ні.","Невелика плашка після відключення."],
-["Тривоги","П'ять джерел тривог","Тривогу «голосують» п'ять джерел.","Щоб одне помилкове джерело не підняло хибну тривогу чи не промовчало.","Кожне джерело зважене довірою. Якщо довірене джерело каже «тривога», вона лунає одразу, ніщо її не затримує.","Рядок «Повітряна тривога» й крапки джерел."],
+["Тривоги","Шість джерел тривог","Тривогу «голосують» шість джерел.","Щоб одне помилкове джерело не підняло хибну тривогу чи не промовчало.","Кожне джерело зважене довірою. Якщо довірене джерело каже «тривога», вона лунає одразу, ніщо її не затримує.","Рядок «Повітряна тривога» й крапки джерел."],
 ["Тривоги","Голос, звук і черга сповіщень","Окрема гучність, голос і нові фрази про повернення світла.","Щоб почути головне, навіть коли ви не дивитесь на екран.","Сповіщення йдуть по одному й не налазять, а тривога завжди першою. Звук і голос лунають разом із плашкою.","Налаштування звуку."],
 ["Тривоги","Режими «Стрім», «Гра», «Сон», «Робота»","Плашка не заважає, а тривогу озвучують.","Щоб програма не згортала гру й не ламала трансляцію.","У грі на весь екран плашки немає, а тривогу озвучують голос і звук. Також є «Тихо на 1 годину».","Меню в треї."],
 ["Чесність","Чуйка","Стежить за джерелами й самою програмою.","Щоб програма була чесною не лише тоді, коли все добре.","Простими словами каже, що саме не так і чи можна зараз вірити тому, що ви бачите.","Смуга внизу головного вікна."],
@@ -1093,11 +1060,11 @@ var hours=m.querySelector(".hours"),plate=m.querySelector(".plate"),hp=m.querySe
 if(window.chips)chips(m.querySelector(".hchips"),hours);
 mt.textContent="Надійність графіка: збираємо дані · 2 з 14 днів";mt.style.color="";mt.classList.remove("out");
 [].forEach.call(cells.children,function(c){c.className=""});res.textContent="Ритм щодня порівнює графік із тим, що справді було.";
-var CR=[["Джерела графіка","2 з 2 збігаються"],["Джерела тривог","5 з 5 відповіли"],["Пульс функцій (Вартовий)","4 з 4 живі"],["Інтернет","є"]];
+var CR=[["Джерела графіка","2 з 2 збігаються"],["Джерела тривог","6 з 6 відповіли"],["Пульс функцій (Вартовий)","4 з 4 живі"],["Інтернет","є"]];
 rows.innerHTML="";CR.forEach(function(r){var li=document.createElement("li");li.innerHTML="<span>"+r[0]+"</span><b>"+r[1]+"</b>";rows.appendChild(li)});var li=document.createElement("li");li.className="last";li.innerHTML="<span>Висновок Чуйки</span><b>усе гаразд</b>";rows.appendChild(li);
 var SC=[
  {f:"hours",els:[".mtop",".hours",".hl",".hchips"],k:"Світло",h:"Година за годиною",p:"Твоя черга, жовті зони й відлік до події. Натисніть чип, і лишаться тільки потрібні години.",c:"#4cd08a",side:"sl"},
- {f:"plate",els:[".plate"],k:"Тривоги",h:"П'ять джерел голосують",p:"Довірене джерело піднімає тривогу одразу, а голос і звук лунають разом із плашкою.",c:"#ff6b75",side:"sr"},
+ {f:"plate",els:[".plate"],k:"Тривоги",h:"Шість джерел голосують",p:"Довірене джерело піднімає тривогу одразу, а голос і звук лунають разом із плашкою.",c:"#ff6b75",side:"sr"},
  {f:"chk",els:[".chk",".hpn:last-of-type"],k:"Чуйка",h:"Чи можна вірити тому, що на екрані",p:"Перевіряє джерела: чи свіжі дані й чи збігаються між собою. А ще стежить за самою програмою. Каже просто: усе добре, джерела розходяться або дані застаріли.",c:"#5aa2ff",side:"sl"},
  {f:"rhy",els:[".mfoot",".hpn:first-of-type"],k:"Ритм світла",h:"Скільки можна вірити графіку",p:"Порівнює графік із тим, що справді було. Перші дні лише факти, з п'ятого попередній відсоток, з чотирнадцятого повний. Мало даних так і каже, без вигаданих відсотків.",c:"#f2c14e",side:"sr"}];
 var N=SC.length,cams=[];
@@ -1130,7 +1097,7 @@ measure();addEventListener("resize",measure);scene(0);frame();
 
 (function(){
 /* ===== пролог: канвас-маячок, що живе від прокрутки ===== */
-var sec=document.getElementById("bsc"),cv=document.getElementById("bcv");if(!sec||!cv||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+var sec=document.getElementById("bsc"),cv=document.getElementById("bcv");if(!sec||!cv)return;var RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
 var cx=cv.getContext("2d"),W=0,H=0,dpr=Math.min(2,devicePixelRatio||1);
 var stars=[];for(var i=0;i<90;i++)stars.push({x:Math.random(),y:Math.random()*.6,r:Math.random()*1.2+.3,t:Math.random()*6.28});
 var bl=[],tr=[],lamps=[];
@@ -1225,7 +1192,7 @@ function draw(p,time){
 }
 function caption(p){var i=p<.16?0:p<.4?1:p<.62?2:p<.8?3:4;if(i===capi)return;capi=i;[].forEach.call(caps,function(c,k){c.className=(k===i?"on":k<i?"off":"")})}
 function frame(t){var r=sec.getBoundingClientRect(),total=r.height-innerHeight,p=Math.min(1,Math.max(0,-r.top/total));
- if(r.bottom>-20&&r.top<innerHeight+20){draw(p,t);caption(p);bar.parentNode.style.setProperty("--p",p.toFixed(3));hint.style.opacity=p<.03?1:0}
+ if(r.bottom>-20&&r.top<innerHeight+20){draw(p,RM?0:t);caption(p);bar.parentNode.style.setProperty("--p",p.toFixed(3));hint.style.opacity=p<.03?1:0}
  requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 })();
@@ -1265,24 +1232,6 @@ function upd(){var r=host.getBoundingClientRect(),mid=innerHeight*.62,p=reduce?1
  nodes.forEach(function(n,i){if(!n.classList.contains("in")&&(reduce||r.top+pos[i].y<innerHeight*.86))n.classList.add("in")})}
 var tk=false;addEventListener("scroll",function(){if(!tk){tk=true;requestAnimationFrame(function(){tk=false;upd()})}},{passive:true});
 addEventListener("resize",layout);layout();
-})();
-
-(function(){
-var H=document.documentElement,pre=document.getElementById("pre");
-try{if(localStorage.getItem("calm")==="1")H.classList.add("calm")}catch(e){}
-var cb=document.getElementById("calm");function setc(){cb.setAttribute("aria-pressed",H.classList.contains("calm"))}setc();
-cb.onclick=function(){H.classList.toggle("calm");setc();try{localStorage.setItem("calm",H.classList.contains("calm")?"1":"0")}catch(e){}};
-setTimeout(function(){pre.classList.add("gone")},1700);
-/* рейка розділів + номери */
-var hs=[].slice.call(document.querySelectorAll("h2[id]")),rail=document.getElementById("rail"),links=[];
-hs.forEach(function(h,i){var n=document.createElement("span");n.className="chn";n.textContent="Розділ "+String(i+1).padStart(2,"0");h.parentNode.insertBefore(n,h);
- var a=document.createElement("a");a.href="#"+h.id;a.innerHTML="<span>"+h.textContent.trim().split(":")[0]+"</span>";rail.appendChild(a);links.push(a)});
-function up(){var y=innerHeight*.4,c=-1;hs.forEach(function(h,i){if(h.getBoundingClientRect().top<y)c=i});links.forEach(function(a,i){a.classList.toggle("cur",i===c)});rail.classList.toggle("on",c>=0)}
-addEventListener("scroll",up,{passive:true});up();
-/* курсор-маячок */
-var cu=document.getElementById("cur"),tx=0,ty=0,x=0,y=0;
-if(matchMedia("(pointer:fine)").matches){addEventListener("mousemove",function(e){tx=e.clientX;ty=e.clientY;cu.classList.add("on");cu.classList.toggle("big",!!e.target.closest("a,button,.hr,.chip,[role=button]"))});
- (function f(){x+=(tx-x)*.18;y+=(ty-y)*.18;cu.style.transform="translate("+x+"px,"+y+"px)";requestAnimationFrame(f)})()}
 })();
 </script>
 </body>
