@@ -620,6 +620,15 @@ html,body{overflow-x:clip}
 .rd h5{margin:0 0 8px;font-size:15px;color:var(--text)}.rd p{margin:0 0 8px}.rd ul{margin:0;padding-left:18px}.rd li{margin:4px 0}
 .rsep{position:absolute;z-index:1;transform:translate(-50%,-50%);background:#0b1019;border:1px solid #26324c;color:var(--dim);font-size:11px;letter-spacing:.2em;text-transform:uppercase;padding:5px 12px;border-radius:999px;white-space:nowrap}
 @media(prefers-reduced-motion:reduce){.rn{opacity:1;transform:translate(-50%,-50%)}.rn.in{animation:none}.rme,.k-now .rc:after{animation:none}}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.g3 .wc,.g2 .wc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}.g3 .wc h3,.g2 .wc h3{margin:0 0 8px;font-size:17px}.g3 .wc p,.g2 .wc p{margin:0;color:var(--dim)}
+.stn{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#16233a;color:var(--blue);font-weight:700;margin-bottom:10px}
+.dlc{border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:var(--card);margin-top:14px;color:var(--dim)}.dlc b{color:var(--text)}.dlc code{background:#0c1119;border:1px solid var(--line);border-radius:8px;padding:2px 8px;color:var(--text);word-break:break-all}
+.cred a{color:var(--blue)}
+@media(max-width:760px){.g3,.g2{grid-template-columns:1fr}}
+@keyframes hwave{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.28)}}
+.sworld.f-hours .hours b{transform-origin:bottom;animation:hwave 2.6s ease-in-out infinite;animation-delay:calc(var(--i)*70ms)}
+@media(prefers-reduced-motion:reduce){.sworld.f-hours .hours b{animation:none}}
 </style>
 </head>
 <body>
@@ -805,6 +814,29 @@ html,body{overflow-x:clip}
 <div class="tn ft reveal"><i class="dot"></i><button type="button" class="th" aria-expanded="false"><span class="v">Далі</span><span class="tt">Інші системи й відгуки</span><span class="chip f">Задум</span></button><div class="tb"><p>Linux, macOS, Android — коли Windows-версія стане по-справжньому спокійною. Також плануємо розділ відгуків лише від тих, хто користується програмою.</p></div></div>
 </div>
 
+<h2 id="install" class="reveal">Як встановити</h2>
+<div class="g3 reveal">
+<div class="wc"><span class="stn">1</span><h3>Завантажте</h3><p>Натисніть «Завантажити для Windows» і візьміть файл встановлення з останнього випуску.</p></div>
+<div class="wc"><span class="stn">2</span><h3>Запустіть</h3><p>Якщо Windows показує синє вікно SmartScreen, натисніть «Докладніше», потім «Виконати однаково». Програма нова й ще не має «репутації» в Microsoft, тому система обережничає.</p></div>
+<div class="wc"><span class="stn">3</span><h3>Оберіть місто</h3><p>Маячок оселиться біля годинника в треї. Вкажіть місто та чергу, і все: далі він працює сам.</p></div>
+</div>
+<div class="dlc reveal"><p style="margin:0 0 8px"><b>Версія:</b> 6.2.1.3 beta. Дату й розмір файлу видно на <a href="https://github.com/daskr997/Mayachok/releases/latest">сторінці випуску</a>, там же файли для завантаження.</p>
+<p style="margin:0">Хочете переконатися, що файл не підмінили? Відкрийте PowerShell і виконайте <code>Get-FileHash .\шлях\до\файлу.exe</code>. Контрольну суму SHA-256 порівняйте з тією, що вказана на сторінці випуску. Якщо її там немає, так і є: ми нічого не вигадуємо.</p></div>
+
+<h2 id="data" class="reveal">Джерела даних і подяки</h2>
+<p class="reveal" style="color:var(--dim);margin:-6px 0 18px;max-width:780px">Маячок нічого не вигадує сам: він збирає чужі відкриті дані й чесно показує, звідки вони. Ці люди працюють безкоштовно або майже безкоштовно, тож їх треба назвати.</p>
+<div class="g2 reveal cred">
+<div class="wc"><h3>Повітряні тривоги</h3><p><a href="https://alerts.in.ua/">alerts.in.ua</a> бачить райони й громади, тому його слово у Маячку важить більше. Решта п'ять джерел голосують разом із ним. Дякуємо авторам за відкритий доступ.</p></div>
+<div class="wc"><h3>Графіки відключень</h3><p>Основне джерело — відкритий дзеркальний набір графіків. Для Миколаєва, Дніпра й Одеси є друге джерело: сайт самого оператора. Якщо вони не збігаються, Маячок про це каже.</p></div>
+</div>
+
+<h2 id="privacy" class="reveal">Приватність</h2>
+<div class="g2 reveal">
+<div class="wc"><h3>Що програма надсилає</h3><p>Запити до джерел тривог і графіків, щоб їх отримати. Якщо ви самі натиснете «Надіслати звіт», автору піде лише цей звіт.</p></div>
+<div class="wc"><h3>Чого програма не робить</h3><p>Не збирає ваше місцезнаходження, не просить телефон чи пошту, не показує реклами. Налаштування лежать на вашому комп'ютері.</p></div>
+</div>
+<p class="reveal" style="color:var(--dim);margin:14px 0 0;max-width:760px"><b style="color:var(--text)">Що бачить розробник.</b> Лише те, що ви самі надіслали звітом: версію програми, технічні записи й ваш коментар. Нічого іншого.</p>
+
 <h2 id="who" class="reveal" data-mood="radar">Хто це робить</h2>
 <div class="who reveal"><div class="wc"><div class="wa">В</div><h3>Владислав Грибов</h3><p>Ідеї, рішення, характер програми. Сам користується Маячком і перевіряє його на справжніх відключеннях і тривогах. Не програміст, і чесно про це каже.</p></div>
 <div class="wl" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -823,10 +855,16 @@ html,body{overflow-x:clip}
 <p style="margin:0"><b style="color:var(--text)">Дякую, що користуєтесь!</b> Якщо Маячок вам справді подобається, порадьте його знайомим. Сподіваюся, у вас усе добре.</p>
 </div>
 
+<h2 id="support" class="reveal">Підтримати проєкт</h2>
+<div class="reveal" style="color:var(--dim);max-width:760px"><p style="margin:0 0 12px">Маячок безкоштовний, і таким лишиться. Якщо він вам допоміг і хочеться подякувати, кнопка «Підтримати проєкт» є в налаштуваннях програми. Це лише за бажанням. Без доната нічого не обмежується.</p></div>
+
 <h2 id="faq" class="reveal">Питання</h2>
 <details><summary>Для яких міст працює?</summary><p>Для Миколаєва й інших областей України: ви обираєте своє місто та чергу, до п'яти місць одночасно. Для частини міст є лише одне джерело графіка, і тоді звіряти нема з чим: програма про це чесно пише.</p></details>
 <details><summary>Чи можна їй вірити на 100%?</summary><p>Ні. Дані беруться зі сторонніх відкритих джерел і можуть запізнюватися. У питаннях безпеки орієнтуйтеся на сирени й офіційні додатки.</p></details>
 <details><summary>Чи працює на Mac і Linux?</summary><p>Поки тільки Windows.</p></details>
+<details><summary>Windows пише, що файл небезпечний. Це вірус?</summary><p>Ні. Це SmartScreen: він насторожено ставиться до нових програм без «репутації». Натисніть «Докладніше», потім «Виконати однаково». Файл можна перевірити за контрольною сумою, як описано в блоці «Як встановити».</p></details>
+<details><summary>Чи збирає програма мої дані?</summary><p>Ні. Дивіться блок «Приватність»: надсилається лише те, що ви самі відправили звітом.</p></details>
+<details><summary>Звідки дані про тривоги?</summary><p>З шести джерел, серед яких alerts.in.ua. Вони голосують, і Маячок показує, наскільки вони згодні.</p></details>
 <details><summary>Як зв'язатися з автором?</summary><p>Через <a href="https://t.me/maychokua">Telegram-канал</a> або розділ Issues на <a href="https://github.com/daskr997/Mayachok">GitHub</a>.</p></details>
 
 <button type="button" class="totop" id="totop" aria-label="Нагору"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 16V4M4 9l6-6 6 6"/></svg></button>
@@ -949,6 +987,11 @@ function paint(){var worst="ok";
  if(s.mode==="rep")worst="rep";else if((s.mode==="sil"||s.mode==="rst"||s.mode==="off")&&worst==="ok")worst="sil"});
  var c={ok:["#4cd08a","Чуйка: усе гаразд"],sil:["#f2c14e","Чуйка: один блок не відповідає, роботу не зупиняю"],rep:["#ff6b75","Чуйка: є серйозний збій, повідомляю автора"]}[worst];
  if(app.mode==="dead")c=["#ff6b75","Чуйка: Маячок зник, вахтер його піднімає"];if(app.mode==="up")c=["#f2c14e","Чуйка: вахтер піднімає Маячок"];if(app.gaveup)c=["#ff6b75","Чуйка: вахтер здався, потрібна ваша допомога"];
+ if(st.alm.mode==="rep")c=["#ff6b75","Тривоги не працюють. Слухайте сирени й офіційні додатки. Автору повідомлено"];
+ else if(st.sch.mode==="rep")c=["#ff6b75","Графік не оновлюється. Тривоги працюють. Автору повідомлено"];
+ var wk=F.filter(function(f){return st[f.id].mode==="ok"}).length;
+ if(st.alm.mode!=="rep"&&st.alm.mode!=="ok"&&app.mode==="ok"&&worst==="sil")c=[c[0],c[1]];
+ if(st.alm.mode==="rep"&&wk>0)c[1]+=" (решта блоків працює)";
  em.style.color=c[0];sv.textContent=c[1]}
 setInterval(function(){T++;
  if(!app.gaveup){if(app.mode==="dead"){app.t++;
