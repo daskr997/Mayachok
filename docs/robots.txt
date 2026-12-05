@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://daskr997.github.io/Mayachok/sitemap.xml
