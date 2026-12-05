@@ -346,6 +346,14 @@ h2.reveal.on:after{width:64px}
 .pcol.bad .pl{color:var(--dim)}.pcol.bad .pl i{color:#4cd08a;opacity:.55}
 .pcol.good .pl{color:var(--text)}.pcol.good .pl i{animation:p 2.4s infinite}
 .pcol p{margin:0;color:var(--dim);font-size:14.5px}
+.ppulse{height:30px;margin:-4px 0 10px}.ppulse svg{width:100%;height:30px;display:block}
+.ppulse path{fill:none;stroke:var(--blue);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:900;stroke-dashoffset:900;transition:stroke .4s}
+.ppulse.go path{animation:pdr 1.1s cubic-bezier(.3,.7,.2,1) forwards}
+@keyframes pdr{to{stroke-dashoffset:0}}
+.pcols{transition:opacity .22s ease,transform .3s cubic-bezier(.2,.7,.2,1)}
+.pcols.sw{opacity:0;transform:translateX(-22px)}
+.pcols.in{animation:pcin .45s cubic-bezier(.2,.7,.2,1) both}
+@keyframes pcin{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:none}}
 .pwhy{margin:16px 0 0;padding-top:14px;border-top:1px solid #121826;color:var(--dim);font-size:15px}
 .pwhy b{color:var(--text)}
 .diff{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:14px;margin-bottom:18px}
@@ -397,7 +405,7 @@ h2.reveal.on:after{width:64px}
 .tlbtn{font:inherit;font-size:14px;color:var(--dim);background:transparent;border:1px dashed #2b3548;border-radius:999px;padding:8px 18px;cursor:pointer;margin:0 0 14px;transition:.25s}
 .tlbtn:hover{color:var(--text);border-color:var(--blue)}
 .tlh{margin:22px 0 10px;color:var(--dim);font-size:13px;letter-spacing:.1em;text-transform:uppercase}
-@media(prefers-reduced-motion:reduce){.tl:before{transform:none;transition:none}.pcol,.slog div,.tl.all .tn.old{animation:none}.frow .fd:after{animation:none}}
+@media(prefers-reduced-motion:reduce){.tl:before{transform:none;transition:none}.pcol,.slog div,.tl.all .tn.old,.pcols.in{animation:none}.ppulse path{animation:none;stroke-dashoffset:0}.pcols{transition:none}.frow .fd:after{animation:none}}
 
 /* ритм: стани */
 .rh .rs{margin-top:10px;font-size:15px;color:var(--text);transition:color .5s;min-height:1.5em}
@@ -645,7 +653,7 @@ html,body{overflow-x:clip}
 <div class="hpn" id="hcp"><ul class="hrows" id="hrows"></ul></div>
 <div class="plate"><span>Повітряна тривога</span><span>твоя область</span></div>
 </div>
-<div class="tick" aria-hidden="true"><div class="tk"><span>0 вигаданих відсотків</span><span>5 джерел тривог</span><span>2 джерела графіка</span><span>Вартовий слухає пульс</span><span>900+ автотестів</span><span>Безкоштовно</span><span>0 вигаданих відсотків</span><span>5 джерел тривог</span><span>2 джерела графіка</span><span>Вартовий слухає пульс</span><span>900+ автотестів</span><span>Безкоштовно</span></div></div>
+<div class="tick" aria-hidden="true"><div class="tk"><span>0 вигаданих відсотків</span><span>6 джерел тривог</span><span>2 джерела графіка</span><span>Вартовий слухає пульс</span><span>900+ автотестів</span><span>Безкоштовно</span><span>0 вигаданих відсотків</span><span>6 джерел тривог</span><span>2 джерела графіка</span><span>Вартовий слухає пульс</span><span>900+ автотестів</span><span>Безкоштовно</span></div></div>
 <div class="cap">Так живе Маячок: шкала доби, чип стає жовтим, коли два джерела графіка розходяться, Чуйка дихає й стежить</div>
 </section>
 
@@ -718,8 +726,9 @@ html,body{overflow-x:clip}
 <div class="card y reveal"><h3>Чесно про межі</h3><p>Маячок не обіцяє 100%: дані беруться зі сторонніх джерел і можуть запізнюватися. У питаннях безпеки орієнтуйтеся на сирени й офіційні додатки.</p></div>
 <div class="card b reveal"><h3>Прозорість</h3><p>Є вікно «Що бачить розробник»: видно, що саме піде в звіті, і це можна вимкнути.</p></div>
 </div>
-<h2 id="why" class="reveal" data-mood="radar">Навіщо Ритм, Чуйка і Вартовий</h2>
-<div class="pil reveal"><div class="ptabs" id="ptabs"><button type="button" data-p="r" class="on">Ритм світла</button><button type="button" data-p="c">Чуйка</button><button type="button" data-p="v">Вартовий</button></div>
+<h2 id="why" class="reveal" data-mood="radar">Навіщо кожна частина</h2>
+<div class="pil reveal"><div class="ptabs" id="ptabs"><button type="button" data-p="r" class="on">Ритм світла</button><button type="button" data-p="c">Чуйка</button><button type="button" data-p="cp">Чуйка+</button><button type="button" data-p="v">Вартовий</button><button type="button" data-p="w">Вахтер</button><button type="button" data-p="s">Самолікування</button></div>
+<div class="ppulse" id="ppulse" aria-hidden="true"><svg viewBox="0 0 900 34" preserveAspectRatio="none"><path d="M0 18 H250 l14 -4 l10 4 H330 l14 -14 l16 28 l14 -14 H560 l12 -3 l10 3 H900"/></svg></div>
 <div class="pcols" id="pcols"></div><p class="pwhy" id="pwhy"></p></div>
 
 <h2 class="reveal">Як це працює</h2>
@@ -899,9 +908,17 @@ ck.addEventListener("click",function(){tog(ck,cp,ckPlay,function(){clearInterval
 var D={
 r:{bad:["Графік: світло є до 20:30","Показує час і нічого не каже, чи можна цьому графіку вірити. Якщо оператор змінив розклад, ви дізнаєтесь про це по темряві."],good:["Графік тримається: 86%","Щодня порівнює графік із тим, що справді було. Поки даних мало, чесно пише «збираємо дані · 3 з 14 днів», а не вигадує відсотки. Ваші відповіді на тихі запитання роблять його точнішим."],why:"<b>Навіщо Ритм.</b> Щоб ви знали, наскільки довіряти графіку, а не просто бачили цифри."},
 c:{bad:["Усе добре ✓","Зелена галочка стоїть, навіть якщо одне з джерел мовчить уже дві години. Про проблему дізнаєтесь, коли вона вже зіпсує день."],good:["Джерела розходяться до 40 хв","Чуйка стежить і за джерелами, і за самою програмою. Простими словами каже, що саме не так, і чи можна зараз вірити тому, що ви бачите."],why:"<b>Навіщо Чуйка.</b> Щоб програма була чесною не лише тоді, коли все добре."},
+cp:{bad:["Функція замовкла, а програма мовчить","Щось тихо зламалося, і ніхто не знає, що саме. Ви дізнаєтесь, коли вже пізно."],good:["Діє сходинками, без паніки","Спершу чекає, потім перезапускає лише цей блок, а якщо не допомогло, повідомляє автора. Критичні блоки (тривоги й графік) ніколи не вимикає."],why:"<b>Навіщо Чуйка+.</b> Щоб збій лікувався сам, а не лишався непоміченим."},
+w:{bad:["Програма закрилась, а ви не помітили","Маячок упав тихо, і ви дізнаєтесь про це, коли пропустите тривогу."],good:["Вахтер піднімає Маячок сам","Якщо програма впала чи зависла, вахтер запускає її знову. Якщо ви закрили самі, не чіпає. А якщо вона падає тричі за кілька хвилин, чесно здається."],why:"<b>Навіщо вахтер.</b> Щоб Маячок не лишався вимкненим без вашого відома."},
+s:{bad:["Битий файл після збою живлення","Файл налаштувань пошкодився, і програма не запускається нормально."],good:["Щогодини перевіряє власні файли","Битий файл замінює справною копією. Перед оновленням зберігає копію даних і установник попередньої версії, щоб можна було повернутись."],why:"<b>Навіщо самолікування.</b> Щоб оновлення чи збій не залишили вас без працюючої програми."},
 v:{bad:["Блок «тривоги» завис","Функція тихо зависла, а програма виглядає живою. Ви дізнаєтесь, коли тривога не прозвучала."],good:["Вартовий почув тишу за секунди","Кожна функція подає пульс. Коли він зникає, Вартовий це бачить, а Чуйка+ вирішує: почекати, перезапустити лише цей блок чи повідомити автора. Інші блоки працюють далі."],why:"<b>Навіщо Вартовий.</b> Щоб збій був помічений і оброблений, а не залишився непоміченим."}};
 var tabs=document.getElementById("ptabs"),cols=document.getElementById("pcols"),why=document.getElementById("pwhy");if(!tabs)return;
-function show(k){var d=D[k];cols.innerHTML='<div class="pcol bad"><small>Без цього</small><div class="pl"><i></i>'+d.bad[0]+'</div><p>'+d.bad[1]+'</p></div><div class="pcol good"><small>У Маячку</small><div class="pl"><i></i>'+d.good[0]+'</div><p>'+d.good[1]+'</p></div>';why.innerHTML=d.why}
+var COL={r:"#5aa2ff",c:"#4cd08a",cp:"#f2c14e",v:"#5aa2ff",w:"#4cd08a",s:"#f2c14e"},pp=document.getElementById("ppulse"),cur=null,tm=0;
+function show(k){var first=cur===null,d=D[k];cur=k;clearTimeout(tm);
+ if(pp){pp.querySelector("path").style.stroke=COL[k]||"";pp.classList.remove("go");void pp.offsetWidth;pp.classList.add("go")}
+ if(first){paint(d);return}
+ cols.classList.remove("in");cols.classList.add("sw");tm=setTimeout(function(){paint(d);cols.classList.remove("sw");cols.classList.add("in")},200)}
+function paint(d){cols.innerHTML='<div class="pcol bad"><small>Без цього</small><div class="pl"><i></i>'+d.bad[0]+'</div><p>'+d.bad[1]+'</p></div><div class="pcol good"><small>У Маячку</small><div class="pl"><i></i>'+d.good[0]+'</div><p>'+d.good[1]+'</p></div>';why.innerHTML=d.why}
 tabs.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;[].forEach.call(tabs.children,function(x){x.classList.remove("on")});b.classList.add("on");show(b.dataset.p)});show("r");
 })();
 (function(){
@@ -1118,7 +1135,7 @@ var CR=[["Джерела графіка","2 з 2 збігаються"],["Дже
 rows.innerHTML="";CR.forEach(function(r){var li=document.createElement("li");li.innerHTML="<span>"+r[0]+"</span><b>"+r[1]+"</b>";rows.appendChild(li)});var li=document.createElement("li");li.className="last";li.innerHTML="<span>Висновок Чуйки</span><b>усе гаразд</b>";rows.appendChild(li);
 var SC=[
  {f:"hours",els:[".mtop",".hours",".hl",".hchips"],k:"Світло",h:"Година за годиною",p:"Твоя черга, жовті зони й відлік до події. Натисніть чип, і лишаться тільки потрібні години.",c:"#4cd08a",side:"sl"},
- {f:"plate",els:[".plate"],k:"Тривоги",h:"Шість джерел голосують",p:"Довірене джерело піднімає тривогу одразу, а голос і звук лунають разом із плашкою.",c:"#ff6b75",side:"sr"},
+ {f:"plate",els:[".plate"],k:"Тривоги",h:"Шість джерел голосують",p:"П'ять звичайних джерел і шосте, alerts.in.ua: воно бачить райони й громади, тому його слово важить більше. Але одне воно не вирішує. Довірене джерело піднімає тривогу одразу, а голос і звук лунають разом із плашкою.",c:"#ff6b75",side:"sr"},
  {f:"chk",els:[".chk",".hpn:last-of-type"],k:"Чуйка",h:"Чи можна вірити тому, що на екрані",p:"Перевіряє джерела: чи свіжі дані й чи збігаються між собою. А ще стежить за самою програмою. Каже просто: усе добре, джерела розходяться або дані застаріли.",c:"#5aa2ff",side:"sl"},
  {f:"rhy",els:[".mfoot",".hpn:first-of-type"],k:"Ритм світла",h:"Скільки можна вірити графіку",p:"Порівнює графік із тим, що справді було. Перші дні лише факти, з п'ятого попередній відсоток, з чотирнадцятого повний. Мало даних так і каже, без вигаданих відсотків.",c:"#f2c14e",side:"sr"}];
 var N=SC.length,cams=[];
