@@ -1,0 +1,95 @@
+<!doctype html><html lang="uk"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Маячок: крок 2</title><style>
+:root{--bg:#0a0d14;--card:#0c1018;--line:#1b2230;--text:#e7ecf5;--dim:#8d99ad;--blue:#5aa2ff;--green:#4cd08a;--yellow:#f2c14e;--red:#ff6b75}
+*{box-sizing:border-box}html,body{margin:0;background:transparent;color:var(--text);font:16px/1.55 "Segoe UI",Inter,system-ui,sans-serif}body{padding:1px}
+.slide{display:grid;grid-template-columns:1.2fr 1fr;gap:26px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;margin-bottom:18px}
+.slide.r{grid-template-columns:1fr 1.2fr}.slide.r .txt{order:-1}
+@media(max-width:780px){.slide,.slide.r{grid-template-columns:1fr}.slide.r .txt{order:0}}
+.win{background:#0a0e16;border:1px solid var(--line);border-radius:16px;padding:16px}
+.txt .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.txt h3{font-size:28px;line-height:1.15;margin:6px 0 10px}.txt p{color:var(--dim);margin:0 0 8px}.txt p b{color:var(--text)}
+.rp{margin-top:12px;font:inherit;font-size:13px;color:var(--dim);background:transparent;border:1px solid var(--line);border-radius:999px;padding:5px 14px;cursor:pointer}
+.rp:hover{color:var(--text);border-color:#2b3548}
+.mtop{display:flex;justify-content:space-between;color:var(--dim);font-size:13px;margin-bottom:10px}
+/* 1. години */
+.hrs{display:grid;grid-template-columns:repeat(24,1fr);gap:4px;height:48px;align-items:end;position:relative}
+.hrs i{display:block;height:22px;border-radius:3px;position:relative;transform-origin:bottom;transform:scaleY(.2);opacity:0;transition:transform .45s cubic-bezier(.215,.61,.355,1),opacity .35s,filter .2s}
+.hrs i.on{transform:scaleY(1);opacity:1}
+.hrs i.g{background:var(--green)}.hrs i.y{background:var(--yellow)}.hrs i.r{background:var(--red)}
+.hrs i.p.on{opacity:.5}.hrs i.c{height:34px}
+.hrs i:hover{filter:brightness(1.25)}
+.hrs i.ch u{position:absolute;left:50%;top:-14px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--blue)}
+.hrs i.ch u:after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid var(--blue);animation:rg 3s ease-out infinite}
+@keyframes rg{0%{transform:scale(1);opacity:.9}100%{transform:scale(3.4);opacity:0}}
+.hl{display:flex;gap:18px;margin-top:12px;color:var(--dim);font-size:12.5px;flex-wrap:wrap}
+.hl span:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.hl .a:before{background:var(--green)}.hl .b:before{background:var(--red)}.hl .c:before{background:var(--yellow)}
+.axis{display:flex;justify-content:space-between;color:#5b6678;font-size:11px;margin-top:6px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chips button{font:inherit;font-size:12.5px;color:var(--dim);background:transparent;border:1px solid var(--line);border-radius:999px;padding:4px 12px;cursor:pointer;transition:.25s}
+.chips button.on{color:var(--text);border-color:var(--blue);box-shadow:0 0 0 3px rgba(90,162,255,.12)}
+.cd{font-size:30px;font-weight:700;margin-top:10px;letter-spacing:.02em}.cd small{font-size:13px;color:var(--dim);font-weight:400;margin-left:8px}
+/* 2. джерела */
+.src{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.s{background:#0b0f18;border:1px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center;font-size:12.5px;transition:.45s}
+.s i{display:block;width:12px;height:12px;border-radius:50%;margin:0 auto 6px;background:#2b3548;transition:.45s}
+.s.q i{background:var(--green);box-shadow:0 0 10px rgba(76,208,138,.5)}
+.s.al{border-color:#5a2429;background:#150d11}.s.al i{background:var(--red);box-shadow:0 0 12px rgba(255,107,117,.7);animation:pl 1.4s infinite}
+.s.big{grid-column:span 3;display:flex;align-items:center;gap:12px;text-align:left;padding:10px 14px;border-color:#1f3a63}
+.s.big i{margin:0}.s.big em{font-style:normal;margin-left:auto;color:var(--dim);font-size:12px}
+.vd{margin-top:10px;border-radius:12px;padding:10px 14px;border:1px solid var(--line);transition:.5s}
+.vd b{font-size:20px;transition:.4s}.vd.red{border-color:#5a2429;background:#150d11}.vd.red b{color:var(--red)}
+.vd.yel b{color:var(--yellow)}.vd.grn b{color:var(--green)}
+@keyframes pl{50%{transform:scale(1.35)}}
+/* 3. чуйка */
+.ck{list-style:none;margin:0;padding:0}
+.ck li{display:flex;justify-content:space-between;gap:10px;padding:9px 2px;border-bottom:1px solid #121826;font-size:14px;opacity:0;transform:translateX(-12px);transition:.45s cubic-bezier(.2,.7,.2,1)}
+.ck li.on{opacity:1;transform:none}
+.ck li b{color:var(--green);font-weight:600}.ck li b:before{content:"✓ ";opacity:.9}
+.ck li.w b{color:var(--yellow)}.ck li.w b:before{content:"● "}
+.ck li.last{border:0;margin-top:4px;padding:10px 12px;border-radius:10px;background:#0b1612;border:1px solid #1d4a35}
+.ck li.last.on{animation:gl 2.4s ease-in-out infinite}
+@keyframes gl{50%{box-shadow:0 0 18px -4px rgba(76,208,138,.55)}}
+.eye{display:flex;align-items:center;gap:10px;margin-bottom:10px;color:var(--green);font-size:14px}
+.eye i{width:14px;height:14px;border-radius:50%;border:2px solid var(--green);position:relative}
+.eye i:after{content:"";position:absolute;inset:2px;border-radius:50%;background:var(--green);animation:pl 2.2s infinite}
+/* 4. ритм */
+.days{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;margin:6px 0 12px}
+.days i{height:26px;border-radius:5px;background:#1b2230;transition:.35s}
+.days i.f{background:var(--green)}.days i.p{background:var(--yellow)}
+.pct{font-size:34px;font-weight:700;min-height:44px}
+.pct small{display:block;font-size:13px;color:var(--dim);font-weight:400}
+.ph{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;font-size:12.5px;color:var(--dim)}
+.ph span{border:1px solid var(--line);border-radius:999px;padding:3px 10px;transition:.3s}
+.ph span.on{color:var(--text);border-color:var(--yellow)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.slide{margin:0}.txt h3{font-size:26px}
+</style><body>
+<div class="slide r" id="s2"><div class="win">
+ <div class="src" id="src"></div>
+ <div class="vd grn" id="vd"><b id="vt">Тихо</b> <span id="vu" style="color:var(--dim);font-size:13.5px"></span></div></div>
+ <div class="txt"><div class="k" style="color:var(--red)">Тривоги</div><h3>Шість джерел голосують</h3><p><b>П'ять звичайних і шосте, alerts.in.ua.</b> Воно бачить райони й громади, тому його слово важить більше. Але одне воно не вирішує.</p><p>Довірене джерело піднімає тривогу одразу, а голос і звук лунають разом із плашкою.</p><button class="rp" data-r="2">↻ Ще раз</button></div></div>
+<script>
+(function(){
+var reduce=matchMedia("(prefers-reduced-motion:reduce)").matches,T={};
+function later(k,fn,ms){(T[k]=T[k]||[]).push(setTimeout(fn,reduce?0:ms))}
+function clear(k){(T[k]||[]).forEach(clearTimeout);T[k]=[]}
+/* 2 */
+var host=document.getElementById("src"),els=[];
+["Основне","Клименко","JAAM","SKOG","UAL"].forEach(function(n){var d=document.createElement("div");d.className="s q";d.innerHTML="<i></i>"+n;host.appendChild(d);els.push(d)});
+var big=document.createElement("div");big.className="s big q";big.innerHTML="<i></i><b>alerts.in.ua</b><em>райони й громади</em>";host.appendChild(big);els.push(big);
+var vd=document.getElementById("vd"),vt=document.getElementById("vt"),vu=document.getElementById("vu");
+function setAl(a,t,u,c){els.forEach(function(e,i){later("2",function(){var on=a.indexOf(i)>=0;e.classList.toggle("al",on);e.classList.toggle("q",!on)},i*110)});later("2",function(){vd.className="vd "+c;vt.textContent=t;vu.textContent=u},700)}
+function p2(){clear("2");setAl([],"Тихо","усі, що відповіли, кажуть одне",'grn');
+ later("2",function(){setAl([1],"Тихо","одне кричить, п'ять мовчать: схоже на збій",'grn')},2400);
+ later("2",function(){setAl([0,5],"Тривога?","2 з 6: джерела розходяться",'yel')},5000);
+ later("2",function(){setAl([0,1,2,4,5],"Тривога","5 з 6: збіглися, лунає голос і звук",'red')},7600)}
+
+var go=p2,started=false;
+document.addEventListener("click",function(e){if(e.target.closest(".rp"))go()});
+function play(){if(!started){started=true;go()}}
+addEventListener("message",function(e){if(e.data==="play")play()});
+if(parent===window)play();
+function rs(){try{parent.postMessage({steph:document.body.scrollHeight+2,i:2},"*")}catch(e){}}
+if(window.ResizeObserver)new ResizeObserver(rs).observe(document.body);addEventListener("load",function(){rs();try{parent.postMessage({stepready:2},"*")}catch(e){}});
+})();
+</script></html>

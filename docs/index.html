@@ -629,6 +629,7 @@ html,body{overflow-x:clip}
 @keyframes hwave{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.28)}}
 .sworld.f-hours .hours b{transform-origin:bottom;animation:hwave 2.6s ease-in-out infinite;animation-delay:calc(var(--i)*70ms)}
 @media(prefers-reduced-motion:reduce){.sworld.f-hours .hours b{animation:none}}
+.stepsb{display:grid;gap:18px}.stepf{width:100%;border:0;display:block;background:transparent}
 </style>
 </head>
 <body>
@@ -668,6 +669,24 @@ html,body{overflow-x:clip}
 
 <h2 id="inside" class="reveal" data-mood="radar">Подивіться зсередини</h2>
 <section class="story" id="story" aria-label="Подорож усередину Маячка"><div class="sstage" id="sstage"><div class="sglow" id="sglow"></div><div class="sworld" id="sworld"></div><div class="scaps" id="scaps"></div><div class="sdots" id="sdots"></div><div class="sbar"><i id="sbar"></i></div></div></section>
+
+<h2 id="steps" class="reveal">Як це працює: крок за кроком</h2>
+<p class="reveal" style="color:var(--dim);margin:-6px 0 18px;max-width:780px">Чотири короткі історії. Кожна сама «грає», коли дійдете до неї, а кнопка «Ще раз» запускає знову. Це макет: дані тут не живі.</p>
+<div class="stepsb">
+<iframe class="stepf" data-i="1" src="steps/s1.html" loading="lazy" scrolling="no" title="Година за годиною" style="height:430px"></iframe>
+<iframe class="stepf" data-i="2" src="steps/s2.html" loading="lazy" scrolling="no" title="Шість джерел голосують" style="height:430px"></iframe>
+<iframe class="stepf" data-i="3" src="steps/s3.html" loading="lazy" scrolling="no" title="Чи можна вірити тому, що на екрані" style="height:430px"></iframe>
+<iframe class="stepf" data-i="4" src="steps/s4.html" loading="lazy" scrolling="no" title="Скільки можна вірити графіку" style="height:430px"></iframe>
+</div>
+<script>
+(function(){var fr=[].slice.call(document.querySelectorAll(".stepf")),vis={},rdy={};
+function tryPlay(i,f){if(vis[i]&&rdy[i]&&f.contentWindow)f.contentWindow.postMessage("play","*")}
+addEventListener("message",function(e){var d=e.data;if(!d||typeof d!=="object")return;
+ fr.forEach(function(f){if(f.contentWindow!==e.source)return;var i=f.dataset.i;
+  if(d.steph)f.style.height=d.steph+"px";if(d.stepready){rdy[i]=1;tryPlay(i,f)}})});
+if("IntersectionObserver" in window){var io=new IntersectionObserver(function(en){en.forEach(function(x){var i=x.target.dataset.i;if(x.isIntersecting){vis[i]=1;tryPlay(i,x.target)}})},{threshold:.4});fr.forEach(function(f){io.observe(f)})}
+else fr.forEach(function(f){vis[f.dataset.i]=1;f.addEventListener("load",function(){rdy[f.dataset.i]=1;tryPlay(f.dataset.i,f)})})})();
+</script>
 
 <h2 id="what" class="reveal">Що вміє</h2>
 <div class="grid">
