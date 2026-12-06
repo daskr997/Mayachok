@@ -1,0 +1,27 @@
+name: probe-sources
+# Разовая проверка: пускают ли сайты операторов запросы с серверов GitHub. Запускается только вручную.
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check sources
+        run: |
+          check() {
+            name="$1"; url="$2"
+            out=$(curl -sS -L -m 20 -A "Mayachok" -o /tmp/body -w "%{http_code} %{size_download} bytes %{time_total}s" "$url" 2>&1) || out="ERROR $out"
+            head=$(head -c 80 /tmp/body 2>/dev/null | tr '\n\r' '  ')
+            echo "$name | $out | $head"
+            echo "| $name | $out |" >> "$GITHUB_STEP_SUMMARY"
+          }
+          echo "| Источник | Ответ |" >> "$GITHUB_STEP_SUMMARY"
+          echo "|---|---|" >> "$GITHUB_STEP_SUMMARY"
+          check "Миколаїв оператор: график" "https://off.energy.mk.ua/api/v2/schedule/active"
+          check "Миколаїв оператор: time-series" "https://off.energy.mk.ua/api/schedule/time-series"
+          check "Миколаїв оператор: очереди" "https://off.energy.mk.ua/api/outage-queue/by-type/3"
+          check "ДТЕК Дніпро: страница" "https://www.dtek-dnem.com.ua/ua/shutdowns"
+          check "ДТЕК Одеса: страница" "https://www.dtek-oem.com.ua/ua/shutdowns"
+          check "Зеркало: index" "https://raw.githubusercontent.com/mrkaktuz/outages-data/data/index.json"
+          check "GPV: yaroslav2901" "https://api.github.com/repos/yaroslav2901/OE_OUTAGE_DATA/contents/data"
+          check "GPV: Baskerville42" "https://api.github.com/repos/Baskerville42/outage-data-ua/contents/data"
