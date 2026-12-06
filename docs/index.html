@@ -48,7 +48,7 @@ h2{font-size:30px;margin:70px 0 24px}
 .note b{color:var(--text)}
 details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px}
 summary{cursor:pointer;font-weight:600}details p{color:var(--dim);margin:10px 0 0}
-.thx{max-width:560px;margin:0 auto 18px;line-height:1.55}.thx a{color:var(--blue,#5aa2ff)}footer{border-top:1px solid var(--line);margin-top:80px;padding:30px 0 50px;color:var(--dim);font-size:14.5px;text-align:center}
+.thx{max-width:560px;margin:0 auto 18px;line-height:1.55}.thx a{color:var(--blue,#5aa2ff);text-decoration:underline}footer a{text-decoration:underline}footer{border-top:1px solid var(--line);margin-top:80px;padding:30px 0 50px;color:var(--dim);font-size:14.5px;text-align:center}
 
 body:before{content:"";position:fixed;inset:-20% -10% auto -10%;height:70vh;background:radial-gradient(40% 50% at 30% 30%,rgba(90,162,255,.16),transparent 70%),radial-gradient(35% 45% at 75% 20%,rgba(242,193,78,.10),transparent 70%);z-index:-1;animation:drift 18s ease-in-out infinite alternate}
 @keyframes drift{to{transform:translate(40px,30px) scale(1.08)}}
@@ -610,7 +610,7 @@ html,body{overflow-x:clip}
 @keyframes rbob{50%{transform:translateX(-50%) translateY(-8px)}}
 .rl{position:absolute;top:50%;transform:translateY(-50%);width:232px;cursor:pointer}
 .rl.r{left:calc(100% + 18px)}.rl.l{right:calc(100% + 18px);text-align:right}
-.rl h4{margin:0 0 5px;font-size:16px;line-height:1.25;color:var(--text)}
+.rl h3{margin:0 0 5px;font-size:16px;line-height:1.25;color:var(--text)}
 .rch{display:inline-block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:999px;border:1px solid #2a3650;color:var(--dim)}
 .k-done .rch{color:#4cd08a;border-color:#245a3d}.k-now .rch{color:#f2c14e;border-color:#6b5420}.k-nx .rch{color:#5aa2ff;border-color:#264a80}
 .rm .rl{top:calc(100% + 18px);left:50%;right:auto;transform:translateX(-50%);width:min(230px,58vw);text-align:center}
@@ -624,7 +624,7 @@ html,body{overflow-x:clip}
 .g3 .wc,.g2 .wc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}.g3 .wc h3,.g2 .wc h3{margin:0 0 8px;font-size:17px}.g3 .wc p,.g2 .wc p{margin:0;color:var(--dim)}
 .stn{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#16233a;color:var(--blue);font-weight:700;margin-bottom:10px}
 .dlc{border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:var(--card);margin-top:14px;color:var(--dim)}.dlc b{color:var(--text)}.dlc code{background:#0c1119;border:1px solid var(--line);border-radius:8px;padding:2px 8px;color:var(--text);word-break:break-all}
-.cred a{color:var(--blue)}
+.cred a{color:var(--blue);text-decoration:underline}
 @media(max-width:760px){.g3,.g2{grid-template-columns:1fr}}
 @keyframes hwave{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.28)}}
 .sworld.f-hours .hours b{transform-origin:bottom;animation:hwave 2.6s ease-in-out infinite;animation-delay:calc(var(--i)*70ms)}
@@ -1346,9 +1346,9 @@ var svg=host.querySelector("svg"),pb=svg.querySelector(".rbase"),pd=svg.querySel
 var nodes=[],pops=[],open=-1,sepi=-1,sep=null;
 items.forEach(function(it,i){if(sepi<0&&it.k==="nx")sepi=i-1;
  var n=document.createElement("div");n.className="rn k-"+it.k;
- n.innerHTML='<button type="button" class="rc" aria-expanded="false" aria-label="'+E(it.v+": "+it.t)+'"><span>'+E(it.v)+'</span></button>'+(it.k==="now"?'<div class="rme"><b>Ви тут</b><svg viewBox="-26 -26 52 52" width="38" height="38" aria-hidden="true"><circle r="24" fill="#0b111c" stroke="#f2c14e" stroke-width="3"/><path d="M4-15L-9 3h8l-3 12L9-4H1z" fill="#f2c14e"/></svg></div>':'')+'<div class="rl"><h4>'+E(it.t)+'</h4><span class="rch">'+E(it.c)+'</span></div>';
+ n.innerHTML='<button type="button" class="rc" aria-expanded="false" aria-label="'+E(it.v+": "+it.t)+'"><span>'+E(it.v)+'</span></button>'+(it.k==="now"?'<div class="rme"><b>Ви тут</b><svg viewBox="-26 -26 52 52" width="38" height="38" aria-hidden="true"><circle r="24" fill="#0b111c" stroke="#f2c14e" stroke-width="3"/><path d="M4-15L-9 3h8l-3 12L9-4H1z" fill="#f2c14e"/></svg></div>':'')+'<div class="rl"><h3>'+E(it.t)+'</h3><span class="rch">'+E(it.c)+'</span></div>';
  host.appendChild(n);nodes.push(n);
- var d=document.createElement("div");d.className="rd";d.setAttribute("role","dialog");d.innerHTML='<h5>'+E(it.v+" · "+it.t)+'</h5>'+it.b;host.appendChild(d);pops.push(d);
+ var d=document.createElement("div");d.className="rd";d.setAttribute("role","dialog");d.setAttribute("aria-label",it.v+" · "+it.t);d.innerHTML='<h5>'+E(it.v+" · "+it.t)+'</h5>'+it.b;host.appendChild(d);pops.push(d);
  var tg=function(e){e.stopPropagation();toggle(i)};n.querySelector(".rc").onclick=tg;n.querySelector(".rl").onclick=tg});
 if(sepi>=0){sep=document.createElement("div");sep.className="rsep";sep.textContent="Далі: плани";host.appendChild(sep)}
 var pos=[],L=1,W=0,mob=false;
