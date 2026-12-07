@@ -1,0 +1,371 @@
+#!/usr/bin/env python3
+"""Збирач графіків Маячка: раз на ~15 хв качає графік відключень з кількох джерел і дописує КОЖНУ нову версію.
+
+Працює на GitHub Actions у публічному репозиторії, тож ПК користувача вмикати не треба.
+Ритм у програмі читає з сайту лише маленький підсумок (docs/data/schedules/<оператор>__<черга>.json):
+скільки разів змінювався графік, наскільки перший варіант збігся з останнім, наскільки розходились джерела.
+
+Файли (усе в --out, зазвичай docs/data):
+  schedules/<op>__<група>.json  — підсумок для програми: days (30 діб) і stats
+  versions/<op>__<група>.json   — сирі версії за останні 3 доби (додаються лише коли щось змінилось)
+  schedules/_status.json        — «збирач живий»: час останньої перевірки й які джерела відповіли
+
+Лише стандартна бібліотека + requests. Нічого не вигадуємо: джерело не відповіло — версія не пишеться.
+"""
+import argparse
+import datetime as dt
+import json
+import os
+import re
+import sys
+from zoneinfo import ZoneInfo
+
+TZ = ZoneInfo("Europe/Kyiv")
+MIRROR = "https://raw.githubusercontent.com/mrkaktuz/outages-data/data/"
+OPER_BASE = "https://off.energy.mk.ua"
+KEEP_VERSION_DAYS = 3      # стільки діб тримаємо сирі версії
+KEEP_SUMMARY_DAYS = 30     # стільки діб тримаємо підсумки
+LATE_PUBLISH_HOUR = 22     # порожній «завтра» після цієї години вважаємо опублікованим порожнім
+HEARTBEAT_MIN = 60         # «живий» пишемо не частіше, щоб не засмічувати історію комітів
+_NAME = re.compile(r"\d+\.\d+")
+
+
+# ───────────────────────── розбір джерел (без мережі) ─────────────────────────
+def merge(spans):
+    out = []
+    for s, e in sorted(spans):
+        if out and s <= out[-1][1]:
+            out[-1] = (out[-1][0], max(out[-1][1], e))
+        else:
+            out.append((s, e))
+    return out
+
+
+def parse_mirror(data):
+    """Файл дзеркала → ({група: {"off": [(a,b)], "maybe": [...]}}, updatedAt). Несправне дзеркало → None."""
+    if not isinstance(data, dict) or (data.get("status") or {}).get("ok", True) is False:
+        return None
+    groups = {}
+    for name, sched in (data.get("schedules") or {}).items():
+        off, maybe = [], []
+        for i in (sched or {}).get("intervals", []):
+            pair = (dt.datetime.fromisoformat(i["start"]), dt.datetime.fromisoformat(i["end"]))
+            (off if i.get("kind") == "off" else maybe).append(pair)
+        groups[name] = {"off": merge(off), "maybe": merge(maybe)}
+    return groups, data.get("updatedAt")
+
+
+def _secs(t):
+    h, m, *s = (int(x) for x in str(t).split(":"))
+    return h * 3600 + m * 60 + (s[0] if s else 0)
+
+
+def _local_day(ts):
+    """Місцева північ доби, якої стосується мітка `from` (вона в UTC: 22:00Z = місцева північ наступної доби)."""
+    loc = dt.datetime.fromisoformat(str(ts).replace("Z", "+00:00")).astimezone(TZ)
+    d = loc.date() + dt.timedelta(days=1) if loc.hour >= 12 else loc.date()
+    return dt.datetime(d.year, d.month, d.day, tzinfo=TZ)
+
+
+def parse_operator(schedules, time_series, queues):
+    """Сайт оператора → ({група: {"off","maybe"}}, updated). Проміжки доби, активні графіки, черги."""
+    qname = {}
+    for q in queues or []:
+        m = _NAME.search(str(q.get("name", "")))
+        if m and q.get("id") is not None:
+            qname[q["id"]] = m.group(0)
+    slots = {t["id"]: (_secs(t["start"]), _secs(t["end"])) for t in time_series or [] if t.get("id") is not None}
+    raw = {g: {"off": [], "maybe": []} for g in set(qname.values())}
+    updated = None
+    for sch in schedules or []:
+        base = _local_day(sch.get("from"))
+        for s in sch.get("series") or []:
+            g = qname.get(s.get("outage_queue_id"))
+            if g is None or s.get("time_series_id") not in slots:
+                continue
+            a_s, b_s = slots[s["time_series_id"]]
+            if b_s <= a_s:
+                b_s += 86400
+            span = (base + dt.timedelta(seconds=a_s), base + dt.timedelta(seconds=b_s))
+            kind = str(s.get("type", "")).upper()
+            if kind in ("OFF", "SURE_OFF"):
+                raw[g]["off"].append(span)
+            elif kind == "PROBABLY_OFF":
+                raw[g]["maybe"].append(span)
+            u = s.get("updated_at") or s.get("created_at")
+            if u and (updated is None or str(u) > updated):
+                updated = str(u)
+    return {g: {"off": merge(v["off"]), "maybe": merge(v["maybe"])} for g, v in raw.items()}, updated
+
+
+# ───────────────────────── доба в хвилинах ─────────────────────────
+def clip(spans, day):
+    """Проміжки → відрізки в хвилинах від місцевої півночі доби `day` (date): [[a, b], …]."""
+    start = dt.datetime.combine(day, dt.time.min, tzinfo=TZ)
+    end = start + dt.timedelta(days=1)
+    out = []
+    for s, e in spans or []:
+        lo, hi = max(s.astimezone(TZ), start), min(e.astimezone(TZ), end)
+        if hi > lo:
+            out.append([int((lo - start).total_seconds() // 60), int((hi - start).total_seconds() // 60)])
+    return sorted(out)
+
+
+def minutes(segs):
+    m = set()
+    for a, b in segs or []:
+        m.update(range(int(a), int(b)))
+    return m
+
+
+def overlap(first, last):
+    """Частка збігу двох планів доби 0..1; обидва порожні — це «відключень не було», збіг повний."""
+    a, b = minutes(first), minutes(last)
+    union = a | b
+    return 1.0 if not union else len(a & b) / len(union)
+
+
+def day_view(off, now):
+    """Що записуємо у версію: сьогодні завжди, завтра — лише якщо там є відключення (порожнє завтра ≠ «опубліковано»)."""
+    today = now.date()
+    out = {}
+    for add in (0, 1):
+        d = today + dt.timedelta(days=add)
+        segs = clip(off, d)
+        if add == 0 or segs:
+            out[d.isoformat()] = segs
+    return out
+
+
+# ───────────────────────── версії ─────────────────────────
+def changed(prev_days, cur_days, today):
+    """Чи змінився графік. Порівнюємо лише доби від сьогодні й далі; відсутня доба = порожня (опівночі ключі зсуваються — це не зміна)."""
+    t = today.isoformat()
+    for d in set(prev_days) | set(cur_days):
+        if d >= t and prev_days.get(d, []) != cur_days.get(d, []):
+            return True
+    return False
+
+
+def add_version(vdata, src, days, updated, now):
+    """Дописує версію джерела, якщо щось змінилось. Графік, що раптом став повністю порожнім, приймаємо лише з другого разу
+    (це частіше збій джерела, ніж рішення оператора). Повертає True, якщо файл змінився."""
+    vers = vdata.setdefault("versions", [])
+    prev = next((v for v in reversed(vers) if v["src"] == src), None)
+    susp = vdata.setdefault("suspect", {})
+    if prev is None:
+        vers.append({"t": now.isoformat(timespec="seconds"), "src": src, "updated": updated, "days": days})
+        return True
+    if not changed(prev["days"], days, now.date()):
+        if susp.pop(src, None) is not None:
+            return True
+        return False
+    all_empty = not any(days.get(d) for d in days if d >= now.date().isoformat())
+    prev_has = any(prev["days"].get(d) for d in prev["days"] if d >= now.date().isoformat())
+    if all_empty and prev_has and src not in susp:
+        susp[src] = now.isoformat(timespec="seconds")
+        return True
+    susp.pop(src, None)
+    vers.append({"t": now.isoformat(timespec="seconds"), "src": src, "updated": updated, "days": days})
+    return True
+
+
+def prune_versions(vdata, now):
+    cutoff = (now.date() - dt.timedelta(days=KEEP_VERSION_DAYS)).isoformat()
+    before = len(vdata.get("versions", []))
+    vdata["versions"] = [v for v in vdata.get("versions", []) if v["t"][:10] >= cutoff]
+    return len(vdata["versions"]) != before
+
+
+# ───────────────────────── підсумок доби ─────────────────────────
+def _series(vers, src, iso):
+    """Версії джерела, що стосуються доби iso: [(коли, відрізки)] — лише коли план доби змінювався.
+    Версії, зроблені вже після цієї доби, не беремо: далі ключ доби зникає з версій, це не «зміна»."""
+    out, last = [], None
+    for v in vers:
+        if v["src"] != src or v["t"][:10] > iso:
+            continue
+        if iso not in v["days"] and last is None:
+            continue
+        segs = v["days"].get(iso, [])
+        if last is None or segs != last:
+            out.append((dt.datetime.fromisoformat(v["t"]), segs))
+            last = segs
+    return out
+
+
+def _diverge(vers, iso):
+    """Найбільша розбіжність двох джерел за добу, у хвилинах (різниця множин хвилин)."""
+    best, latest = 0, {}
+    lo = (dt.date.fromisoformat(iso) - dt.timedelta(days=1)).isoformat()
+    for v in vers:
+        if not (lo <= v["t"][:10] <= iso):
+            continue
+        latest[v["src"]] = minutes(v["days"].get(iso, []))
+        if len(latest) == 2:
+            a, b = latest.values()
+            best = max(best, len(a ^ b))
+    return best
+
+
+def summarize_day(vers, iso, now):
+    """Підсумок доби iso за версіями. Основне джерело — оператор, якщо він відповідав, інакше дзеркало.
+    changes — скільки разів план доби мінявся ПІСЛЯ першої публікації; first/last — перший і останній варіант."""
+    day = dt.date.fromisoformat(iso)
+    src = "oper" if any(v["src"] == "oper" for v in vers) else "mirror"
+    ser = _series(vers, src, iso)
+    if not ser:
+        return None
+    nonempty = [i for i, (_, s) in enumerate(ser) if s]
+    closed = day < now.date()
+    if nonempty:
+        i0 = nonempty[0]
+        first_t, first, last = ser[i0][0], ser[i0][1], ser[-1][1]
+        changes, kind = len(ser) - 1 - i0, "outages"
+    else:
+        if day > now.date():
+            return {"date": iso, "kind": "open", "closed": False}
+        first_t, first, last, changes, kind = None, [], [], 0, "none"
+    start = dt.datetime.combine(day, dt.time.min, tzinfo=TZ)
+    per_src = {s: max(0, len(_series(vers, s, iso)) - 1) for s in sorted({v["src"] for v in vers}) if _series(vers, s, iso)}
+    return {"date": iso, "kind": kind, "closed": closed, "src": src, "pre": bool(first_t and first_t < start),
+            "first_seen": first_t.isoformat(timespec="minutes") if first_t else None,
+            "first": first, "last": last, "changes": changes,
+            "pct": round(100 * overlap(first, last)), "diverge_min": _diverge(vers, iso), "per_src": per_src}
+
+
+def refresh_summary(sdata, vdata, now):
+    """Перераховує відкриті доби, закриті (минулі) заморожує, старе прибирає, рахує stats."""
+    days = sdata.setdefault("days", {})
+    vers = vdata.get("versions", [])
+    dates = {d for v in vers for d in v["days"]}
+    for iso in sorted(dates):
+        old = days.get(iso)
+        if old and old.get("closed") and old.get("frozen"):
+            continue
+        s = summarize_day(vers, iso, now)
+        if s is None:
+            continue
+        if s.get("closed"):
+            s["frozen"] = True
+        days[iso] = s
+    cutoff = (now.date() - dt.timedelta(days=KEEP_SUMMARY_DAYS)).isoformat()
+    for iso in [k for k in days if k < cutoff]:
+        del days[iso]
+    sdata["stats"] = stats(days)
+    sdata["v"] = 1
+
+
+def stats(days):
+    """Те, що показує верхня картка Ритму: скільки закритих діб, у скількох графік змінювався, середній збіг."""
+    closed = [d for d in days.values() if d.get("closed") and d.get("kind") in ("outages", "none")]
+    if not closed:
+        return {"days": 0, "changed_days": 0, "changed_pct": None, "avg_match": None}
+    ch = sum(1 for d in closed if d.get("changes", 0) > 0)
+    return {"days": len(closed), "changed_days": ch, "changed_pct": round(100 * ch / len(closed)),
+            "avg_match": round(sum(d["pct"] for d in closed) / len(closed))}
+
+
+# ───────────────────────── файли ─────────────────────────
+def _read(path, default):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return default
+
+
+def _write(path, data):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    text = json.dumps(data, ensure_ascii=False, indent=1, sort_keys=True)
+    try:
+        with open(path, encoding="utf-8") as f:
+            if f.read() == text:
+                return False
+    except OSError:
+        pass
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        f.write(text)
+    os.replace(tmp, path)
+    return True
+
+
+def safe_name(op, group):
+    return re.sub(r"[^0-9A-Za-z._-]", "_", f"{op}__{group}")
+
+
+def record(out_dir, op, group, src, spans, updated, now):
+    """Усе для однієї пари (оператор, черга, джерело): версія → підсумок. Повертає True, якщо щось записано."""
+    vpath = os.path.join(out_dir, "versions", safe_name(op, group) + ".json")
+    spath = os.path.join(out_dir, "schedules", safe_name(op, group) + ".json")
+    vdata = _read(vpath, {"v": 1, "op": op, "group": group, "versions": []})
+    sdata = _read(spath, {"v": 1, "op": op, "group": group, "days": {}})
+    ch = add_version(vdata, src, day_view(spans, now), updated, now)
+    ch = prune_versions(vdata, now) or ch
+    refresh_summary(sdata, vdata, now)
+    a = _write(vpath, vdata)
+    b = _write(spath, sdata)
+    return ch or a or b
+
+
+def heartbeat(out_dir, ok, now):
+    path = os.path.join(out_dir, "schedules", "_status.json")
+    old = _read(path, {})
+    try:
+        age = (now - dt.datetime.fromisoformat(old["checked"])).total_seconds() / 60
+    except Exception:
+        age = 10 ** 6
+    if age < HEARTBEAT_MIN and old.get("ok") == ok:
+        return False
+    return _write(path, {"v": 1, "checked": now.isoformat(timespec="minutes"), "ok": ok})
+
+
+# ───────────────────────── мережа ─────────────────────────
+def _get_json(url):
+    import requests
+    r = requests.get(url, timeout=20, headers={"User-Agent": "MayachokCollector"})
+    r.raise_for_status()
+    return r.json()
+
+
+def run(out_dir, ops=("mykolaiv",), now=None, get=_get_json):
+    now = now or dt.datetime.now(TZ)
+    ok, wrote = {}, False
+    for op in ops:
+        mir = oper = None
+        try:
+            mir = parse_mirror(get(MIRROR + f"{op}.json"))
+            ok[f"{op}/mirror"] = mir is not None
+        except Exception as e:
+            ok[f"{op}/mirror"] = False
+            print(f"mirror {op}: {e}", file=sys.stderr)
+        if op == "mykolaiv":
+            try:
+                oper = parse_operator(get(OPER_BASE + "/api/v2/schedule/active"), get(OPER_BASE + "/api/schedule/time-series"),
+                                      get(OPER_BASE + "/api/outage-queue/by-type/3"))
+                ok[f"{op}/oper"] = True
+            except Exception as e:
+                ok[f"{op}/oper"] = False
+                print(f"operator {op}: {e}", file=sys.stderr)
+        for src, res in (("mirror", mir), ("oper", oper)):
+            if not res:
+                continue
+            groups, updated = res
+            for group, sp in groups.items():
+                wrote = record(out_dir, op, group, src, sp["off"], updated, now) or wrote
+    wrote = heartbeat(out_dir, ok, now) or wrote
+    return wrote
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--out", default="docs/data")
+    ap.add_argument("--ops", default="mykolaiv", help="оператори через кому")
+    a = ap.parse_args(argv)
+    run(a.out, tuple(x for x in a.ops.split(",") if x))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,174 @@
+"""Тести збирача: python -m pytest collector -q"""
+import datetime as dt
+import json
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(__file__))
+import collect as c  # noqa: E402
+
+TZ = c.TZ
+
+
+def T(day, h=0, m=0):
+    return dt.datetime(2026, 12, day, h, m, tzinfo=TZ)
+
+
+def span(day, h1, h2):
+    return (T(day, h1), T(day, h2))
+
+
+def rec(out, src, spans, now, op="mykolaiv", g="5.2"):
+    return c.record(str(out), op, g, src, spans, None, now)
+
+
+def load(out, name="mykolaiv__5.2.json", kind="schedules"):
+    with open(os.path.join(str(out), kind, name), encoding="utf-8") as f:
+        return json.load(f)
+
+
+# ── розбір джерел ──
+def test_parse_mirror_groups_and_bad_status():
+    data = {"updatedAt": "x", "status": {"ok": True}, "schedules": {"5.2": {"intervals": [
+        {"start": "2026-12-07T12:00:00+02:00", "end": "2026-12-07T13:30:00+02:00", "kind": "off"},
+        {"start": "2026-12-07T13:30:00+02:00", "end": "2026-12-07T14:00:00+02:00", "kind": "maybe"}]}}}
+    groups, upd = c.parse_mirror(data)
+    assert upd == "x" and len(groups["5.2"]["off"]) == 1 and len(groups["5.2"]["maybe"]) == 1
+    assert c.parse_mirror({"status": {"ok": False}, "schedules": {}}) is None
+
+
+def test_parse_operator_queue_and_midnight_end():
+    queues = [{"id": 1, "name": "Черга 5.2"}, {"id": 2, "name": "Черга 1.1"}]
+    ts = [{"id": 10, "start": "23:00:00", "end": "00:00:00"}]
+    sch = [{"from": "2026-12-06T22:00:00Z", "series": [{"outage_queue_id": 1, "time_series_id": 10, "type": "OFF"}]}]
+    groups, _ = c.parse_operator(sch, ts, queues)
+    off = groups["5.2"]["off"]
+    assert off[0][0] == T(7, 23) and off[0][1] == T(8, 0)
+    assert groups["1.1"]["off"] == []
+
+
+# ── зміни й версії ──
+def test_first_run_records_and_same_data_is_not_a_change(tmp_path):
+    now = T(7, 10)
+    assert rec(tmp_path, "mirror", [span(7, 12, 14)], now)
+    assert not rec(tmp_path, "mirror", [span(7, 12, 14)], T(7, 10, 15))
+    assert len(load(tmp_path, kind="versions")["versions"]) == 1
+
+
+def test_schedule_change_adds_version_and_counts(tmp_path):
+    rec(tmp_path, "mirror", [span(7, 12, 14)], T(7, 8))
+    rec(tmp_path, "mirror", [span(7, 12, 15)], T(7, 9))
+    rec(tmp_path, "mirror", [span(7, 11, 15)], T(7, 10))
+    s = load(tmp_path)["days"]["2026-12-07"]
+    assert s["changes"] == 2 and s["kind"] == "outages" and s["first"] == [[720, 840]] and s["last"] == [[660, 900]]
+    assert 0 < s["pct"] < 100
+
+
+def test_midnight_key_shift_is_not_a_change(tmp_path):
+    # 7-го ввечері знаємо завтра (8-ме); о 00:05 8-ме стало «сьогодні» з тим самим планом
+    rec(tmp_path, "mirror", [span(7, 12, 14), span(8, 9, 11)], T(7, 23))
+    rec(tmp_path, "mirror", [span(8, 9, 11)], T(8, 0, 5))
+    assert len(load(tmp_path, kind="versions")["versions"]) == 1      # нової версії нема: це той самий план
+    d = load(tmp_path)["days"]["2026-12-08"]
+    assert d["changes"] == 0 and d["pre"] is True       # план бачили до початку доби
+
+
+def test_day_after_midnight_not_counted_as_change_for_yesterday(tmp_path):
+    rec(tmp_path, "mirror", [span(7, 12, 14)], T(7, 10))
+    rec(tmp_path, "mirror", [span(8, 9, 11)], T(8, 0, 5))        # 7-ме зникло з версій: не «зміна до порожнього»
+    rec(tmp_path, "mirror", [span(8, 9, 11)], T(8, 1))
+    assert load(tmp_path)["days"]["2026-12-07"]["changes"] == 0
+
+
+def test_day_without_outages_is_data_100_percent(tmp_path):
+    for h in (6, 12, 20):
+        rec(tmp_path, "mirror", [], T(9, h))                      # Сб/Нд: відключень нема
+    rec(tmp_path, "mirror", [], T(10, 1))
+    d = load(tmp_path)["days"]["2026-12-09"]
+    assert d["kind"] == "none" and d["pct"] == 100 and d["changes"] == 0 and d["closed"] is True
+
+
+def test_empty_tomorrow_is_not_a_published_day(tmp_path):
+    rec(tmp_path, "mirror", [span(7, 12, 14)], T(7, 10))
+    days = load(tmp_path)["days"]
+    assert "2026-12-08" not in days                                # завтра ще немає: нічого не вигадуємо
+
+
+def test_suddenly_empty_schedule_needs_second_confirmation(tmp_path):
+    rec(tmp_path, "oper", [span(7, 18, 20)], T(7, 10))
+    rec(tmp_path, "oper", [], T(7, 10, 15))                        # раптом порожньо: підозра, у версії не пишемо
+    v = load(tmp_path, kind="versions")
+    assert len(v["versions"]) == 1 and "oper" in v["suspect"]
+    rec(tmp_path, "oper", [span(7, 18, 20)], T(7, 10, 30))        # повернулось: це був збій
+    v = load(tmp_path, kind="versions")
+    assert len(v["versions"]) == 1 and "oper" not in v["suspect"]
+
+
+def test_empty_twice_is_accepted(tmp_path):
+    rec(tmp_path, "oper", [span(7, 18, 20)], T(7, 10))
+    rec(tmp_path, "oper", [], T(7, 10, 15))
+    rec(tmp_path, "oper", [], T(7, 10, 30))
+    assert len(load(tmp_path, kind="versions")["versions"]) == 2
+
+
+def test_two_sources_diverge_and_primary_is_operator(tmp_path):
+    rec(tmp_path, "mirror", [span(7, 12, 13)], T(7, 9, 8))
+    rec(tmp_path, "oper", [span(7, 11, 13)], T(7, 9, 10))
+    d = load(tmp_path)["days"]["2026-12-07"]
+    assert d["src"] == "oper" and d["diverge_min"] == 60 and set(d["per_src"]) == {"mirror", "oper"}
+
+
+# ── підсумки, прунінг ──
+def test_closed_day_is_frozen_and_stats(tmp_path):
+    rec(tmp_path, "mirror", [span(7, 12, 14)], T(7, 8))
+    rec(tmp_path, "mirror", [span(7, 12, 15)], T(7, 9))
+    rec(tmp_path, "mirror", [span(8, 9, 10)], T(8, 1))
+    s = load(tmp_path)
+    d = s["days"]["2026-12-07"]
+    assert d["closed"] and d["frozen"] and d["changes"] == 1
+    assert s["stats"]["days"] == 1 and s["stats"]["changed_days"] == 1 and s["stats"]["changed_pct"] == 100
+
+
+def test_versions_pruned_after_3_days_but_summary_kept(tmp_path):
+    rec(tmp_path, "mirror", [span(1, 12, 14)], T(1, 8))
+    rec(tmp_path, "mirror", [span(1, 12, 15)], T(1, 9))
+    rec(tmp_path, "mirror", [span(2, 9, 10)], T(2, 1))
+    for day in (3, 4, 5, 6, 7):
+        rec(tmp_path, "mirror", [span(day, 9, 10)], T(day, 12))
+    vers = load(tmp_path, kind="versions")["versions"]
+    assert all(v["t"][:10] >= "2025-12-04"[:5] + "12-04" for v in vers)
+    assert load(tmp_path)["days"]["2026-12-01"]["changes"] == 1      # підсумок живе, хоч сирих версій уже нема
+
+
+def test_stats_empty():
+    assert c.stats({})["days"] == 0 and c.stats({})["changed_pct"] is None
+
+
+# ── запуск ──
+def test_run_survives_dead_source_and_writes_nothing_invented(tmp_path):
+    def get(url):
+        raise OSError("network down")
+    c.run(str(tmp_path), now=T(7, 10), get=get)
+    st = load(tmp_path, "_status.json")
+    assert st["ok"] == {"mykolaiv/mirror": False, "mykolaiv/oper": False}
+    assert not os.path.exists(os.path.join(str(tmp_path), "versions"))
+
+
+def test_run_with_fake_sources(tmp_path):
+    mirror = {"updatedAt": "u", "status": {"ok": True}, "schedules": {"5.2": {"intervals": [
+        {"start": "2026-12-07T12:00:00+02:00", "end": "2026-12-07T13:30:00+02:00", "kind": "off"}]}}}
+
+    def get(url):
+        if url.endswith("mykolaiv.json"):
+            return mirror
+        raise OSError("no operator")
+    assert c.run(str(tmp_path), now=T(7, 10), get=get)
+    assert load(tmp_path)["days"]["2026-12-07"]["first"] == [[720, 810]]
+    assert not c.run(str(tmp_path), now=T(7, 10, 15), get=get)       # нічого не змінилось → нічого й не пишемо (нема зайвих комітів)
+
+
+def test_heartbeat_not_written_every_run(tmp_path):
+    assert c.heartbeat(str(tmp_path), {"a": True}, T(7, 10))
+    assert not c.heartbeat(str(tmp_path), {"a": True}, T(7, 10, 20))
+    assert c.heartbeat(str(tmp_path), {"a": True}, T(7, 11, 30))
+    assert c.heartbeat(str(tmp_path), {"a": False}, T(7, 11, 40))
