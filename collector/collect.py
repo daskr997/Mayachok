@@ -27,6 +27,10 @@ KEEP_VERSION_DAYS = 3      # стільки діб тримаємо сирі в�
 KEEP_SUMMARY_DAYS = 30     # стільки діб тримаємо підсумки
 LATE_PUBLISH_HOUR = 22     # порожній «завтра» після цієї години вважаємо опублікованим порожнім
 HEARTBEAT_MIN = 60         # «живий» пишемо не частіше, щоб не засмічувати історію комітів
+GPV_REPOS = [("yaroslav2901/OE_OUTAGE_DATA", "data"), ("Baskerville42/outage-data-ua", "data")]
+GPV_STALE_H = 36           # ГПВ-файл, не оновлений довше, не пишемо: це збій джерела, а не графік
+SLOT_KIND = {"no": ("off", 0, 60), "first": ("off", 0, 30), "second": ("off", 30, 60),
+             "maybe": ("maybe", 0, 60), "mfirst": ("maybe", 0, 30), "msecond": ("maybe", 30, 60)}
 _NAME = re.compile(r"\d+\.\d+")
 
 
@@ -53,6 +57,47 @@ def parse_mirror(data):
             (off if i.get("kind") == "off" else maybe).append(pair)
         groups[name] = {"off": merge(off), "maybe": merge(maybe)}
     return groups, data.get("updatedAt")
+
+
+def _gpv_base(ts):
+    """Місцева північ доби за міткою (файли мають мітку або 00:00 UTC, або київську північ — див. програму)."""
+    u = dt.datetime.fromtimestamp(int(ts), tz=dt.timezone.utc)
+    d = u.date() + dt.timedelta(days=1) if u.hour >= 12 else u.date()
+    return dt.datetime(d.year, d.month, d.day, tzinfo=TZ)
+
+
+def parse_gpv_all(data, now):
+    """Файл ГПВ: fact.data[<unix>]["GPV5.2"]["1".."24"] = yes/no/first/second/maybe/... → ({група: {"off","maybe"}}, updated).
+    Файл, що застарів або не має сьогоднішньої доби, — None (не вигадуємо)."""
+    fact = (data or {}).get("fact") or {}
+    days = fact.get("data") or {}
+    if not days or ((data.get("lastUpdateStatus") or {}).get("ok") is False):
+        return None
+    try:
+        u = dt.datetime.strptime(str(fact.get("update")), "%d.%m.%Y %H:%M").replace(tzinfo=TZ)
+        if now - u > dt.timedelta(hours=GPV_STALE_H):
+            return None
+    except Exception:
+        pass
+    if now.date() not in {_gpv_base(ts).date() for ts in days}:
+        return None
+    raw = {}
+    for ts, groups in days.items():
+        base = _gpv_base(ts)
+        for gk, slots in (groups or {}).items():
+            if not str(gk).startswith("GPV") or not slots:
+                continue
+            g = raw.setdefault(str(gk)[3:], {"off": [], "maybe": []})
+            for hk, st in slots.items():
+                spec = SLOT_KIND.get(str(st).lower())
+                if spec:
+                    g[spec[0]].append((base + dt.timedelta(hours=int(hk) - 1, minutes=spec[1]),
+                                       base + dt.timedelta(hours=int(hk) - 1, minutes=spec[2])))
+    return {g: {"off": merge(v["off"]), "maybe": merge(v["maybe"])} for g, v in raw.items()}, data.get("lastUpdated")
+
+
+def gpv_slug(repo, name):
+    return "gpv-" + re.sub(r"[^0-9a-z]+", "-", (repo.split("/")[0] + "-" + name.rsplit(".", 1)[0]).lower()).strip("-")
 
 
 def _secs(t):
@@ -212,7 +257,10 @@ def summarize_day(vers, iso, now):
     """Підсумок доби iso за версіями. Основне джерело — оператор, якщо він відповідав, інакше дзеркало.
     changes — скільки разів план доби мінявся ПІСЛЯ першої публікації; first/last — перший і останній варіант."""
     day = dt.date.fromisoformat(iso)
-    src = "oper" if any(v["src"] == "oper" for v in vers) else "mirror"
+    have = {v["src"] for v in vers}
+    src = next((x for x in ("oper", "mirror", "gpv") if x in have), None)
+    if src is None:
+        return None
     ser = _series(vers, src, iso)
     if not ser:
         return None
@@ -322,20 +370,56 @@ def heartbeat(out_dir, ok, now):
 
 
 # ───────────────────────── мережа ─────────────────────────
-def _get_json(url):
+def _get_json(url, headers=None):
     import requests
-    r = requests.get(url, timeout=20, headers={"User-Agent": "MayachokCollector"})
+    h = {"User-Agent": "MayachokCollector"}
+    h.update(headers or {})
+    r = requests.get(url, timeout=20, headers=h)
     r.raise_for_status()
     return r.json()
 
 
-def run(out_dir, ops=("mykolaiv",), now=None, get=_get_json):
+def _gh_headers():
+    tok = os.environ.get("GITHUB_TOKEN")
+    return {"Accept": "application/vnd.github+json", **({"Authorization": f"Bearer {tok}"} if tok else {})}
+
+
+def list_gpv(get):
+    """[(slug, url)] файлів ГПВ з обох репозиторіїв. Недоступний репозиторій пропускаємо."""
+    out = []
+    for repo, path in GPV_REPOS:
+        try:
+            for f in get(f"https://api.github.com/repos/{repo}/contents/{path}", _gh_headers()):
+                name, url = str(f.get("name", "")), f.get("download_url")
+                if f.get("type") == "file" and name.lower().endswith(".json") and url:
+                    out.append((gpv_slug(repo, name), url))
+        except Exception as e:
+            print(f"gpv list {repo}: {e}", file=sys.stderr)
+    return out
+
+
+def _call(get, url, headers=None):
+    return get(url, headers) if headers else get(url)
+
+
+def run(out_dir, ops="all", now=None, get=_get_json):
+    """ops: "all" (усе дзеркало + ГПВ) або імена дзеркальних операторів через кому."""
     now = now or dt.datetime.now(TZ)
-    ok, wrote = {}, False
-    for op in ops:
+    ok, wrote, index = {}, False, {}
+    mirror_ops = []
+    if ops == "all":
+        try:
+            idx = _call(get, MIRROR + "index.json")
+            mirror_ops = [str(x["id"]) for x in (idx.get("sources") or []) if x.get("id")]
+        except Exception as e:
+            print(f"index: {e}", file=sys.stderr)
+        mirror_ops = mirror_ops or ["mykolaiv"]
+    else:
+        mirror_ops = [x for x in ops.split(",") if x]
+    for op in mirror_ops:
         mir = oper = None
         try:
-            mir = parse_mirror(get(MIRROR + f"{op}.json"))
+            mir = parse_mirror(_call(get, MIRROR + f"{op}.json"))
             ok[f"{op}/mirror"] = mir is not None
         except Exception as e:
             ok[f"{op}/mirror"] = False
@@ -348,12 +432,27 @@ def run(out_dir, ops=("mykolaiv",), now=None, get=_get_json):
             except Exception as e:
                 ok[f"{op}/oper"] = False
                 print(f"operator {op}: {e}", file=sys.stderr)
+        index[op] = {"slug": op}
         for src, res in (("mirror", mir), ("oper", oper)):
             if not res:
                 continue
             groups, updated = res
             for group, sp in groups.items():
                 wrote = record(out_dir, op, group, src, sp["off"], updated, now) or wrote
+    if ops == "all":
+        for slug, url in list_gpv(get):
+            try:
+                res = parse_gpv_all(_call(get, url), now)
+            except Exception as e:
+                res = None
+                print(f"gpv {slug}: {e}", file=sys.stderr)
+            ok[slug] = res is not None
+            index["gpv|" + url] = {"slug": slug}
+            if res:
+                for group, sp in res[0].items():
+                    wrote = record(out_dir, slug, group, "gpv", sp["off"], res[1], now) or wrote
+    if index:
+        wrote = _write(os.path.join(out_dir, "index.json"), {"v": 1, "ops": index}) or wrote
     wrote = heartbeat(out_dir, ok, now) or wrote
     return wrote
 
@@ -361,9 +460,9 @@ def run(out_dir, ops=("mykolaiv",), now=None, get=_get_json):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--out", default="docs/data")
-    ap.add_argument("--ops", default="mykolaiv", help="оператори через кому")
+    ap.add_argument("--ops", default="all", help='"all" або оператори дзеркала через кому')
     a = ap.parse_args(argv)
-    run(a.out, tuple(x for x in a.ops.split(",") if x))
+    run(a.out, a.ops)
     return 0
 
 

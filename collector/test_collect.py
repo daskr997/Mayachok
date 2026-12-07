@@ -148,7 +148,7 @@ def test_stats_empty():
 def test_run_survives_dead_source_and_writes_nothing_invented(tmp_path):
     def get(url):
         raise OSError("network down")
-    c.run(str(tmp_path), now=T(7, 10), get=get)
+    c.run(str(tmp_path), "mykolaiv", now=T(7, 10), get=get)
     st = load(tmp_path, "_status.json")
     assert st["ok"] == {"mykolaiv/mirror": False, "mykolaiv/oper": False}
     assert not os.path.exists(os.path.join(str(tmp_path), "versions"))
@@ -162,9 +162,9 @@ def test_run_with_fake_sources(tmp_path):
         if url.endswith("mykolaiv.json"):
             return mirror
         raise OSError("no operator")
-    assert c.run(str(tmp_path), now=T(7, 10), get=get)
+    assert c.run(str(tmp_path), "mykolaiv", now=T(7, 10), get=get)
     assert load(tmp_path)["days"]["2026-12-07"]["first"] == [[720, 810]]
-    assert not c.run(str(tmp_path), now=T(7, 10, 15), get=get)       # нічого не змінилось → нічого й не пишемо (нема зайвих комітів)
+    assert not c.run(str(tmp_path), "mykolaiv", now=T(7, 10, 15), get=get)       # нічого не змінилось → нічого й не пишемо (нема зайвих комітів)
 
 
 def test_heartbeat_not_written_every_run(tmp_path):
@@ -172,3 +172,60 @@ def test_heartbeat_not_written_every_run(tmp_path):
     assert not c.heartbeat(str(tmp_path), {"a": True}, T(7, 10, 20))
     assert c.heartbeat(str(tmp_path), {"a": True}, T(7, 11, 30))
     assert c.heartbeat(str(tmp_path), {"a": False}, T(7, 11, 40))
+
+
+# ── усі області: дзеркало + ГПВ ──
+def gpv_file(day_ts, update="07.12.2026 09:00"):
+    return {"lastUpdated": "u", "fact": {"update": update, "data": {str(day_ts): {
+        "GPV5.2": {"12": "no", "13": "first", "14": "yes"}, "GPV1.1": {"1": "yes"}}}}}
+
+
+def day_ts(day):
+    return int(dt.datetime(2026, 12, day, tzinfo=TZ).timestamp())
+
+
+def test_parse_gpv_all_groups_and_slots():
+    groups, upd = c.parse_gpv_all(gpv_file(day_ts(7)), T(7, 10))
+    off = groups["5.2"]["off"]
+    assert off == [(T(7, 11), T(7, 12, 30))] or off[0][0] == T(7, 11)      # години 12 (no) і 13 (first) зливаються
+    assert c.clip(off, dt.date(2026, 12, 7)) == [[660, 750]]
+    assert groups["1.1"]["off"] == [] and upd == "u"
+
+
+def test_parse_gpv_stale_or_no_today_is_none():
+    assert c.parse_gpv_all(gpv_file(day_ts(7), "01.12.2026 09:00"), T(7, 10)) is None
+    assert c.parse_gpv_all(gpv_file(day_ts(5)), T(7, 10)) is None
+    bad = gpv_file(day_ts(7))
+    bad["lastUpdateStatus"] = {"ok": False}
+    assert c.parse_gpv_all(bad, T(7, 10)) is None
+
+
+def test_gpv_slug_includes_repo_owner():
+    assert c.gpv_slug("yaroslav2901/OE_OUTAGE_DATA", "Poltavaoblenergo.json") == "gpv-yaroslav2901-poltavaoblenergo"
+
+
+def test_run_all_collects_mirror_gpv_and_writes_index(tmp_path):
+    mirror_index = {"sources": [{"id": "ztoe"}, {"id": "mykolaiv"}]}
+    mirror_file = {"updatedAt": "u", "status": {"ok": True}, "schedules": {"1.1": {"intervals": [
+        {"start": "2026-12-07T09:00:00+02:00", "end": "2026-12-07T11:00:00+02:00", "kind": "off"}]}}}
+    url = "https://raw.githubusercontent.com/x/y/main/data/Poltavaoblenergo.json"
+
+    def get(u, headers=None):
+        if u.endswith("/index.json"):
+            return mirror_index
+        if u.endswith("ztoe.json") or u.endswith("mykolaiv.json"):
+            return mirror_file
+        if u.startswith("https://api.github.com/repos/yaroslav2901"):
+            return [{"type": "file", "name": "Poltavaoblenergo.json", "download_url": url}, {"type": "dir", "name": "x"}]
+        if u.startswith("https://api.github.com"):
+            raise OSError("404")                       # другий репозиторій недоступний: пропускаємо, не падаємо
+        if u == url:
+            return gpv_file(day_ts(7))
+        raise OSError("no operator")
+    assert c.run(str(tmp_path), "all", now=T(7, 10), get=get)
+    assert load(tmp_path, "ztoe__1.1.json")["days"]["2026-12-07"]["first"] == [[540, 660]]
+    g = load(tmp_path, "gpv-yaroslav2901-poltavaoblenergo__5.2.json")["days"]["2026-12-07"]
+    assert g["src"] == "gpv" and g["first"] == [[660, 750]]
+    idx = load(tmp_path, "../index.json")["ops"]
+    assert idx["ztoe"]["slug"] == "ztoe" and idx["gpv|" + url]["slug"] == "gpv-yaroslav2901-poltavaoblenergo"
+    assert load(tmp_path, "_status.json")["ok"]["gpv-yaroslav2901-poltavaoblenergo"] is True
