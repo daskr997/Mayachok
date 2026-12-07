@@ -14,6 +14,8 @@ jobs:
   collect:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
@@ -21,7 +23,7 @@ jobs:
       - run: pip install requests pytest
       - name: Тести збирача (не на кожному запуску за розкладом)
         if: github.event_name != 'schedule'
-        run: python -m pytest collector -q
+        run: python -m pytest collector -q -p no:cacheprovider
       - name: Зібрати графіки
         run: python collector/collect.py --out docs/data
       - name: Записати зміни (лише якщо щось змінилось)
@@ -33,6 +35,6 @@ jobs:
             echo "змін немає"
           else
             git commit -m "data: графіки $(date -u +%Y-%m-%dT%H:%MZ)"
-            git pull --rebase
+            git pull --rebase --autostash
             git push
           fi
