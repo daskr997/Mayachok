@@ -1,0 +1,29 @@
+{
+ "days": {
+  "2026-12-07": {
+   "changes": 0,
+   "closed": false,
+   "date": "2026-12-07",
+   "diverge_min": 0,
+   "first": [],
+   "first_seen": null,
+   "kind": "none",
+   "last": [],
+   "pct": 100,
+   "per_src": {
+    "mirror": 0
+   },
+   "pre": false,
+   "src": "mirror"
+  }
+ },
+ "group": "1003.1",
+ "op": "dtek-dnem",
+ "stats": {
+  "avg_match": null,
+  "changed_days": 0,
+  "changed_pct": null,
+  "days": 0
+ },
+ "v": 1
+}

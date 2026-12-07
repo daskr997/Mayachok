@@ -1,8 +1,25 @@
 {
- "checked": "2026-12-07T19:11+02:00",
+ "checked": "2026-12-07T19:31+02:00",
  "ok": {
+  "dtek-dnem/mirror": true,
+  "dtek-kem/mirror": true,
+  "dtek-krem/mirror": true,
+  "dtek-oem/mirror": true,
+  "gpv-yaroslav2901-cherkasyoblenergo": true,
+  "gpv-yaroslav2901-chernihivoblenergo": true,
+  "gpv-yaroslav2901-kharkivoblenerho": true,
+  "gpv-yaroslav2901-khmelnytskoblenerho": true,
+  "gpv-yaroslav2901-lvivoblenerho": true,
+  "gpv-yaroslav2901-poltavaoblenergo": true,
+  "gpv-yaroslav2901-prykarpattiaoblenerho": true,
+  "gpv-yaroslav2901-rivneoblenergo": true,
+  "gpv-yaroslav2901-ternopiloblenerho": true,
+  "gpv-yaroslav2901-zakarpattiaoblenerho": true,
+  "gpv-yaroslav2901-zaporizhzhiaoblenergo": true,
+  "gpv-yaroslav2901-zhytomyroblenergo": true,
   "mykolaiv/mirror": true,
-  "mykolaiv/oper": true
+  "mykolaiv/oper": true,
+  "ztoe/mirror": true
  },
  "v": 1
 }

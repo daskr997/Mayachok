@@ -1,0 +1,47 @@
+{
+ "days": {
+  "2026-12-07": {
+   "changes": 0,
+   "closed": false,
+   "date": "2026-12-07",
+   "diverge_min": 0,
+   "first": [
+    [
+     480,
+     750
+    ],
+    [
+     960,
+     1290
+    ]
+   ],
+   "first_seen": "2026-12-07T19:31+02:00",
+   "kind": "outages",
+   "last": [
+    [
+     480,
+     750
+    ],
+    [
+     960,
+     1290
+    ]
+   ],
+   "pct": 100,
+   "per_src": {
+    "mirror": 0
+   },
+   "pre": false,
+   "src": "mirror"
+  }
+ },
+ "group": "51.1",
+ "op": "dtek-kem",
+ "stats": {
+  "avg_match": null,
+  "changed_days": 0,
+  "changed_pct": null,
+  "days": 0
+ },
+ "v": 1
+}

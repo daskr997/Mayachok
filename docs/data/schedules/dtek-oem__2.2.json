@@ -1,0 +1,55 @@
+{
+ "days": {
+  "2026-12-07": {
+   "changes": 0,
+   "closed": false,
+   "date": "2026-12-07",
+   "diverge_min": 0,
+   "first": [
+    [
+     570,
+     810
+    ],
+    [
+     870,
+     1020
+    ],
+    [
+     1200,
+     1440
+    ]
+   ],
+   "first_seen": "2026-12-07T19:31+02:00",
+   "kind": "outages",
+   "last": [
+    [
+     570,
+     810
+    ],
+    [
+     870,
+     1020
+    ],
+    [
+     1200,
+     1440
+    ]
+   ],
+   "pct": 100,
+   "per_src": {
+    "mirror": 0
+   },
+   "pre": false,
+   "src": "mirror"
+  }
+ },
+ "group": "2.2",
+ "op": "dtek-oem",
+ "stats": {
+  "avg_match": null,
+  "changed_days": 0,
+  "changed_pct": null,
+  "days": 0
+ },
+ "v": 1
+}
