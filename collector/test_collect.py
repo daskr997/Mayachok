@@ -120,7 +120,7 @@ def test_two_sources_diverge_and_primary_is_operator(tmp_path):
 
 # ── підсумки, прунінг ──
 def test_closed_day_is_frozen_and_stats(tmp_path):
-    rec(tmp_path, "mirror", [span(7, 12, 14)], T(7, 8))
+    rec(tmp_path, "mirror", [span(7, 12, 14)], T(7, 0, 10))
     rec(tmp_path, "mirror", [span(7, 12, 15)], T(7, 9))
     rec(tmp_path, "mirror", [span(8, 9, 10)], T(8, 1))
     s = load(tmp_path)
@@ -229,3 +229,20 @@ def test_run_all_collects_mirror_gpv_and_writes_index(tmp_path):
     idx = load(tmp_path, "../index.json")["ops"]
     assert idx["ztoe"]["slug"] == "ztoe" and idx["gpv|" + url]["slug"] == "gpv-yaroslav2901-poltavaoblenergo"
     assert load(tmp_path, "_status.json")["ok"]["gpv-yaroslav2901-poltavaoblenergo"] is True
+
+
+def test_day_seen_from_midday_is_partial_and_not_in_stats(tmp_path):
+    rec(tmp_path, "mirror", [span(7, 12, 14)], T(7, 19, 11))         # збирач щойно запустили: ранок бачили не ми
+    rec(tmp_path, "mirror", [span(7, 12, 15)], T(7, 20))
+    rec(tmp_path, "mirror", [span(8, 9, 10)], T(8, 1))
+    s = load(tmp_path)
+    assert s["days"]["2026-12-07"]["partial"] is True and s["days"]["2026-12-07"]["changes"] == 1
+    assert s["stats"]["days"] == 0                                      # у загальні числа такий день не потрапляє
+
+
+def test_day_seen_from_midnight_is_complete(tmp_path):
+    rec(tmp_path, "mirror", [span(8, 9, 10)], T(7, 23))
+    rec(tmp_path, "mirror", [span(8, 9, 11)], T(8, 5))
+    rec(tmp_path, "mirror", [span(9, 9, 10)], T(9, 1))
+    d = load(tmp_path)["days"]["2026-12-08"]
+    assert d["partial"] is False and d["changes"] == 1

@@ -24,6 +24,7 @@ TZ = ZoneInfo("Europe/Kyiv")
 MIRROR = "https://raw.githubusercontent.com/mrkaktuz/outages-data/data/"
 OPER_BASE = "https://off.energy.mk.ua"
 KEEP_VERSION_DAYS = 3      # стільки діб тримаємо сирі версії
+PARTIAL_GRACE_MIN = 30     # збирач, що почав не пізніше ніж за стільки хвилин після півночі, вважаємо таким, що бачив добу повністю
 KEEP_SUMMARY_DAYS = 30     # стільки діб тримаємо підсумки
 LATE_PUBLISH_HOUR = 22     # порожній «завтра» після цієї години вважаємо опублікованим порожнім
 HEARTBEAT_MIN = 60         # «живий» пишемо не частіше, щоб не засмічувати історію комітів
@@ -275,8 +276,11 @@ def summarize_day(vers, iso, now):
             return {"date": iso, "kind": "open", "closed": False}
         first_t, first, last, changes, kind = None, [], [], 0, "none"
     start = dt.datetime.combine(day, dt.time.min, tzinfo=TZ)
+    # день неповний, якщо збирач почав стежити вже посеред доби: ранішніх версій ми не бачили, їх «зміни» не рахуємо за правду
+    earliest = min(dt.datetime.fromisoformat(v["t"]) for v in vers if v["src"] == src)
+    partial = earliest > start + dt.timedelta(minutes=PARTIAL_GRACE_MIN)
     per_src = {s: max(0, len(_series(vers, s, iso)) - 1) for s in sorted({v["src"] for v in vers}) if _series(vers, s, iso)}
-    return {"date": iso, "kind": kind, "closed": closed, "src": src, "pre": bool(first_t and first_t < start),
+    return {"date": iso, "kind": kind, "closed": closed, "src": src, "pre": bool(first_t and first_t < start), "partial": partial,
             "first_seen": first_t.isoformat(timespec="minutes") if first_t else None,
             "first": first, "last": last, "changes": changes,
             "pct": round(100 * overlap(first, last)), "diverge_min": _diverge(vers, iso), "per_src": per_src}
@@ -306,7 +310,7 @@ def refresh_summary(sdata, vdata, now):
 
 def stats(days):
     """Те, що показує верхня картка Ритму: скільки закритих діб, у скількох графік змінювався, середній збіг."""
-    closed = [d for d in days.values() if d.get("closed") and d.get("kind") in ("outages", "none")]
+    closed = [d for d in days.values() if d.get("closed") and d.get("kind") in ("outages", "none") and not d.get("partial")]
     if not closed:
         return {"days": 0, "changed_days": 0, "changed_pct": None, "avg_match": None}
     ch = sum(1 for d in closed if d.get("changes", 0) > 0)
