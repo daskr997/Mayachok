@@ -252,6 +252,12 @@ h2.reveal.on:after{width:64px}
 .dh b:hover{filter:brightness(1.25)}
 .dbr{position:absolute;left:calc(9/24*100%);width:calc(3/24*100%);bottom:-8px;height:3px;border-radius:2px;background:#f2c14e;transform:scaleX(0);transform-origin:left;transition:transform .6s}
 .dwin.div .dbr{transform:scaleX(1)}
+.dsel{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin:0 0 16px;font-size:14px;color:var(--dim)}
+.dsel[hidden]{display:none}
+.dsel label{display:flex;align-items:center;gap:8px}
+.dsel select{font:inherit;color:var(--text);background:#0b101a;border:1px solid var(--line);border-radius:10px;padding:7px 10px}
+.dsel select:focus{outline:none;border-color:#2b3548}
+.dwin.live{grid-template-columns:1fr}.dwin.live .dr{display:none}
 .dhint{color:var(--dim);font-size:13px;min-height:20px;margin-top:14px}
 .dal{position:relative;border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;background:#06090f;transition:border-color .5s}
 .dal .dh2{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px}
@@ -734,7 +740,8 @@ else fr.forEach(function(f){vis[f.dataset.i]=1;f.addEventListener("load",functio
 </div>
 
 <h2 id="try" class="reveal">Спробуйте самі</h2>
-<div class="demo reveal"><div class="dtabs" id="dtabs"><button type="button" data-s="ok" class="on" style="--c:#4cd08a">Усе добре</button><button type="button" data-s="div" style="--c:#f2c14e">Джерела розходяться</button><button type="button" data-s="out" style="--c:#ff6b75">Світла немає</button><button type="button" data-s="alarm" style="--c:#ff6b75">Тривога</button><button type="button" data-s="area" style="--c:#f2c14e">В області, у вас тихо</button></div>
+<div class="demo reveal"><div class="dtabs" id="dtabs"><button type="button" data-s="ok" class="on" style="--c:#4cd08a">Усе добре</button><button type="button" data-s="div" style="--c:#f2c14e">Джерела розходяться</button><button type="button" data-s="out" style="--c:#ff6b75">Світла немає</button><button type="button" data-s="alarm" style="--c:#ff6b75">Тривога</button><button type="button" data-s="area" style="--c:#f2c14e">В області, у вас тихо</button><button type="button" data-s="live" style="--c:#5aa2ff">На реальних даних</button></div>
+<div class="dsel" id="dsel" hidden><label>Місто<select id="dcity"><option value="mykolaiv">Миколаїв</option><option value="dtek-oem">Одеса (ДТЕК)</option><option value="dtek-dnem">Дніпро (ДТЕК)</option></select></label><label>Черга<select id="dq"></select></label><span id="dstat">Завантажую…</span></div>
 <div class="dwin" id="dwin"><div class="dl"><div class="dst"><i></i><span id="dlab">Світло є</span></div><div class="dbig" id="dbig">3:42</div><div class="dsub" id="dsub">до відключення о 20:30</div><div class="dpg"><i id="dpg"></i></div>
 <div class="dchip" id="dchip"><i></i><span id="dchipt">Джерела збігаються</span></div>
 <div class="dh" id="dh"></div><div class="hchips" id="dchips"></div><div class="dhint" id="dhint">Натисніть на годину</div></div>
@@ -930,7 +937,32 @@ var chip=document.getElementById("dchip");chip.style.setProperty("--cc",d.chip[1
 document.getElementById("dalt").textContent=d.al;document.getElementById("dals").textContent=d.als||"";var dots=document.querySelectorAll("#ddots i");var ds=d.dots.replace(/\s/g,"");for(var i=0;i<6;i++){dots[i].className=ds[i]==="r"?"r":ds[i]==="n"?"n":""}
 document.getElementById("dck").textContent=d.ck;document.getElementById("demb").style.color=d.ckc;document.getElementById("dnote").textContent=d.note;hint.textContent="Натисніть на годину";
 build(st);chips(document.getElementById("dchips"),dh);document.getElementById("dbig").textContent=hhmm(left)}
-document.getElementById("dtabs").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;Array.prototype.forEach.call(this.children,function(x){x.classList.remove("on")});b.classList.add("on");set(b.dataset.s)});
+
+var QS=[];for(var a=1;a<=6;a++){QS.push(a+".1");QS.push(a+".2")}
+var dq=document.getElementById("dq"),dcity=document.getElementById("dcity"),dsel=document.getElementById("dsel"),dstat=document.getElementById("dstat");
+QS.forEach(function(q){var o=document.createElement("option");o.value=q;o.textContent=q;dq.appendChild(o)});dq.value="3.2";
+function kyivNow(){var f=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Kyiv",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).formatToParts(new Date()),o={};f.forEach(function(x){o[x.type]=x.value});return{date:o.year+"-"+o.month+"-"+o.day,sec:(+o.hour)*3600+(+o.minute)*60+(+o.second)}}
+function hm(m){m=m%1440;var h=Math.floor(m/60),mm=m%60;return(h<10?"0":"")+h+":"+(mm<10?"0":"")+mm}
+function setLive(iv,div,date,seen,isToday){
+ var n=kyivNow(),ns=isToday?n.sec:0,nm=ns/60,str="",i;
+ for(i=0;i<24;i++){var cov=0;iv.forEach(function(r){var a=Math.max(r[0],i*60),b=Math.min(r[1],i*60+60);if(b>a)cov+=b-a});str+=cov>=30?"r":"g"}
+ var inOut=false,end=0,next=null;
+ iv.forEach(function(r){if(nm>=r[0]&&nm<r[1]){inOut=true;end=r[1]}else if(r[0]>nm&&(next===null||r[0]<next))next=r[0]});
+ var d={c:inOut?R:G,ac:G,dir:-1,chip:div>=15?["Джерела розходяться до "+div+" хв",Y]:["Джерела збігаються",G],al:"",als:"",dots:"ggggg n",ck:div>=15?"Чуйка: джерела графіка розходяться до "+div+" хв":"Чуйка: усе гаразд",ckc:div>=15?Y:G};
+ if(inOut){d.lab="Світла немає";d.sub="до світла о "+hm(end);d.secs=Math.max(0,Math.round(end*60-ns));var st0=end;iv.forEach(function(r){if(nm>=r[0]&&nm<r[1])st0=r[0]});d.p=Math.round((nm-st0)/Math.max(1,end-st0)*100)+"%"}
+ else if(next!==null){d.lab="Світло є";d.sub="до відключення о "+hm(next);d.secs=Math.max(0,Math.round(next*60-ns));d.p="30%"}
+ else{d.lab="Світло є";d.sub=isToday?"відключень більше немає":"відключень за цей день немає";d.secs=0;d.p="0%"}
+ d.note="Це справжній графік з нашого збирача на "+date+(seen?" (оновлено "+seen.replace("T"," ").slice(0,16)+")":"")+". Маячок бере його з двох джерел і показує, наскільки вони згодні."+(isToday?"":" Сьогоднішнього дня ще немає, тому показана остання доба.");
+ H.live=str;CUR.live=isToday?Math.floor(nm/60):-1;S.live=d;set("live")}
+var seq=0;
+function loadLive(){var my=++seq;dstat.textContent="Завантажую…";dstat.style.color="";
+ var url="https://daskr997.github.io/Mayachok/data/schedules/"+encodeURIComponent(dcity.value)+"__"+encodeURIComponent(dq.value)+".json";
+ fetch(url,{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(my!==seq)return;
+  var days=j&&j.days||{},keys=Object.keys(days).sort();if(!keys.length)throw 0;var n=kyivNow(),k=days[n.date]?n.date:keys[keys.length-1],v=days[k],iv=(v.last||v.first||[]).map(function(r){return[+r[0],+r[1]]});
+  setLive(iv,+v.diverge_min||0,k,v.first_seen,k===n.date);dstat.textContent=iv.length?"Реальні дані · "+iv.length+" відключ. на добу":"Реальні дані · відключень не заплановано";
+ }).catch(function(){if(my!==seq)return;dstat.textContent="Для цього міста й черги збирач поки не має даних. Спробуйте Миколаїв.";dstat.style.color=Y})}
+dcity.addEventListener("change",loadLive);dq.addEventListener("change",loadLive);
+document.getElementById("dtabs").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;Array.prototype.forEach.call(this.children,function(x){x.classList.remove("on")});b.classList.add("on");var live=b.dataset.s==="live";dsel.hidden=!live;if(live){loadLive()}else{seq++;set(b.dataset.s)}});
 setInterval(function(){left+=S[cur].dir;if(left<0)left=0;document.getElementById("dbig").textContent=hhmm(left)},1000);
 set("ok");
 })();
