@@ -347,7 +347,7 @@ def safe_name(op, group):
     return re.sub(r"[^0-9A-Za-z._-]", "_", f"{op}__{group}")
 
 
-def record(out_dir, op, group, src, spans, updated, now):
+def record(out_dir, op, group, src, spans, updated, now, maybe=None):
     """Усе для однієї пари (оператор, черга, джерело): версія → підсумок. Повертає True, якщо щось записано."""
     vpath = os.path.join(out_dir, "versions", safe_name(op, group) + ".json")
     spath = os.path.join(out_dir, "schedules", safe_name(op, group) + ".json")
@@ -356,6 +356,11 @@ def record(out_dir, op, group, src, spans, updated, now):
     ch = add_version(vdata, src, day_view(spans, now), updated, now)
     ch = prune_versions(vdata, now) or ch
     refresh_summary(sdata, vdata, now)
+    # «можливі» відключення (жовта зона) пишемо окремим полем відкритих діб і лише в підсумок: у версії й у Ритм вони не потрапляють
+    for iso in day_view(spans, now):
+        dd = sdata["days"].get(iso)
+        if dd is not None and not dd.get("closed"):
+            dd["maybe"] = clip(maybe, dt.date.fromisoformat(iso))
     a = _write(vpath, vdata)
     b = _write(spath, sdata)
     return ch or a or b
@@ -442,7 +447,7 @@ def run(out_dir, ops="all", now=None, get=_get_json):
                 continue
             groups, updated = res
             for group, sp in groups.items():
-                wrote = record(out_dir, op, group, src, sp["off"], updated, now) or wrote
+                wrote = record(out_dir, op, group, src, sp["off"], updated, now, sp.get("maybe")) or wrote
     if ops == "all":
         for slug, url in list_gpv(get):
             try:
@@ -454,7 +459,7 @@ def run(out_dir, ops="all", now=None, get=_get_json):
             index["gpv|" + url] = {"slug": slug}
             if res:
                 for group, sp in res[0].items():
-                    wrote = record(out_dir, slug, group, "gpv", sp["off"], res[1], now) or wrote
+                    wrote = record(out_dir, slug, group, "gpv", sp["off"], res[1], now, sp.get("maybe")) or wrote
     if index:
         wrote = _write(os.path.join(out_dir, "index.json"), {"v": 1, "ops": index}) or wrote
     wrote = heartbeat(out_dir, ok, now) or wrote

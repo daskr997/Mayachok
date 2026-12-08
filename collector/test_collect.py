@@ -246,3 +246,17 @@ def test_day_seen_from_midnight_is_complete(tmp_path):
     rec(tmp_path, "mirror", [span(9, 9, 10)], T(9, 1))
     d = load(tmp_path)["days"]["2026-12-08"]
     assert d["partial"] is False and d["changes"] == 1
+
+
+def test_maybe_zone_goes_to_open_day_summary(tmp_path):
+    import datetime as dt
+    import json
+    from collector import collect as c
+    now = dt.datetime(2026, 12, 8, 6, 0, tzinfo=c.TZ)
+    off = [(dt.datetime(2026, 12, 8, 15, 0, tzinfo=c.TZ), dt.datetime(2026, 12, 8, 17, 30, tzinfo=c.TZ))]
+    maybe = [(dt.datetime(2026, 12, 8, 5, 0, tzinfo=c.TZ), dt.datetime(2026, 12, 8, 7, 30, tzinfo=c.TZ))]
+    c.record(str(tmp_path), "mykolaiv", "5.2", "oper", off, "u", now, maybe)
+    d = json.load(open(tmp_path / "schedules" / "mykolaiv__5.2.json", encoding="utf-8"))["days"]["2026-12-08"]
+    assert d["maybe"] == [[300, 450]] and d["last"] == [[900, 1050]]
+    v = json.load(open(tmp_path / "versions" / "mykolaiv__5.2.json", encoding="utf-8"))
+    assert "maybe" not in json.dumps(v)
