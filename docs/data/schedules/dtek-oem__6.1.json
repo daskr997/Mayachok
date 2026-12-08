@@ -37,7 +37,7 @@
    "src": "mirror"
   },
   "2026-12-08": {
-   "changes": 0,
+   "changes": 1,
    "closed": false,
    "date": "2026-12-08",
    "diverge_min": 0,
@@ -51,15 +51,19 @@
    "kind": "outages",
    "last": [
     [
+     360,
+     630
+    ],
+    [
      810,
-     1260
+     1230
     ]
    ],
    "maybe": [],
    "partial": false,
-   "pct": 100,
+   "pct": 58,
    "per_src": {
-    "mirror": 0
+    "mirror": 1
    },
    "pre": false,
    "src": "mirror"
