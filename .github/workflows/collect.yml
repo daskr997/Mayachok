@@ -1,9 +1,10 @@
 name: collect-schedules
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
   push:
+    branches: [main]
     paths: ["collector/**"]
 concurrency:
   group: collect
@@ -35,6 +36,6 @@ jobs:
             echo "змін немає"
           else
             git commit -m "data: графіки $(date -u +%Y-%m-%dT%H:%MZ)"
-            git pull --rebase --autostash
-            git push
+            git pull --rebase --autostash origin main
+            git push origin HEAD:main
           fi
