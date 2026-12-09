@@ -46,7 +46,7 @@
   },
   "2026-12-08": {
    "changes": 0,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-08",
    "diverge_min": 0,
    "first": [
@@ -60,6 +60,7 @@
     ]
    ],
    "first_seen": "2026-12-08T05:48+02:00",
+   "frozen": true,
    "kind": "outages",
    "last": [
     [
@@ -69,6 +70,41 @@
     [
      1050,
      1230
+    ]
+   ],
+   "partial": false,
+   "pct": 100,
+   "per_src": {
+    "gpv": 0
+   },
+   "pre": false,
+   "src": "gpv"
+  },
+  "2026-12-09": {
+   "changes": 0,
+   "closed": false,
+   "date": "2026-12-09",
+   "diverge_min": 0,
+   "first": [
+    [
+     480,
+     600
+    ],
+    [
+     930,
+     1050
+    ]
+   ],
+   "first_seen": "2026-12-09T03:15+02:00",
+   "kind": "outages",
+   "last": [
+    [
+     480,
+     600
+    ],
+    [
+     930,
+     1050
     ]
    ],
    "maybe": [],
@@ -84,10 +120,10 @@
  "group": "6.1",
  "op": "gpv-yaroslav2901-zakarpattiaoblenerho",
  "stats": {
-  "avg_match": null,
+  "avg_match": 100,
   "changed_days": 0,
-  "changed_pct": null,
-  "days": 0
+  "changed_pct": 0,
+  "days": 1
  },
  "v": 1
 }
