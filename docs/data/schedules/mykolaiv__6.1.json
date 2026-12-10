@@ -160,6 +160,44 @@
    },
    "pre": false,
    "src": "oper"
+  },
+  "2026-12-11": {
+   "changes": 0,
+   "closed": false,
+   "date": "2026-12-11",
+   "diverge_min": 360,
+   "first": [
+    [
+     780,
+     1140
+    ]
+   ],
+   "first_seen": "2026-12-10T21:29+02:00",
+   "kind": "outages",
+   "last": [
+    [
+     780,
+     1140
+    ]
+   ],
+   "maybe": [
+    [
+     750,
+     780
+    ],
+    [
+     1140,
+     1170
+    ]
+   ],
+   "partial": false,
+   "pct": 100,
+   "per_src": {
+    "mirror": 0,
+    "oper": 0
+   },
+   "pre": true,
+   "src": "oper"
   }
  },
  "group": "6.1",
