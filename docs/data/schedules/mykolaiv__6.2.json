@@ -84,7 +84,7 @@
   },
   "2026-12-09": {
    "changes": 1,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-09",
    "diverge_min": 450,
    "first": [
@@ -98,25 +98,12 @@
     ]
    ],
    "first_seen": "2026-12-09T03:15+02:00",
+   "frozen": true,
    "kind": "outages",
    "last": [
     [
      930,
      1080
-    ]
-   ],
-   "maybe": [
-    [
-     330,
-     480
-    ],
-    [
-     690,
-     930
-    ],
-    [
-     1080,
-     1110
     ]
    ],
    "partial": false,
@@ -127,15 +114,85 @@
    },
    "pre": false,
    "src": "oper"
+  },
+  "2026-12-10": {
+   "changes": 0,
+   "closed": false,
+   "date": "2026-12-10",
+   "diverge_min": 360,
+   "first": [
+    [
+     120,
+     180
+    ],
+    [
+     540,
+     690
+    ],
+    [
+     1170,
+     1320
+    ]
+   ],
+   "first_seen": "2026-12-10T06:02+02:00",
+   "kind": "outages",
+   "last": [
+    [
+     120,
+     180
+    ],
+    [
+     540,
+     690
+    ],
+    [
+     1170,
+     1320
+    ]
+   ],
+   "maybe": [
+    [
+     90,
+     120
+    ],
+    [
+     180,
+     300
+    ],
+    [
+     510,
+     540
+    ],
+    [
+     690,
+     720
+    ],
+    [
+     1140,
+     1170
+    ],
+    [
+     1320,
+     1350
+    ]
+   ],
+   "partial": false,
+   "pct": 100,
+   "per_src": {
+    "mirror": 0,
+    "oper": 0
+   },
+   "pre": false,
+   "src": "oper"
   }
  },
  "group": "6.2",
  "op": "mykolaiv",
  "stats": {
-  "avg_match": 100,
-  "changed_days": 0,
-  "changed_pct": 0,
-  "days": 1
+  "avg_match": 66,
+  "changed_days": 1,
+  "changed_pct": 50,
+  "days": 2
  },
  "v": 1
 }

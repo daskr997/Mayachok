@@ -106,7 +106,7 @@
   },
   "2026-12-09": {
    "changes": 0,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-09",
    "diverge_min": 0,
    "first": [
@@ -124,6 +124,7 @@
     ]
    ],
    "first_seen": "2026-12-09T03:15+02:00",
+   "frozen": true,
    "kind": "outages",
    "last": [
     [
@@ -139,22 +140,73 @@
      1260
     ]
    ],
-   "maybe": [
+   "partial": false,
+   "pct": 100,
+   "per_src": {
+    "gpv": 0
+   },
+   "pre": false,
+   "src": "gpv"
+  },
+  "2026-12-10": {
+   "changes": 0,
+   "closed": false,
+   "date": "2026-12-10",
+   "diverge_min": 0,
+   "first": [
     [
      0,
-     30
+     120
     ],
     [
-     540,
-     570
+     420,
+     600
     ],
     [
-     930,
+     780,
      960
     ],
     [
-     1260,
-     1290
+     1140,
+     1320
+    ]
+   ],
+   "first_seen": "2026-12-10T06:02+02:00",
+   "kind": "outages",
+   "last": [
+    [
+     0,
+     120
+    ],
+    [
+     420,
+     600
+    ],
+    [
+     780,
+     960
+    ],
+    [
+     1140,
+     1320
+    ]
+   ],
+   "maybe": [
+    [
+     120,
+     150
+    ],
+    [
+     630,
+     660
+    ],
+    [
+     990,
+     1020
+    ],
+    [
+     1320,
+     1350
     ]
    ],
    "partial": false,
@@ -169,10 +221,10 @@
  "group": "4.1",
  "op": "gpv-yaroslav2901-poltavaoblenergo",
  "stats": {
-  "avg_match": 90,
+  "avg_match": 95,
   "changed_days": 1,
-  "changed_pct": 100,
-  "days": 1
+  "changed_pct": 50,
+  "days": 2
  },
  "v": 1
 }

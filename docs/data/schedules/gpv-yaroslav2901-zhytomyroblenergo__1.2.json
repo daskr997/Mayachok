@@ -90,7 +90,7 @@
   },
   "2026-12-09": {
    "changes": 1,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-09",
    "diverge_min": 0,
    "first": [
@@ -112,6 +112,7 @@
     ]
    ],
    "first_seen": "2026-12-09T03:15+02:00",
+   "frozen": true,
    "kind": "outages",
    "last": [
     [
@@ -131,11 +132,62 @@
      1320
     ]
    ],
-   "maybe": [],
    "partial": false,
    "pct": 90,
    "per_src": {
     "gpv": 1
+   },
+   "pre": false,
+   "src": "gpv"
+  },
+  "2026-12-10": {
+   "changes": 0,
+   "closed": false,
+   "date": "2026-12-10",
+   "diverge_min": 0,
+   "first": [
+    [
+     360,
+     480
+    ],
+    [
+     600,
+     780
+    ],
+    [
+     900,
+     1140
+    ],
+    [
+     1320,
+     1440
+    ]
+   ],
+   "first_seen": "2026-12-10T06:02+02:00",
+   "kind": "outages",
+   "last": [
+    [
+     360,
+     480
+    ],
+    [
+     600,
+     780
+    ],
+    [
+     900,
+     1140
+    ],
+    [
+     1320,
+     1440
+    ]
+   ],
+   "maybe": [],
+   "partial": false,
+   "pct": 100,
+   "per_src": {
+    "gpv": 0
    },
    "pre": false,
    "src": "gpv"
@@ -144,10 +196,10 @@
  "group": "1.2",
  "op": "gpv-yaroslav2901-zhytomyroblenergo",
  "stats": {
-  "avg_match": 100,
-  "changed_days": 0,
-  "changed_pct": 0,
-  "days": 1
+  "avg_match": 95,
+  "changed_days": 1,
+  "changed_pct": 50,
+  "days": 2
  },
  "v": 1
 }

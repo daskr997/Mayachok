@@ -90,7 +90,7 @@
   },
   "2026-12-09": {
    "changes": 0,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-09",
    "diverge_min": 0,
    "first": [
@@ -104,6 +104,7 @@
     ]
    ],
    "first_seen": "2026-12-09T03:15+02:00",
+   "frozen": true,
    "kind": "outages",
    "last": [
     [
@@ -112,6 +113,49 @@
     ],
     [
      1140,
+     1440
+    ]
+   ],
+   "partial": false,
+   "pct": 100,
+   "per_src": {
+    "gpv": 0
+   },
+   "pre": false,
+   "src": "gpv"
+  },
+  "2026-12-10": {
+   "changes": 0,
+   "closed": false,
+   "date": "2026-12-10",
+   "diverge_min": 0,
+   "first": [
+    [
+     330,
+     540
+    ],
+    [
+     780,
+     1080
+    ],
+    [
+     1320,
+     1440
+    ]
+   ],
+   "first_seen": "2026-12-10T06:02+02:00",
+   "kind": "outages",
+   "last": [
+    [
+     330,
+     540
+    ],
+    [
+     780,
+     1080
+    ],
+    [
+     1320,
      1440
     ]
    ],
@@ -128,10 +172,10 @@
  "group": "2.2",
  "op": "gpv-yaroslav2901-zaporizhzhiaoblenergo",
  "stats": {
-  "avg_match": 96,
+  "avg_match": 98,
   "changed_days": 1,
-  "changed_pct": 100,
-  "days": 1
+  "changed_pct": 50,
+  "days": 2
  },
  "v": 1
 }

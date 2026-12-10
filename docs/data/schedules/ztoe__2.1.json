@@ -90,7 +90,7 @@
   },
   "2026-12-09": {
    "changes": 1,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-09",
    "diverge_min": 0,
    "first": [
@@ -108,6 +108,7 @@
     ]
    ],
    "first_seen": "2026-12-09T03:15+02:00",
+   "frozen": true,
    "kind": "outages",
    "last": [
     [
@@ -123,11 +124,54 @@
      1440
     ]
    ],
-   "maybe": [],
    "partial": false,
    "pct": 96,
    "per_src": {
     "mirror": 1
+   },
+   "pre": false,
+   "src": "mirror"
+  },
+  "2026-12-10": {
+   "changes": 0,
+   "closed": false,
+   "date": "2026-12-10",
+   "diverge_min": 0,
+   "first": [
+    [
+     480,
+     600
+    ],
+    [
+     780,
+     900
+    ],
+    [
+     1080,
+     1320
+    ]
+   ],
+   "first_seen": "2026-12-10T06:02+02:00",
+   "kind": "outages",
+   "last": [
+    [
+     480,
+     600
+    ],
+    [
+     780,
+     900
+    ],
+    [
+     1080,
+     1320
+    ]
+   ],
+   "maybe": [],
+   "partial": false,
+   "pct": 100,
+   "per_src": {
+    "mirror": 0
    },
    "pre": false,
    "src": "mirror"
@@ -136,10 +180,10 @@
  "group": "2.1",
  "op": "ztoe",
  "stats": {
-  "avg_match": 100,
-  "changed_days": 0,
-  "changed_pct": 0,
-  "days": 1
+  "avg_match": 98,
+  "changed_days": 1,
+  "changed_pct": 50,
+  "days": 2
  },
  "v": 1
 }
