@@ -2,7 +2,7 @@
  "days": {
   "2026-12-10": {
    "changes": 0,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-10",
    "diverge_min": 0,
    "first": [
@@ -20,6 +20,7 @@
     ]
    ],
    "first_seen": "2026-12-10T21:29+02:00",
+   "frozen": true,
    "kind": "outages",
    "last": [
     [
@@ -35,7 +36,6 @@
      1440
     ]
    ],
-   "maybe": [],
    "partial": true,
    "pct": 100,
    "per_src": {
@@ -45,7 +45,7 @@
    "src": "gpv"
   },
   "2026-12-11": {
-   "changes": 0,
+   "changes": 1,
    "closed": false,
    "date": "2026-12-11",
    "diverge_min": 0,
@@ -63,6 +63,10 @@
    "kind": "outages",
    "last": [
     [
+     0,
+     30
+    ],
+    [
      480,
      720
     ],
@@ -73,9 +77,9 @@
    ],
    "maybe": [],
    "partial": false,
-   "pct": 100,
+   "pct": 94,
    "per_src": {
-    "gpv": 0
+    "gpv": 1
    },
    "pre": true,
    "src": "gpv"
