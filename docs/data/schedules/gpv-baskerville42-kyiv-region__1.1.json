@@ -45,7 +45,7 @@
    "src": "gpv"
   },
   "2026-12-11": {
-   "changes": 1,
+   "changes": 2,
    "closed": false,
    "date": "2026-12-11",
    "diverge_min": 0,
@@ -76,16 +76,52 @@
     ],
     [
      1140,
-     1380
+     1320
     ]
    ],
    "maybe": [],
    "partial": false,
-   "pct": 77,
+   "pct": 69,
    "per_src": {
-    "gpv": 1
+    "gpv": 2
    },
    "pre": false,
+   "src": "gpv"
+  },
+  "2026-12-12": {
+   "changes": 0,
+   "closed": false,
+   "date": "2026-12-12",
+   "diverge_min": 0,
+   "first": [
+    [
+     270,
+     510
+    ],
+    [
+     960,
+     1320
+    ]
+   ],
+   "first_seen": "2026-12-11T22:15+02:00",
+   "kind": "outages",
+   "last": [
+    [
+     270,
+     510
+    ],
+    [
+     960,
+     1320
+    ]
+   ],
+   "maybe": [],
+   "partial": false,
+   "pct": 100,
+   "per_src": {
+    "gpv": 0
+   },
+   "pre": true,
    "src": "gpv"
   }
  },
