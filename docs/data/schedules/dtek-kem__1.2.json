@@ -20,27 +20,14 @@
   },
   "2026-12-11": {
    "changes": 0,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-11",
    "diverge_min": 0,
    "first": [],
    "first_seen": null,
+   "frozen": true,
    "kind": "none",
    "last": [],
-   "maybe": [
-    [
-     0,
-     180
-    ],
-    [
-     390,
-     810
-    ],
-    [
-     1020,
-     1440
-    ]
-   ],
    "partial": true,
    "pct": 100,
    "per_src": {

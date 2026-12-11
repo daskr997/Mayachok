@@ -194,7 +194,7 @@
   },
   "2026-12-11": {
    "changes": 1,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-11",
    "diverge_min": 0,
    "first": [
@@ -212,6 +212,7 @@
     ]
    ],
    "first_seen": "2026-12-10T21:29+02:00",
+   "frozen": true,
    "kind": "outages",
    "last": [
     [
@@ -227,7 +228,6 @@
      1260
     ]
    ],
-   "maybe": [],
    "partial": false,
    "pct": 89,
    "per_src": {
@@ -284,10 +284,10 @@
  "group": "1.2",
  "op": "ztoe",
  "stats": {
-  "avg_match": 97,
-  "changed_days": 1,
-  "changed_pct": 33,
-  "days": 3
+  "avg_match": 95,
+  "changed_days": 2,
+  "changed_pct": 50,
+  "days": 4
  },
  "v": 1
 }

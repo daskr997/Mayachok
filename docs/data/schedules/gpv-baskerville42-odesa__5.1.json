@@ -38,7 +38,7 @@
   },
   "2026-12-11": {
    "changes": 2,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-11",
    "diverge_min": 0,
    "first": [
@@ -52,6 +52,7 @@
     ]
    ],
    "first_seen": "2026-12-10T21:29+02:00",
+   "frozen": true,
    "kind": "outages",
    "last": [
     [
@@ -67,7 +68,6 @@
      1140
     ]
    ],
-   "maybe": [],
    "partial": false,
    "pct": 59,
    "per_src": {
@@ -75,15 +75,51 @@
    },
    "pre": true,
    "src": "gpv"
+  },
+  "2026-12-12": {
+   "changes": 0,
+   "closed": false,
+   "date": "2026-12-12",
+   "diverge_min": 0,
+   "first": [
+    [
+     720,
+     960
+    ],
+    [
+     1350,
+     1440
+    ]
+   ],
+   "first_seen": "2026-12-12T00:00+02:00",
+   "kind": "outages",
+   "last": [
+    [
+     720,
+     960
+    ],
+    [
+     1350,
+     1440
+    ]
+   ],
+   "maybe": [],
+   "partial": false,
+   "pct": 100,
+   "per_src": {
+    "gpv": 0
+   },
+   "pre": false,
+   "src": "gpv"
   }
  },
  "group": "5.1",
  "op": "gpv-baskerville42-odesa",
  "stats": {
-  "avg_match": null,
-  "changed_days": 0,
-  "changed_pct": null,
-  "days": 0
+  "avg_match": 59,
+  "changed_days": 1,
+  "changed_pct": 100,
+  "days": 1
  },
  "v": 1
 }

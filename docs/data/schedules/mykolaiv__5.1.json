@@ -154,7 +154,7 @@
   },
   "2026-12-11": {
    "changes": 1,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-11",
    "diverge_min": 300,
    "first": [
@@ -168,6 +168,7 @@
     ]
    ],
    "first_seen": "2026-12-10T21:29+02:00",
+   "frozen": true,
    "kind": "outages",
    "last": [
     [
@@ -177,28 +178,6 @@
     [
      990,
      1140
-    ]
-   ],
-   "maybe": [
-    [
-     0,
-     120
-    ],
-    [
-     540,
-     600
-    ],
-    [
-     720,
-     750
-    ],
-    [
-     960,
-     990
-    ],
-    [
-     1140,
-     1170
     ]
    ],
    "partial": false,
@@ -268,10 +247,10 @@
  "group": "5.1",
  "op": "mykolaiv",
  "stats": {
-  "avg_match": 75,
-  "changed_days": 2,
-  "changed_pct": 67,
-  "days": 3
+  "avg_match": 79,
+  "changed_days": 3,
+  "changed_pct": 75,
+  "days": 4
  },
  "v": 1
 }
