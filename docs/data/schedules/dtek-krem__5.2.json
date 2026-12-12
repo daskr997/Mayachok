@@ -189,7 +189,7 @@
    "src": "mirror"
   },
   "2026-12-12": {
-   "changes": 1,
+   "changes": 2,
    "closed": false,
    "date": "2026-12-12",
    "diverge_min": 0,
@@ -208,7 +208,7 @@
    "last": [
     [
      690,
-     990
+     930
     ],
     [
      1290,
@@ -217,9 +217,9 @@
    ],
    "maybe": [],
    "partial": false,
-   "pct": 83,
+   "pct": 72,
    "per_src": {
-    "mirror": 1
+    "mirror": 2
    },
    "pre": true,
    "src": "mirror"
