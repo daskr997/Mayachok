@@ -1,7 +1,9 @@
 {
  "group": "3.1",
  "op": "gpv-yaroslav2901-ternopiloblenerho",
- "suspect": {},
+ "suspect": {
+  "gpv": "2026-12-12T13:00:16+02:00"
+ },
  "v": 1,
  "versions": [
   {
