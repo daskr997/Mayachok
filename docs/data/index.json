@@ -12,54 +12,6 @@
   "dtek-oem": {
    "slug": "dtek-oem"
   },
-  "gpv|https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/main/data/dnipro.json": {
-   "slug": "gpv-baskerville42-dnipro"
-  },
-  "gpv|https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/main/data/kyiv-region.json": {
-   "slug": "gpv-baskerville42-kyiv-region"
-  },
-  "gpv|https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/main/data/kyiv.json": {
-   "slug": "gpv-baskerville42-kyiv"
-  },
-  "gpv|https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/main/data/odesa.json": {
-   "slug": "gpv-baskerville42-odesa"
-  },
-  "gpv|https://raw.githubusercontent.com/yaroslav2901/OE_OUTAGE_DATA/main/data/Cherkasyoblenergo.json": {
-   "slug": "gpv-yaroslav2901-cherkasyoblenergo"
-  },
-  "gpv|https://raw.githubusercontent.com/yaroslav2901/OE_OUTAGE_DATA/main/data/Chernihivoblenergo.json": {
-   "slug": "gpv-yaroslav2901-chernihivoblenergo"
-  },
-  "gpv|https://raw.githubusercontent.com/yaroslav2901/OE_OUTAGE_DATA/main/data/Kharkivoblenerho.json": {
-   "slug": "gpv-yaroslav2901-kharkivoblenerho"
-  },
-  "gpv|https://raw.githubusercontent.com/yaroslav2901/OE_OUTAGE_DATA/main/data/Khmelnytskoblenerho.json": {
-   "slug": "gpv-yaroslav2901-khmelnytskoblenerho"
-  },
-  "gpv|https://raw.githubusercontent.com/yaroslav2901/OE_OUTAGE_DATA/main/data/Lvivoblenerho.json": {
-   "slug": "gpv-yaroslav2901-lvivoblenerho"
-  },
-  "gpv|https://raw.githubusercontent.com/yaroslav2901/OE_OUTAGE_DATA/main/data/Poltavaoblenergo.json": {
-   "slug": "gpv-yaroslav2901-poltavaoblenergo"
-  },
-  "gpv|https://raw.githubusercontent.com/yaroslav2901/OE_OUTAGE_DATA/main/data/Prykarpattiaoblenerho.json": {
-   "slug": "gpv-yaroslav2901-prykarpattiaoblenerho"
-  },
-  "gpv|https://raw.githubusercontent.com/yaroslav2901/OE_OUTAGE_DATA/main/data/Rivneoblenergo.json": {
-   "slug": "gpv-yaroslav2901-rivneoblenergo"
-  },
-  "gpv|https://raw.githubusercontent.com/yaroslav2901/OE_OUTAGE_DATA/main/data/Ternopiloblenerho.json": {
-   "slug": "gpv-yaroslav2901-ternopiloblenerho"
-  },
-  "gpv|https://raw.githubusercontent.com/yaroslav2901/OE_OUTAGE_DATA/main/data/Zakarpattiaoblenerho.json": {
-   "slug": "gpv-yaroslav2901-zakarpattiaoblenerho"
-  },
-  "gpv|https://raw.githubusercontent.com/yaroslav2901/OE_OUTAGE_DATA/main/data/Zaporizhzhiaoblenergo.json": {
-   "slug": "gpv-yaroslav2901-zaporizhzhiaoblenergo"
-  },
-  "gpv|https://raw.githubusercontent.com/yaroslav2901/OE_OUTAGE_DATA/main/data/Zhytomyroblenergo.json": {
-   "slug": "gpv-yaroslav2901-zhytomyroblenergo"
-  },
   "mykolaiv": {
    "slug": "mykolaiv"
   },
