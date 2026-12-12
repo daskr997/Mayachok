@@ -275,6 +275,50 @@
    },
    "pre": true,
    "src": "gpv"
+  },
+  "2026-12-13": {
+   "changes": 0,
+   "closed": false,
+   "date": "2026-12-13",
+   "diverge_min": 0,
+   "first": [
+    [
+     120,
+     240
+    ],
+    [
+     480,
+     600
+    ],
+    [
+     900,
+     1080
+    ]
+   ],
+   "first_seen": "2026-12-12T22:45+02:00",
+   "kind": "outages",
+   "last": [
+    [
+     120,
+     240
+    ],
+    [
+     480,
+     600
+    ],
+    [
+     900,
+     1080
+    ]
+   ],
+   "maybe": [],
+   "partial": false,
+   "pct": 100,
+   "per_src": {
+    "gpv": 0
+   },
+   "pre": true,
+   "src": "gpv"
   }
  },
  "group": "3.1",
