@@ -250,7 +250,7 @@
   },
   "2026-12-12": {
    "changes": 4,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-12",
    "diverge_min": 0,
    "first": [
@@ -272,6 +272,7 @@
     ]
    ],
    "first_seen": "2026-12-11T21:56+02:00",
+   "frozen": true,
    "kind": "outages",
    "last": [
     [
@@ -285,16 +286,6 @@
     [
      1350,
      1440
-    ]
-   ],
-   "maybe": [
-    [
-     810,
-     840
-    ],
-    [
-     1170,
-     1200
     ]
    ],
    "partial": false,
@@ -382,10 +373,10 @@
  "group": "5.2",
  "op": "gpv-yaroslav2901-poltavaoblenergo",
  "stats": {
-  "avg_match": 88,
-  "changed_days": 2,
-  "changed_pct": 50,
-  "days": 4
+  "avg_match": 87,
+  "changed_days": 3,
+  "changed_pct": 60,
+  "days": 5
  },
  "v": 1
 }
