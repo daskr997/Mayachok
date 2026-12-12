@@ -214,7 +214,7 @@
   },
   "2026-12-12": {
    "changes": 1,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-12",
    "diverge_min": 0,
    "first": [
@@ -228,6 +228,7 @@
     ]
    ],
    "first_seen": "2026-12-11T22:15+02:00",
+   "frozen": true,
    "kind": "outages",
    "last": [
     [
@@ -239,7 +240,6 @@
      1320
     ]
    ],
-   "maybe": [],
    "partial": false,
    "pct": 95,
    "per_src": {
@@ -249,7 +249,7 @@
    "src": "mirror"
   },
   "2026-12-13": {
-   "changes": 0,
+   "changes": 1,
    "closed": false,
    "date": "2026-12-13",
    "diverge_min": 0,
@@ -271,8 +271,8 @@
    "kind": "outages",
    "last": [
     [
-     240,
-     450
+     210,
+     510
     ],
     [
      810,
@@ -285,9 +285,9 @@
    ],
    "maybe": [],
    "partial": false,
-   "pct": 100,
+   "pct": 86,
    "per_src": {
-    "mirror": 0
+    "mirror": 1
    },
    "pre": true,
    "src": "mirror"
@@ -296,10 +296,10 @@
  "group": "31.1",
  "op": "dtek-kem",
  "stats": {
-  "avg_match": 100,
-  "changed_days": 0,
-  "changed_pct": 0,
-  "days": 4
+  "avg_match": 99,
+  "changed_days": 1,
+  "changed_pct": 20,
+  "days": 5
  },
  "v": 1
 }
