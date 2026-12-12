@@ -232,10 +232,10 @@
    "src": "oper"
   },
   "2026-12-13": {
-   "changes": 0,
+   "changes": 1,
    "closed": false,
    "date": "2026-12-13",
-   "diverge_min": 0,
+   "diverge_min": 150,
    "first": [
     [
      630,
@@ -250,6 +250,10 @@
    "kind": "outages",
    "last": [
     [
+     0,
+     150
+    ],
+    [
      630,
      990
     ],
@@ -260,8 +264,8 @@
    ],
    "maybe": [
     [
-     0,
-     30
+     150,
+     180
     ],
     [
      600,
@@ -281,10 +285,10 @@
     ]
    ],
    "partial": false,
-   "pct": 100,
+   "pct": 74,
    "per_src": {
     "mirror": 0,
-    "oper": 0
+    "oper": 1
    },
    "pre": true,
    "src": "oper"
