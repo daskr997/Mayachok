@@ -12,18 +12,6 @@
   "dtek-oem": {
    "slug": "dtek-oem"
   },
-  "gpv|https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/main/data/dnipro.json": {
-   "slug": "gpv-baskerville42-dnipro"
-  },
-  "gpv|https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/main/data/kyiv-region.json": {
-   "slug": "gpv-baskerville42-kyiv-region"
-  },
-  "gpv|https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/main/data/kyiv.json": {
-   "slug": "gpv-baskerville42-kyiv"
-  },
-  "gpv|https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/main/data/odesa.json": {
-   "slug": "gpv-baskerville42-odesa"
-  },
   "gpv|https://raw.githubusercontent.com/yaroslav2901/OE_OUTAGE_DATA/main/data/Cherkasyoblenergo.json": {
    "slug": "gpv-yaroslav2901-cherkasyoblenergo"
   },
