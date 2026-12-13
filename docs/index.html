@@ -879,7 +879,7 @@ else fr.forEach(function(f){vis[f.dataset.i]=1;f.addEventListener("load",functio
 </div>
 <div class="dlc reveal"><p style="margin:0 0 8px"><b>Системні вимоги (орієнтовно)</b></p>
 <p style="margin:0 0 6px"><b>Мінімальні:</b> Windows 10 або 11 (64-біт), процесор на 2 ядра / 4 потоки, 4 ГБ пам'яті, 1 ГБ вільного місця, інтернет.</p>
-<p style="margin:0 0 6px"><b>Рекомендовані:</b> Windows 11, процесор рівня Ryzen 3 3200U або кращий, 8 ГБ пам'яті.</p>
+<p style="margin:0 0 6px"><b>Рекомендовані:</b> Windows 11, процесор на 4 ядра / 8 потоків та вище, 8 ГБ пам'яті.</p>
 <p style="margin:0;color:var(--dim);font-size:15px">За замірами на трьох комп'ютерах: сама програма займає приблизно 200–350 МБ пам'яті й близько 470 МБ на диску. На комп'ютері з 4 ГБ пам'яті ще не перевіряли. На старому ноутбуці анімація погоди помітно навантажує процесор, тому з 6.3.1 Маячок спрощує її сам.</p></div>
 <div class="dlc reveal"><p style="margin:0 0 8px"><b>Версія:</b> 6.3.1 beta, файл <code>Mayachok_6.3.1_beta_Setup.exe</code>. Завантажити можна зі <a href="https://github.com/daskr997/Mayachok/releases/latest">сторінки випуску</a>.</p>
 <p style="margin:0 0 8px"><b>Перевірка VirusTotal (13 грудня 2026):</b> 1 із 63 антивірусів позначив файл, решта 62 – ні. Програма не має платного цифрового підпису, тому перегляньте звіт самі. <a href="https://www.virustotal.com/gui/file/12c1ece99664591a90f371616b1bb3363a76af358a8ebcc19f1626ae93bce7b6">Дивитися звіт</a>. Це перевірка саме цієї версії, для нових версій ми робимо нову.</p>
@@ -1427,12 +1427,12 @@ items.forEach(function(it,i){if(sepi<0&&it.k==="nx")sepi=i-1;
  var tg=function(e){e.stopPropagation();toggle(i)};n.querySelector(".rc").onclick=tg;n.querySelector(".rl").onclick=tg});
 if(sepi>=0){sep=document.createElement("div");sep.className="rsep";sep.textContent="Далі: плани";host.appendChild(sep)}
 var pos=[],L=1,W=0,mob=false;
-function layout(){W=host.clientWidth;mob=W<640;host.classList.toggle("rm",mob);var rh=mob?176:150,A=mob?Math.min(W*.24,90):Math.min(W*.27,250),pat=[0,1,0,-1];pos=items.map(function(_,i){return{x:W/2+A*pat[i%4],y:70+i*rh}});
- var H=70+(items.length-1)*rh+110;host.style.height=H+"px";svg.setAttribute("viewBox","0 0 "+W+" "+H);
+function layout(){W=host.clientWidth;mob=W<640;host.classList.toggle("rm",mob);var rh=mob?196:150,A=mob?Math.min(W*.24,90):Math.min(W*.27,250),pat=[0,1,0,-1];var off=0;pos=items.map(function(it,i){if(mob&&it.k==="now")off+=80;if(mob&&i&&items[i-1].k==="now")off+=46;return{x:W/2+A*pat[i%4],y:70+i*rh+off}});
+ var H=pos[pos.length-1].y+(mob?160:110);host.style.height=H+"px";svg.setAttribute("viewBox","0 0 "+W+" "+H);
  var d="M"+pos[0].x+","+pos[0].y;for(var i=1;i<pos.length;i++){var a=pos[i-1],b=pos[i],dy=(b.y-a.y)*.55;d+=" C"+a.x+","+(a.y+dy)+" "+b.x+","+(b.y-dy)+" "+b.x+","+b.y}
  pb.setAttribute("d",d);pd.setAttribute("d",d);pp.setAttribute("d",d);L=pp.getTotalLength();pp.style.strokeDasharray=L;
  nodes.forEach(function(n,i){n.style.left=pos[i].x+"px";n.style.top=pos[i].y+"px";var rl=n.querySelector(".rl");rl.className="rl "+(pos[i].x>W/2+10?"l":pos[i].x<W/2-10?"r":(i%2?"l":"r"))});
- if(sep&&sepi>=0){sep.style.left=(pos[sepi].x+pos[sepi+1].x)/2+"px";sep.style.top=(pos[sepi].y+pos[sepi+1].y)/2+"px"}
+ if(sep&&sepi>=0){sep.style.left=(pos[sepi].x+pos[sepi+1].x)/2+"px";sep.style.top=(mob?pos[sepi+1].y-66:(pos[sepi].y+pos[sepi+1].y)/2)+"px"}
  if(open>=0)place(open);upd()}
 function place(i){var d=pops[i],w=Math.min(360,W-16);d.style.width=w+"px";var x=Math.max(8,Math.min(W-w-8,pos[i].x-w/2));d.style.left=x+"px";d.style.top=(pos[i].y+(mob?112:58))+"px"}
 function toggle(i){var was=open===i;if(open>=0){pops[open].classList.remove("on");nodes[open].querySelector(".rc").setAttribute("aria-expanded","false")}open=-1;
@@ -1518,9 +1518,7 @@ function paint(g,w,h,s,t,o){
  if(s.fx==="fest"){var C=["#ff5d5d","#ffc14e","#4cd08a","#5aa2ff","#c58bff"],span=w/3;g.strokeStyle="#4a5878";g.lineWidth=1.4;g.beginPath();for(i=0;i<3;i++){g.moveTo(i*span,2);g.quadraticCurveTo(i*span+span/2,26,(i+1)*span,2)}g.stroke();
   for(i=0;i<15;i++){var u=(i%5+1)/6,lx=(Math.floor(i/5)+u)*span,ly=2+48*u*(1-u)+5,al0=amt*(.55+.45*Math.sin(t*2.4+i*1.9));g.globalAlpha=al0;g.fillStyle=g.shadowColor=C[i%5];g.shadowBlur=10;g.beginPath();g.ellipse(lx,ly,3,4.5,0,0,7);g.fill()}g.shadowBlur=0;g.globalAlpha=amt;
   g.fillStyle="rgba(226,236,252,.85)";g.beginPath();g.moveTo(0,h);for(i=0;i<=12;i++)g.lineTo(w*i/12,h-5-4*Math.sin(i*1.9));g.lineTo(w,h);g.fill();
-  if(w>=450){var sx=w-42,sy=h-76;g.beginPath();g.ellipse(sx,sy+15,34,6,0,0,7);g.fill();g.fillStyle="#eef4ff";[[0,0,15],[0,-21,11],[0,-37,8]].forEach(function(o){g.beginPath();g.arc(sx+o[0],sy+o[1],o[2],0,7);g.fill()});
-  g.fillStyle="#1b2230";[[-3,-39],[3,-39],[0,-23],[0,-17]].forEach(function(o){g.beginPath();g.arc(sx+o[0],sy+o[1],1.4,0,7);g.fill()});g.fillRect(sx-7,sy-52,14,8);g.fillRect(sx-10,sy-45,20,2.5);
-  g.fillStyle="#ff9a3c";g.beginPath();g.moveTo(sx,sy-36);g.lineTo(sx+9,sy-34);g.lineTo(sx,sy-33);g.fill();g.fillStyle="#ff5d5d";g.fillRect(sx-9,sy-30,18,3.5)}}
+  }
  g.globalAlpha=1;
  if(o.show&&s.night>.9&&s.clear>.8){var z=(t%3.2)/.8;if(z<1){var sx=w*.3+z*w*.3,sy=h*.12+z*h*.18,lg=g.createLinearGradient(sx-70,sy-30,sx,sy);lg.addColorStop(0,"rgba(220,230,255,0)");lg.addColorStop(1,"rgba(220,230,255,"+.8*Math.sin(z*Math.PI)+")");g.strokeStyle=lg;g.lineWidth=2;g.beginPath();g.moveTo(sx-70,sy-30);g.lineTo(sx,sy);g.stroke()}}
 }
@@ -1565,6 +1563,27 @@ btns.forEach(function(b){b.addEventListener("click",function(){var k=b.dataset.w
  press(b);page()})});
 var ch=document.createElement("button");ch.id="wxchip";ch.type="button";ch.hidden=true;ch.style.cssText="position:fixed;left:12px;bottom:12px;z-index:35;background:rgba(17,21,32,.92);color:#cbd3e3;border:1px solid #2c3346;border-radius:20px;padding:7px 13px;font:13px inherit;cursor:pointer";ch.onclick=function(){box.scrollIntoView({behavior:"smooth",block:"center"})};document.body.appendChild(ch);
 addEventListener("resize",kick);document.addEventListener("visibilitychange",kick);
+/* небо на всю сторінку, позаду тексту: сонце чи місяць за часом обраного міста, хмари, зорі */
+(function(){
+var cv=document.createElement("canvas");cv.id="bgsky";cv.setAttribute("aria-hidden","true");cv.style.cssText="position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:-1";document.body.appendChild(cv);
+var g=cv.getContext("2d"),w=0,h=0,prev=0;
+function size(){var d=Math.min(1.5,devicePixelRatio||1);if(w===innerWidth&&h===innerHeight)return;w=innerWidth;h=innerHeight;cv.width=w*d;cv.height=h*d;g.setTransform(d,0,0,d,0,0)}
+function glow(x,y,R,col,a){var r=g.createRadialGradient(x,y,0,x,y,R);r.addColorStop(0,"rgba("+col+","+a+")");r.addColorStop(1,"rgba("+col+",0)");g.fillStyle=r;g.fillRect(x-R,y-R,R*2,R*2)}
+function frame(ms){size();var s=state(ms),t=ms/1000,sm=w<700,i;g.clearRect(0,0,w,h);
+ var low=s.day?1-Math.sin(Math.PI*s.f):0,night=s.night,dawn=Math.max(0,1-Math.min(Math.abs(s.t-6.6),Math.abs(s.t-17.4))/1.8);
+ var top=g.createLinearGradient(0,0,0,h*.85),col=night>.5?"28,42,96":"52,104,190";top.addColorStop(0,"rgba("+col+","+(.34*(1-s.dark*.5))+")");top.addColorStop(1,"rgba("+col+",0)");g.fillStyle=top;g.fillRect(0,0,w,h);
+ if(dawn>.02)glow(s.t<12?0:w,h*.62,Math.max(360,w*.6),"255,140,80",.2*dawn*(1-s.dark));
+ var st=night*s.clear;if(st>.02){g.fillStyle="#dbe4ff";STARS.forEach(function(p){g.globalAlpha=st*(p[2]>1.4?.75:.4)*(.75+.25*Math.sin(t*1.5+p[0]*40));g.beginPath();g.arc(p[0]*w,p[1]*h*1.3,p[2],0,7);g.fill()});g.globalAlpha=1}
+ var R=sm?13:22,x=w*(.07+.86*s.f),y=h*(.28-.18*Math.sin(Math.PI*s.f)),al=Math.max(.2,s.clear)*Math.max(0,Math.min(1,s.f*14+.25,(1-s.f)*14+.25));
+ if(s.day){var c="255,"+Math.round(222-80*low)+","+Math.round(130-60*low);glow(x,y,R*9,c,.26*al);g.save();g.translate(x,y);g.globalAlpha=al*.85;g.rotate(t*.1);g.strokeStyle="rgb("+c+")";g.lineWidth=2.5;g.lineCap="round";
+   for(i=0;i<12;i++){g.rotate(Math.PI/6);g.beginPath();g.moveTo(R*1.45,0);g.lineTo(R*2.05,0);g.stroke()}g.fillStyle="rgb("+c+")";g.beginPath();g.arc(0,0,R,0,7);g.fill();g.restore()}
+ else moon(g,x,y,R,al*.9);
+ var cover=s.kind==="none"?.4:Math.max(.25,(s.cloud||0)/100),n=Math.round(cover*(sm?6:10));
+ for(i=0;i<n;i++){var p=CL[i%CL.length],q=(i*.137)%1,cw=(sm?200:340)+p[2]*(sm?150:320),cx=((q+p[0]*.4+t*(.006+.0014*Math.min(14,s.wind||2))*(.5+p[1]*.6))%1)*(w+cw)-cw,cy=((i*.29+p[1]*.3)%1)*h*.8;
+  g.globalAlpha=(.24+.2*p[2])*(1-night*.5);g.drawImage(puff,cx,cy,cw,cw*.47)}g.globalAlpha=1}
+if(RM){frame(0);setInterval(function(){frame(0)},30000);addEventListener("resize",function(){frame(0)});return}
+(function go(ms){requestAnimationFrame(go);if(document.hidden||ms-prev<40)return;prev=ms;frame(ms||0)})(0);
+})();
 load();setInterval(function(){if(!document.hidden)load()},600000);setInterval(function(){if(!play){lastText="";kick()}},30000);
 })();
 /* Погода на всю сторінку: дощ, а коли вибрано місто в «Погода в Маячку» – його справжня погода */
@@ -1581,8 +1600,6 @@ size();addEventListener("resize",size);
  if(k==="storm"&&t%5<.09){g.fillStyle="rgba(205,220,255,.10)";g.fillRect(0,0,w,h)}
  if(k==="snow"){g.fillStyle="rgba(235,242,255,.6)";P.forEach(function(p){g.beginPath();g.arc(p[0]*w+14*Math.sin(t*.8+p[2]*6),((p[1]+t*(.025+p[2]*.04))%1)*h,.8+p[2]*2,0,7);g.fill()})}
  if(k==="wind"){g.strokeStyle="rgba(190,205,235,.22)";g.lineWidth=1.2;g.beginPath();P.slice(0,45).forEach(function(p){var x=((p[0]+t*(.25+p[2]*.25))%1.2-.1)*w,y=p[1]*h+8*Math.sin(t*2+p[2]*9);g.moveTo(x,y);g.quadraticCurveTo(x+40,y-8,x+80+p[2]*50,y)});g.stroke()}
- if(k==="cloud"||k==="wind"){g.fillStyle="rgba(140,158,195,.07)";for(var c=0;c<4;c++){var cx=((c*.29+t*.006*(1+c%2))%1.4-.2)*w,cy=90+c%3*70,R=50+c*9;g.beginPath();[[0,0,1],[.9,.2,.75],[-.9,.25,.7],[.35,-.45,.8]].forEach(function(o){g.moveTo(cx+o[0]*R+o[2]*R,cy+o[1]*R);g.arc(cx+o[0]*R,cy+o[1]*R,o[2]*R,0,7)});g.fill()}}
- if(k==="sun"){var r=g.createRadialGradient(w,0,10,w,0,Math.max(320,w*.45));r.addColorStop(0,"rgba(255,198,80,.22)");r.addColorStop(1,"rgba(255,198,80,0)");g.fillStyle=r;g.fillRect(0,0,w,h)}
  if(k==="fog"){for(var j=0;j<5;j++){var fy=h*(.12+j*.19),f=g.createLinearGradient(0,fy,0,fy+90);f.addColorStop(0,"rgba(170,185,205,0)");f.addColorStop(.5,"rgba(170,185,205,"+(.05+.03*Math.sin(t*.4+j)).toFixed(3)+")");f.addColorStop(1,"rgba(170,185,205,0)");g.fillStyle=f;g.fillRect(0,fy,w,90)}}
 })(0);
 })();
