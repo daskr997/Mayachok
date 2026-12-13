@@ -263,6 +263,56 @@
    },
    "pre": true,
    "src": "oper"
+  },
+  "2026-12-14": {
+   "changes": 0,
+   "closed": false,
+   "date": "2026-12-14",
+   "diverge_min": 510,
+   "first": [
+    [
+     660,
+     1020
+    ],
+    [
+     1290,
+     1440
+    ]
+   ],
+   "first_seen": "2026-12-13T21:15+02:00",
+   "kind": "outages",
+   "last": [
+    [
+     660,
+     1020
+    ],
+    [
+     1290,
+     1440
+    ]
+   ],
+   "maybe": [
+    [
+     630,
+     660
+    ],
+    [
+     1020,
+     1050
+    ],
+    [
+     1260,
+     1290
+    ]
+   ],
+   "partial": false,
+   "pct": 100,
+   "per_src": {
+    "mirror": 0,
+    "oper": 0
+   },
+   "pre": true,
+   "src": "oper"
   }
  },
  "group": "6.1",
