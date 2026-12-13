@@ -258,7 +258,7 @@
   },
   "2026-12-13": {
    "changes": 1,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-13",
    "diverge_min": 0,
    "first": [
@@ -272,6 +272,7 @@
     ]
    ],
    "first_seen": "2026-12-12T22:45+02:00",
+   "frozen": true,
    "kind": "outages",
    "last": [
     [
@@ -283,7 +284,6 @@
      1200
     ]
    ],
-   "maybe": [],
    "partial": false,
    "pct": 83,
    "per_src": {
@@ -340,10 +340,10 @@
  "group": "21.1",
  "op": "dtek-kem",
  "stats": {
-  "avg_match": 100,
-  "changed_days": 0,
-  "changed_pct": 0,
-  "days": 5
+  "avg_match": 97,
+  "changed_days": 1,
+  "changed_pct": 17,
+  "days": 6
  },
  "v": 1
 }
