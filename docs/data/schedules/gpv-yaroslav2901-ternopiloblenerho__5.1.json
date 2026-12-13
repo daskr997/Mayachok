@@ -183,16 +183,7 @@
    "first_seen": "2026-12-12T23:15+02:00",
    "kind": "outages",
    "last": [],
-   "maybe": [
-    [
-     570,
-     600
-    ],
-    [
-     630,
-     660
-    ]
-   ],
+   "maybe": [],
    "partial": false,
    "pct": 0,
    "per_src": {
