@@ -160,6 +160,52 @@
    },
    "pre": true,
    "src": "gpv"
+  },
+  "2026-12-13": {
+   "changes": 0,
+   "closed": false,
+   "date": "2026-12-13",
+   "diverge_min": 0,
+   "first": [],
+   "first_seen": null,
+   "kind": "none",
+   "last": [],
+   "maybe": [],
+   "partial": false,
+   "pct": 100,
+   "per_src": {
+    "gpv": 0
+   },
+   "pre": false,
+   "src": "gpv"
+  },
+  "2026-12-14": {
+   "changes": 0,
+   "closed": false,
+   "date": "2026-12-14",
+   "diverge_min": 0,
+   "first": [
+    [
+     1110,
+     1200
+    ]
+   ],
+   "first_seen": "2026-12-13T21:00+02:00",
+   "kind": "outages",
+   "last": [
+    [
+     1110,
+     1200
+    ]
+   ],
+   "maybe": [],
+   "partial": false,
+   "pct": 100,
+   "per_src": {
+    "gpv": 0
+   },
+   "pre": true,
+   "src": "gpv"
   }
  },
  "group": "4.2",
