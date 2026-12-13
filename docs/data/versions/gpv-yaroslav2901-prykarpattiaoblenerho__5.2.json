@@ -1,7 +1,9 @@
 {
  "group": "5.2",
  "op": "gpv-yaroslav2901-prykarpattiaoblenerho",
- "suspect": {},
+ "suspect": {
+  "gpv": "2026-12-13T11:45:15+02:00"
+ },
  "v": 1,
  "versions": [
   {
