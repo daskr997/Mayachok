@@ -214,7 +214,7 @@
   },
   "2026-12-14": {
    "changes": 1,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-14",
    "diverge_min": 0,
    "first": [
@@ -224,6 +224,7 @@
     ]
    ],
    "first_seen": "2026-12-13T20:45+02:00",
+   "frozen": true,
    "kind": "outages",
    "last": [
     [
@@ -235,7 +236,6 @@
      1440
     ]
    ],
-   "maybe": [],
    "partial": false,
    "pct": 50,
    "per_src": {
@@ -276,10 +276,10 @@
  "group": "5.1",
  "op": "gpv-yaroslav2901-rivneoblenergo",
  "stats": {
-  "avg_match": 100,
-  "changed_days": 0,
-  "changed_pct": 0,
-  "days": 6
+  "avg_match": 93,
+  "changed_days": 1,
+  "changed_pct": 14,
+  "days": 7
  },
  "v": 1
 }

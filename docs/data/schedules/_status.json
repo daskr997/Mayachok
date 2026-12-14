@@ -1,11 +1,11 @@
 {
- "checked": "2026-12-14T23:00+02:00",
+ "checked": "2026-12-15T00:00+02:00",
  "ok": {
   "dtek-dnem/mirror": true,
   "dtek-kem/mirror": true,
   "dtek-krem/mirror": true,
   "dtek-oem/mirror": true,
-  "gpv-baskerville42-dnipro": true,
+  "gpv-baskerville42-dnipro": false,
   "gpv-baskerville42-kyiv": true,
   "gpv-baskerville42-kyiv-region": true,
   "gpv-baskerville42-odesa": true,
@@ -17,7 +17,7 @@
   "gpv-yaroslav2901-poltavaoblenergo": true,
   "gpv-yaroslav2901-prykarpattiaoblenerho": true,
   "gpv-yaroslav2901-rivneoblenergo": true,
-  "gpv-yaroslav2901-ternopiloblenerho": true,
+  "gpv-yaroslav2901-ternopiloblenerho": false,
   "gpv-yaroslav2901-zakarpattiaoblenerho": true,
   "gpv-yaroslav2901-zaporizhzhiaoblenergo": true,
   "gpv-yaroslav2901-zhytomyroblenergo": true,
