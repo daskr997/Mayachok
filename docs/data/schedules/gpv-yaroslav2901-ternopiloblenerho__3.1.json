@@ -191,7 +191,7 @@
   },
   "2026-12-14": {
    "changes": 2,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-14",
    "diverge_min": 0,
    "first": [
@@ -201,6 +201,7 @@
     ]
    ],
    "first_seen": "2026-12-13T22:30+02:00",
+   "frozen": true,
    "kind": "outages",
    "last": [
     [
@@ -212,24 +213,6 @@
      1380
     ]
    ],
-   "maybe": [
-    [
-     840,
-     870
-    ],
-    [
-     1020,
-     1050
-    ],
-    [
-     1200,
-     1230
-    ],
-    [
-     1380,
-     1410
-    ]
-   ],
    "partial": false,
    "pct": 50,
    "per_src": {
@@ -237,15 +220,68 @@
    },
    "pre": true,
    "src": "gpv"
+  },
+  "2026-12-15": {
+   "changes": 0,
+   "closed": false,
+   "date": "2026-12-15",
+   "diverge_min": 0,
+   "first": [
+    [
+     720,
+     900
+    ],
+    [
+     1200,
+     1320
+    ]
+   ],
+   "first_seen": "2026-12-15T00:30+02:00",
+   "kind": "outages",
+   "last": [
+    [
+     720,
+     900
+    ],
+    [
+     1200,
+     1320
+    ]
+   ],
+   "maybe": [
+    [
+     690,
+     720
+    ],
+    [
+     900,
+     930
+    ],
+    [
+     1140,
+     1170
+    ],
+    [
+     1350,
+     1380
+    ]
+   ],
+   "partial": false,
+   "pct": 100,
+   "per_src": {
+    "gpv": 0
+   },
+   "pre": false,
+   "src": "gpv"
   }
  },
  "group": "3.1",
  "op": "gpv-yaroslav2901-ternopiloblenerho",
  "stats": {
-  "avg_match": 24,
-  "changed_days": 6,
+  "avg_match": 28,
+  "changed_days": 7,
   "changed_pct": 100,
-  "days": 6
+  "days": 7
  },
  "v": 1
 }
