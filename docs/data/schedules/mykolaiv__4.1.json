@@ -293,7 +293,7 @@
    "src": "oper"
   },
   "2026-12-15": {
-   "changes": 2,
+   "changes": 3,
    "closed": false,
    "date": "2026-12-15",
    "diverge_min": 300,
@@ -328,7 +328,7 @@
     ],
     [
      1230,
-     1290
+     1410
     ]
    ],
    "maybe": [
@@ -357,15 +357,15 @@
      1230
     ],
     [
-     1290,
-     1320
+     1410,
+     1440
     ]
    ],
    "partial": false,
-   "pct": 77,
+   "pct": 59,
    "per_src": {
     "mirror": 0,
-    "oper": 2
+    "oper": 3
    },
    "pre": true,
    "src": "oper"
