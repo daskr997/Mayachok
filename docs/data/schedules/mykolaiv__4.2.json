@@ -383,7 +383,7 @@
    "src": "oper"
   },
   "2026-12-16": {
-   "changes": 0,
+   "changes": 1,
    "closed": false,
    "date": "2026-12-16",
    "diverge_min": 360,
@@ -409,7 +409,7 @@
    "kind": "outages",
    "last": [
     [
-     270,
+     150,
      330
     ],
     [
@@ -427,8 +427,8 @@
    ],
    "maybe": [
     [
-     240,
-     270
+     120,
+     150
     ],
     [
      330,
@@ -460,10 +460,10 @@
     ]
    ],
    "partial": false,
-   "pct": 100,
+   "pct": 75,
    "per_src": {
     "mirror": 0,
-    "oper": 0
+    "oper": 1
    },
    "pre": true,
    "src": "oper"
