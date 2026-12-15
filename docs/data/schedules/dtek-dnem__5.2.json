@@ -38,27 +38,14 @@
   },
   "2026-12-15": {
    "changes": 0,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-15",
    "diverge_min": 0,
    "first": [],
    "first_seen": null,
+   "frozen": true,
    "kind": "none",
    "last": [],
-   "maybe": [
-    [
-     60,
-     480
-    ],
-    [
-     690,
-     1110
-    ],
-    [
-     1320,
-     1440
-    ]
-   ],
    "partial": false,
    "pct": 100,
    "per_src": {
@@ -71,10 +58,10 @@
  "group": "5.2",
  "op": "dtek-dnem",
  "stats": {
-  "avg_match": null,
+  "avg_match": 100,
   "changed_days": 0,
-  "changed_pct": null,
-  "days": 0
+  "changed_pct": 0,
+  "days": 1
  },
  "v": 1
 }

@@ -366,7 +366,7 @@
   },
   "2026-12-15": {
    "changes": 0,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-15",
    "diverge_min": 0,
    "first": [
@@ -388,6 +388,7 @@
     ]
    ],
    "first_seen": "2026-12-15T00:15+02:00",
+   "frozen": true,
    "kind": "outages",
    "last": [
     [
@@ -407,7 +408,6 @@
      1440
     ]
    ],
-   "maybe": [],
    "partial": false,
    "pct": 100,
    "per_src": {
@@ -464,10 +464,10 @@
  "group": "13.1",
  "op": "dtek-dnem",
  "stats": {
-  "avg_match": 97,
+  "avg_match": 98,
   "changed_days": 1,
-  "changed_pct": 14,
-  "days": 7
+  "changed_pct": 12,
+  "days": 8
  },
  "v": 1
 }
