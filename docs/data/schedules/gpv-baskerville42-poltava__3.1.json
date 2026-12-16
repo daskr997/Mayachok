@@ -1,7 +1,7 @@
 {
  "days": {
   "2026-12-16": {
-   "changes": 2,
+   "changes": 3,
    "closed": false,
    "date": "2026-12-16",
    "diverge_min": 0,
@@ -40,7 +40,7 @@
     ],
     [
      1080,
-     1320
+     1260
     ]
    ],
    "maybe": [
@@ -53,14 +53,14 @@
      990
     ],
     [
-     1320,
-     1350
+     1260,
+     1290
     ]
    ],
    "partial": true,
-   "pct": 88,
+   "pct": 95,
    "per_src": {
-    "gpv": 2
+    "gpv": 3
    },
    "pre": false,
    "src": "gpv"
