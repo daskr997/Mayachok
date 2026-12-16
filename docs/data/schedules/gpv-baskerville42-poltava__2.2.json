@@ -1,0 +1,74 @@
+{
+ "days": {
+  "2026-12-16": {
+   "changes": 0,
+   "closed": false,
+   "date": "2026-12-16",
+   "diverge_min": 0,
+   "first": [
+    [
+     330,
+     540
+    ],
+    [
+     690,
+     900
+    ],
+    [
+     1050,
+     1230
+    ],
+    [
+     1410,
+     1440
+    ]
+   ],
+   "first_seen": "2026-12-16T11:30+02:00",
+   "kind": "outages",
+   "last": [
+    [
+     330,
+     540
+    ],
+    [
+     690,
+     900
+    ],
+    [
+     1050,
+     1230
+    ],
+    [
+     1410,
+     1440
+    ]
+   ],
+   "maybe": [
+    [
+     540,
+     570
+    ],
+    [
+     900,
+     930
+    ]
+   ],
+   "partial": true,
+   "pct": 100,
+   "per_src": {
+    "gpv": 0
+   },
+   "pre": false,
+   "src": "gpv"
+  }
+ },
+ "group": "2.2",
+ "op": "gpv-baskerville42-poltava",
+ "stats": {
+  "avg_match": null,
+  "changed_days": 0,
+  "changed_pct": null,
+  "days": 0
+ },
+ "v": 1
+}

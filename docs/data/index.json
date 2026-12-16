@@ -24,6 +24,9 @@
   "gpv|https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/main/data/odesa.json": {
    "slug": "gpv-baskerville42-odesa"
   },
+  "gpv|https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/main/data/poltava.json": {
+   "slug": "gpv-baskerville42-poltava"
+  },
   "gpv|https://raw.githubusercontent.com/yaroslav2901/OE_OUTAGE_DATA/main/data/Cherkasyoblenergo.json": {
    "slug": "gpv-yaroslav2901-cherkasyoblenergo"
   },
