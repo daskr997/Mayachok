@@ -358,7 +358,7 @@
   },
   "2026-12-16": {
    "changes": 5,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-16",
    "diverge_min": 0,
    "first": [
@@ -376,6 +376,7 @@
     ]
    ],
    "first_seen": "2026-12-15T21:30+02:00",
+   "frozen": true,
    "kind": "outages",
    "last": [
     [
@@ -391,7 +392,6 @@
      1320
     ]
    ],
-   "maybe": [],
    "partial": false,
    "pct": 11,
    "per_src": {
@@ -399,15 +399,67 @@
    },
    "pre": true,
    "src": "gpv"
+  },
+  "2026-12-17": {
+   "changes": 0,
+   "closed": false,
+   "date": "2026-12-17",
+   "diverge_min": 0,
+   "first": [
+    [
+     0,
+     60
+    ],
+    [
+     180,
+     360
+    ],
+    [
+     600,
+     900
+    ],
+    [
+     1080,
+     1320
+    ]
+   ],
+   "first_seen": "2026-12-17T00:00+02:00",
+   "kind": "outages",
+   "last": [
+    [
+     0,
+     60
+    ],
+    [
+     180,
+     360
+    ],
+    [
+     600,
+     900
+    ],
+    [
+     1080,
+     1320
+    ]
+   ],
+   "maybe": [],
+   "partial": false,
+   "pct": 100,
+   "per_src": {
+    "gpv": 0
+   },
+   "pre": false,
+   "src": "gpv"
   }
  },
  "group": "2.1",
  "op": "gpv-yaroslav2901-khmelnytskoblenerho",
  "stats": {
-  "avg_match": 66,
-  "changed_days": 7,
-  "changed_pct": 88,
-  "days": 8
+  "avg_match": 60,
+  "changed_days": 8,
+  "changed_pct": 89,
+  "days": 9
  },
  "v": 1
 }

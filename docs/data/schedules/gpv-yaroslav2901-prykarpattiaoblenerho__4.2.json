@@ -301,7 +301,7 @@
   },
   "2026-12-16": {
    "changes": 1,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-16",
    "diverge_min": 0,
    "first": [
@@ -315,6 +315,7 @@
     ]
    ],
    "first_seen": "2026-12-15T21:45+02:00",
+   "frozen": true,
    "kind": "outages",
    "last": [
     [
@@ -326,7 +327,6 @@
      1140
     ]
    ],
-   "maybe": [],
    "partial": false,
    "pct": 80,
    "per_src": {
@@ -383,10 +383,10 @@
  "group": "4.2",
  "op": "gpv-yaroslav2901-prykarpattiaoblenerho",
  "stats": {
-  "avg_match": 55,
-  "changed_days": 7,
-  "changed_pct": 88,
-  "days": 8
+  "avg_match": 58,
+  "changed_days": 8,
+  "changed_pct": 89,
+  "days": 9
  },
  "v": 1
 }
