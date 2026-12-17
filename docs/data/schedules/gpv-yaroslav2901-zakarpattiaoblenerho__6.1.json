@@ -383,6 +383,34 @@
    },
    "pre": true,
    "src": "gpv"
+  },
+  "2026-12-18": {
+   "changes": 0,
+   "closed": false,
+   "date": "2026-12-18",
+   "diverge_min": 0,
+   "first": [
+    [
+     750,
+     900
+    ]
+   ],
+   "first_seen": "2026-12-17T22:15+02:00",
+   "kind": "outages",
+   "last": [
+    [
+     750,
+     900
+    ]
+   ],
+   "maybe": [],
+   "partial": false,
+   "pct": 100,
+   "per_src": {
+    "gpv": 0
+   },
+   "pre": true,
+   "src": "gpv"
   }
  },
  "group": "6.1",
