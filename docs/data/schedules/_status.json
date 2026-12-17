@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-17T23:15+02:00",
+ "checked": "2026-12-18T00:00+02:00",
  "ok": {
   "dtek-dnem/mirror": true,
   "dtek-kem/mirror": true,
@@ -20,7 +20,7 @@
   "gpv-yaroslav2901-rivneoblenergo": true,
   "gpv-yaroslav2901-ternopiloblenerho": true,
   "gpv-yaroslav2901-zakarpattiaoblenerho": true,
-  "gpv-yaroslav2901-zaporizhzhiaoblenergo": true,
+  "gpv-yaroslav2901-zaporizhzhiaoblenergo": false,
   "gpv-yaroslav2901-zhytomyroblenergo": true,
   "mykolaiv/mirror": true,
   "mykolaiv/oper": true,
