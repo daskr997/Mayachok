@@ -1,0 +1,117 @@
+{
+ "days": {
+  "2026-12-18": {
+   "changes": 0,
+   "closed": false,
+   "date": "2026-12-18",
+   "diverge_min": 0,
+   "first": [
+    [
+     0,
+     30
+    ],
+    [
+     480,
+     660
+    ],
+    [
+     750,
+     930
+    ],
+    [
+     1020,
+     1170
+    ]
+   ],
+   "first_seen": "2026-12-18T23:31+02:00",
+   "kind": "outages",
+   "last": [
+    [
+     0,
+     30
+    ],
+    [
+     480,
+     660
+    ],
+    [
+     750,
+     930
+    ],
+    [
+     1020,
+     1170
+    ]
+   ],
+   "maybe": [],
+   "partial": true,
+   "pct": 100,
+   "per_src": {
+    "gpv": 0
+   },
+   "pre": false,
+   "src": "gpv"
+  },
+  "2026-12-19": {
+   "changes": 0,
+   "closed": false,
+   "date": "2026-12-19",
+   "diverge_min": 0,
+   "first": [
+    [
+     150,
+     330
+    ],
+    [
+     540,
+     750
+    ],
+    [
+     960,
+     1170
+    ],
+    [
+     1260,
+     1440
+    ]
+   ],
+   "first_seen": "2026-12-18T23:31+02:00",
+   "kind": "outages",
+   "last": [
+    [
+     150,
+     330
+    ],
+    [
+     540,
+     750
+    ],
+    [
+     960,
+     1170
+    ],
+    [
+     1260,
+     1440
+    ]
+   ],
+   "maybe": [],
+   "partial": false,
+   "pct": 100,
+   "per_src": {
+    "gpv": 0
+   },
+   "pre": true,
+   "src": "gpv"
+  }
+ },
+ "group": "12",
+ "op": "svb-chernivtsi",
+ "stats": {
+  "avg_match": null,
+  "changed_days": 0,
+  "changed_pct": null,
+  "days": 0
+ },
+ "v": 1
+}
