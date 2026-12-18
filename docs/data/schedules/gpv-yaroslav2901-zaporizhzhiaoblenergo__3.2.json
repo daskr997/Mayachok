@@ -486,7 +486,7 @@
   },
   "2026-12-18": {
    "changes": 3,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-18",
    "diverge_min": 0,
    "first": [
@@ -508,6 +508,7 @@
     ]
    ],
    "first_seen": "2026-12-17T22:00+02:00",
+   "frozen": true,
    "kind": "outages",
    "last": [
     [
@@ -523,7 +524,6 @@
      1140
     ]
    ],
-   "maybe": [],
    "partial": false,
    "pct": 92,
    "per_src": {
@@ -573,9 +573,9 @@
  "op": "gpv-yaroslav2901-zaporizhzhiaoblenergo",
  "stats": {
   "avg_match": 88,
-  "changed_days": 3,
-  "changed_pct": 30,
-  "days": 10
+  "changed_days": 4,
+  "changed_pct": 36,
+  "days": 11
  },
  "v": 1
 }

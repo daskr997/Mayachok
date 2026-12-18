@@ -462,7 +462,7 @@
   },
   "2026-12-18": {
    "changes": 0,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-18",
    "diverge_min": 0,
    "first": [
@@ -480,6 +480,7 @@
     ]
    ],
    "first_seen": "2026-12-17T21:30+02:00",
+   "frozen": true,
    "kind": "outages",
    "last": [
     [
@@ -495,7 +496,6 @@
      1410
     ]
    ],
-   "maybe": [],
    "partial": false,
    "pct": 100,
    "per_src": {
@@ -547,7 +547,7 @@
   "avg_match": 100,
   "changed_days": 0,
   "changed_pct": 0,
-  "days": 10
+  "days": 11
  },
  "v": 1
 }

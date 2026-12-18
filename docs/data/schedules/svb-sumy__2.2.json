@@ -2,7 +2,7 @@
  "days": {
   "2026-12-18": {
    "changes": 0,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-18",
    "diverge_min": 0,
    "first": [
@@ -24,6 +24,7 @@
     ]
    ],
    "first_seen": "2026-12-18T23:31+02:00",
+   "frozen": true,
    "kind": "outages",
    "last": [
     [
@@ -43,7 +44,6 @@
      1440
     ]
    ],
-   "maybe": [],
    "partial": true,
    "pct": 100,
    "per_src": {
