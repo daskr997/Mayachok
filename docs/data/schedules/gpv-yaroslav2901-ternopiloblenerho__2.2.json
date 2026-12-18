@@ -344,16 +344,7 @@
    "first_seen": "2026-12-17T23:15+02:00",
    "kind": "outages",
    "last": [],
-   "maybe": [
-    [
-     1020,
-     1050
-    ],
-    [
-     1110,
-     1140
-    ]
-   ],
+   "maybe": [],
    "partial": false,
    "pct": 0,
    "per_src": {
