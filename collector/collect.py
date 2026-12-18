@@ -30,7 +30,7 @@ LATE_PUBLISH_HOUR = 22     # порожній «завтра» після ціє
 HEARTBEAT_MIN = 60         # «живий» пишемо не частіше, щоб не засмічувати історію комітів
 GPV_REPOS = [("yaroslav2901/OE_OUTAGE_DATA", "data"), ("Baskerville42/outage-data-ua", "data")]
 SVB_BASE = "https://raw.githubusercontent.com/Svitlobot-official/timetables/main/"     # Світлобот, CC BY 4.0
-SVB_REGIONS = ("vinnytsia", "kirovohrad")
+SVB_REGIONS = ("vinnytsia", "kirovohrad", "chernivtsi", "volyn", "sumy")
 GPV_STALE_H = 36           # ГПВ-файл, не оновлений довше, не пишемо: це збій джерела, а не графік
 SLOT_KIND = {"no": ("off", 0, 60), "first": ("off", 0, 30), "second": ("off", 30, 60),
              "maybe": ("maybe", 0, 60), "mfirst": ("maybe", 0, 30), "msecond": ("maybe", 30, 60)}
