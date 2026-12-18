@@ -29,6 +29,8 @@ KEEP_SUMMARY_DAYS = 30     # стільки діб тримаємо підсум
 LATE_PUBLISH_HOUR = 22     # порожній «завтра» після цієї години вважаємо опублікованим порожнім
 HEARTBEAT_MIN = 60         # «живий» пишемо не частіше, щоб не засмічувати історію комітів
 GPV_REPOS = [("yaroslav2901/OE_OUTAGE_DATA", "data"), ("Baskerville42/outage-data-ua", "data")]
+SVB_BASE = "https://raw.githubusercontent.com/Svitlobot-official/timetables/main/"     # Світлобот, CC BY 4.0
+SVB_REGIONS = ("vinnytsia", "kirovohrad")
 GPV_STALE_H = 36           # ГПВ-файл, не оновлений довше, не пишемо: це збій джерела, а не графік
 SLOT_KIND = {"no": ("off", 0, 60), "first": ("off", 0, 30), "second": ("off", 30, 60),
              "maybe": ("maybe", 0, 60), "mfirst": ("maybe", 0, 30), "msecond": ("maybe", 30, 60)}
@@ -95,6 +97,38 @@ def parse_gpv_all(data, now):
                     g[spec[0]].append((base + dt.timedelta(hours=int(hk) - 1, minutes=spec[1]),
                                        base + dt.timedelta(hours=int(hk) - 1, minutes=spec[2])))
     return {g: {"off": merge(v["off"]), "maybe": merge(v["maybe"])} for g, v in raw.items()}, data.get("lastUpdated")
+
+
+def parse_svb(data, now):
+    """Світлобот: days[] = {date, slots: 24 числа (0 світло є, 1 немає всю годину, 2 немає перші 30 хв, 3 немає другі 30 хв) або null}.
+    → ({"off": [...], "maybe": []}, updated); застарілий файл чи без сьогоднішньої доби – None (не вигадуємо)."""
+    off, pub = [], set()
+    for d in (data or {}).get("days") or []:
+        slots = d.get("slots")
+        if not slots or len(slots) != 24:
+            continue
+        try:
+            day = dt.date.fromisoformat(str(d["date"])[:10])
+        except Exception:
+            continue
+        base = dt.datetime(day.year, day.month, day.day, tzinfo=TZ)
+        pub.add(day)
+        for h, st in enumerate(slots):
+            a, b = {1: (0, 60), 2: (0, 30), 3: (30, 60)}.get(st, (None, None))
+            if a is not None:
+                off.append((base + dt.timedelta(hours=h, minutes=a), base + dt.timedelta(hours=h, minutes=b)))
+    upd = data.get("source_updated_at") or data.get("updated_at") if isinstance(data, dict) else None
+    try:
+        u = dt.datetime.fromisoformat(str(upd))
+        if u.tzinfo is None:
+            u = u.replace(tzinfo=TZ)
+        if now - u > dt.timedelta(hours=GPV_STALE_H):
+            return None
+    except Exception:
+        pass
+    if now.date() not in pub:
+        return None
+    return {"off": merge(off), "maybe": []}, (data.get("updated_at") if isinstance(data, dict) else None)
 
 
 def gpv_slug(repo, name):
@@ -460,6 +494,24 @@ def run(out_dir, ops="all", now=None, get=_get_json):
             if res:
                 for group, sp in res[0].items():
                     wrote = record(out_dir, slug, group, "gpv", sp["off"], res[1], now, sp.get("maybe")) or wrote
+    if ops == "all":
+        try:
+            groups = _call(get, SVB_BASE + "index.json").get("groups") or []
+        except Exception as e:
+            groups = []
+            print(f"svb index: {e}", file=sys.stderr)
+        for reg in SVB_REGIONS:
+            slug = "svb-" + reg
+            for g in sorted({str(x["group"]) for x in groups if x.get("region") == reg and x.get("group")}):
+                try:
+                    res = parse_svb(_call(get, SVB_BASE + f"{reg}/{g}.json"), now)
+                except Exception as e:
+                    res = None
+                    print(f"svb {reg}/{g}: {e}", file=sys.stderr)
+                ok[f"{slug}/{g}"] = res is not None
+                if res:
+                    index["svb|" + reg] = {"slug": slug}
+                    wrote = record(out_dir, slug, g, "gpv", res[0]["off"], res[1], now) or wrote
     if index:
         wrote = _write(os.path.join(out_dir, "index.json"), {"v": 1, "ops": index}) or wrote
     wrote = heartbeat(out_dir, ok, now) or wrote

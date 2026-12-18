@@ -260,3 +260,33 @@ def test_maybe_zone_goes_to_open_day_summary(tmp_path):
     assert d["maybe"] == [[300, 450]] and d["last"] == [[900, 1050]]
     v = json.load(open(tmp_path / "versions" / "mykolaiv__5.2.json", encoding="utf-8"))
     assert "maybe" not in json.dumps(v)
+
+
+# ── Світлобот: Вінниччина й Кіровоградщина ──
+def test_run_all_collects_svitlobot_regions(tmp_path):
+    svb_index = {"groups": [{"region": "vinnytsia", "group": "1.1"}, {"region": "kirovohrad", "group": "2.1"}, {"region": "other", "group": "9.9"}]}
+    f = {"updated_at": "2026-12-07T09:00:00+02:00", "days": [{"date": "2026-12-07", "slots": [0] * 12 + [1, 2] + [0] * 10}]}
+
+    def get(u, headers=None):
+        if u.endswith("Svitlobot-official/timetables/main/index.json"):
+            return svb_index
+        if "Svitlobot-official" in u:
+            return f
+        if u.endswith("/index.json"):
+            return {"sources": []}
+        if u.startswith("https://api.github.com"):
+            return []
+        raise OSError("no")
+    assert c.run(str(tmp_path), "all", now=T(7, 10), get=get)
+    idx = json.load(open(os.path.join(str(tmp_path), "index.json"), encoding="utf-8"))
+    assert idx["ops"]["svb|vinnytsia"] == {"slug": "svb-vinnytsia"} and idx["ops"]["svb|kirovohrad"] == {"slug": "svb-kirovohrad"}
+    assert "svb|other" not in idx["ops"]
+    d = json.load(open(os.path.join(str(tmp_path), "schedules", "svb-vinnytsia__1.1.json"), encoding="utf-8"))
+    assert d["days"]["2026-12-07"]["first"] == [[720, 810]]
+
+
+def test_parse_svb_stale_or_no_today_is_none():
+    f = {"updated_at": "2026-12-07T09:00:00+02:00", "days": [{"date": "2026-12-07", "slots": [0] * 24}]}
+    assert c.parse_svb(f, T(7, 10)) is not None
+    assert c.parse_svb(f, T(9, 10)) is None                      # сьогоднішньої доби в файлі нема
+    assert c.parse_svb({"updated_at": "2026-12-01T09:00:00+02:00", "days": f["days"]}, T(7, 10)) is None   # застарів
