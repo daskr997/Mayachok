@@ -425,7 +425,7 @@
    "src": "mirror"
   },
   "2026-12-18": {
-   "changes": 5,
+   "changes": 6,
    "closed": false,
    "date": "2026-12-18",
    "diverge_min": 0,
@@ -447,19 +447,19 @@
    "kind": "outages",
    "last": [
     [
-     450,
-     660
+     570,
+     690
     ],
     [
      870,
-     1200
+     1140
     ]
    ],
    "maybe": [],
    "partial": false,
-   "pct": 56,
+   "pct": 42,
    "per_src": {
-    "mirror": 5
+    "mirror": 6
    },
    "pre": true,
    "src": "mirror"
