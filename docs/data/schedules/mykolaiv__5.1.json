@@ -460,7 +460,7 @@
    "src": "oper"
   },
   "2026-12-18": {
-   "changes": 0,
+   "changes": 1,
    "closed": false,
    "date": "2026-12-18",
    "diverge_min": 390,
@@ -487,7 +487,7 @@
    "last": [
     [
      0,
-     90
+     30
     ],
     [
      630,
@@ -504,8 +504,8 @@
    ],
    "maybe": [
     [
-     90,
-     120
+     30,
+     60
     ],
     [
      600,
@@ -533,10 +533,10 @@
     ]
    ],
    "partial": false,
-   "pct": 100,
+   "pct": 85,
    "per_src": {
-    "mirror": 0,
-    "oper": 0
+    "mirror": 1,
+    "oper": 1
    },
    "pre": true,
    "src": "oper"
