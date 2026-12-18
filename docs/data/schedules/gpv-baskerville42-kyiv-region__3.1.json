@@ -337,7 +337,7 @@
    "src": "gpv"
   },
   "2026-12-18": {
-   "changes": 3,
+   "changes": 4,
    "closed": false,
    "date": "2026-12-18",
    "diverge_min": 0,
@@ -364,7 +364,7 @@
     ],
     [
      630,
-     990
+     960
     ],
     [
      1350,
@@ -373,9 +373,9 @@
    ],
    "maybe": [],
    "partial": false,
-   "pct": 85,
+   "pct": 81,
    "per_src": {
-    "gpv": 3
+    "gpv": 4
    },
    "pre": true,
    "src": "gpv"
