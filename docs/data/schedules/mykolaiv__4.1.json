@@ -591,7 +591,7 @@
    "src": "oper"
   },
   "2026-12-20": {
-   "changes": 0,
+   "changes": 1,
    "closed": false,
    "date": "2026-12-20",
    "diverge_min": 120,
@@ -607,16 +607,7 @@
    ],
    "first_seen": "2026-12-19T20:00+02:00",
    "kind": "outages",
-   "last": [
-    [
-     750,
-     810
-    ],
-    [
-     1110,
-     1170
-    ]
-   ],
+   "last": [],
    "maybe": [
     [
      720,
@@ -690,10 +681,10 @@
     ]
    ],
    "partial": false,
-   "pct": 100,
+   "pct": 0,
    "per_src": {
     "mirror": 0,
-    "oper": 0
+    "oper": 1
    },
    "pre": true,
    "src": "oper"
