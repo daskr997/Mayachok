@@ -1,7 +1,9 @@
 {
  "group": "5.2",
  "op": "mykolaiv",
- "suspect": {},
+ "suspect": {
+  "oper": "2026-12-19T17:45:24+02:00"
+ },
  "v": 1,
  "versions": [
   {
