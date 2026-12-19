@@ -67,7 +67,7 @@
 <div class="slide r" id="s2"><div class="win">
  <div class="src" id="src"></div>
  <div class="vd grn" id="vd"><b id="vt">Тихо</b> <span id="vu" style="color:var(--dim);font-size:13.5px"></span></div></div>
- <div class="txt"><div class="k" style="color:var(--red)">Тривоги</div><h3>Шість джерел голосують</h3><p><b>П'ять звичайних і шосте, alerts.in.ua.</b> Воно бачить райони й громади, тому його слово важить більше. Але одне воно не вирішує.</p><p>Довірене джерело піднімає тривогу одразу, а голос і звук лунають разом із плашкою.</p><button class="rp" data-r="2">↻ Ще раз</button></div></div>
+ <div class="txt"><div class="k" style="color:var(--red)">Тривоги</div><h3>Сім джерел голосують</h3><p><b>Шість звичайних і alerts.in.ua.</b> Воно бачить райони й громади, тому його слово важить більше. Але одне воно не вирішує.</p><p>Довірене джерело піднімає тривогу одразу, а голос і звук лунають разом із плашкою.</p><button class="rp" data-r="2">↻ Ще раз</button></div></div>
 <script>
 (function(){
 var reduce=matchMedia("(prefers-reduced-motion:reduce)").matches,T={};
@@ -75,14 +75,14 @@ function later(k,fn,ms){(T[k]=T[k]||[]).push(setTimeout(fn,reduce?0:ms))}
 function clear(k){(T[k]||[]).forEach(clearTimeout);T[k]=[]}
 /* 2 */
 var host=document.getElementById("src"),els=[];
-["Основне","Клименко","JAAM","SKOG","UAL"].forEach(function(n){var d=document.createElement("div");d.className="s q";d.innerHTML="<i></i>"+n;host.appendChild(d);els.push(d)});
+["Основне","Клименко","JAAM","SKOG","UAL","UkraineAlarm"].forEach(function(n){var d=document.createElement("div");d.className="s q";d.innerHTML="<i></i>"+n;host.appendChild(d);els.push(d)});
 var big=document.createElement("div");big.className="s big q";big.innerHTML="<i></i><b>alerts.in.ua</b><em>райони й громади</em>";host.appendChild(big);els.push(big);
 var vd=document.getElementById("vd"),vt=document.getElementById("vt"),vu=document.getElementById("vu");
 function setAl(a,t,u,c){els.forEach(function(e,i){later("2",function(){var on=a.indexOf(i)>=0;e.classList.toggle("al",on);e.classList.toggle("q",!on)},i*110)});later("2",function(){vd.className="vd "+c;vt.textContent=t;vu.textContent=u},700)}
 function p2(){clear("2");setAl([],"Тихо","усі, що відповіли, кажуть одне",'grn');
- later("2",function(){setAl([1],"Тихо","одне кричить, п'ять мовчать: схоже на збій",'grn')},2400);
- later("2",function(){setAl([0,5],"Тривога?","2 з 6: джерела розходяться",'yel')},5000);
- later("2",function(){setAl([0,1,2,4,5],"Тривога","5 з 6: збіглися, лунає голос і звук",'red')},7600)}
+ later("2",function(){setAl([1],"Тихо","одне кричить, шість мовчать: схоже на збій",'grn')},2400);
+ later("2",function(){setAl([0,6],"Тривога?","2 з 7: джерела розходяться",'yel')},5000);
+ later("2",function(){setAl([0,1,2,4,5,6],"Тривога","6 з 7: збіглися, лунає голос і звук",'red')},7600)}
 
 var go=p2,started=false;
 document.addEventListener("click",function(e){if(e.target.closest(".rp"))go()});

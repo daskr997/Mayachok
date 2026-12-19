@@ -73,7 +73,7 @@ var reduce=matchMedia("(prefers-reduced-motion:reduce)").matches,T={};
 function later(k,fn,ms){(T[k]=T[k]||[]).push(setTimeout(fn,reduce?0:ms))}
 function clear(k){(T[k]||[]).forEach(clearTimeout);T[k]=[]}
 /* 3 */
-var rowsD=[["Джерела графіка","2 з 2 збігаються",0],["Джерела тривог","6 з 6 відповіли",0],["Пульс функцій (Вартовий)","4 з 4 живі",0],["Інтернет","є",0],["Висновок Чуйки","усе гаразд","last"]];
+var rowsD=[["Джерела графіка","2 з 2 збігаються",0],["Джерела тривог","7 з 7 відповіли",0],["Пульс функцій (Вартовий)","4 з 4 живі",0],["Інтернет","є",0],["Висновок Чуйки","усе гаразд","last"]];
 var ck=document.getElementById("ck");rowsD.forEach(function(r){var li=document.createElement("li");if(r[2])li.className=r[2];li.innerHTML="<span>"+r[0]+"</span><b>"+r[1]+"</b>";ck.appendChild(li)});
 function p3(){clear("3");[].forEach.call(ck.children,function(li){li.classList.remove("on")});[].forEach.call(ck.children,function(li,i){later("3",function(){li.classList.add("on")},400+i*420)})}
 
