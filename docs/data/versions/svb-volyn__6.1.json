@@ -1,7 +1,9 @@
 {
  "group": "6.1",
  "op": "svb-volyn",
- "suspect": {},
+ "suspect": {
+  "gpv": "2026-12-19T12:00:19+02:00"
+ },
  "v": 1,
  "versions": [
   {
