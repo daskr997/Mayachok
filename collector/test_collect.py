@@ -290,3 +290,37 @@ def test_parse_svb_stale_or_no_today_is_none():
     assert c.parse_svb(f, T(7, 10)) is not None
     assert c.parse_svb(f, T(9, 10)) is None                      # сьогоднішньої доби в файлі нема
     assert c.parse_svb({"updated_at": "2026-12-01T09:00:00+02:00", "days": f["days"]}, T(7, 10)) is None   # застарів
+
+
+def test_pale_zone_is_collected_and_survives_day_close(tmp_path):
+    import datetime as dt
+    import json
+    from collector import collect as c
+    queues = [{"id": 1, "name": "Черга 5.2"}]
+    ts = [{"id": 10, "start": "12:00:00", "end": "12:30:00"}, {"id": 11, "start": "18:00:00", "end": "19:00:00"}]
+    sch = [{"from": "2026-12-07T22:00:00Z", "series": [
+        {"outage_queue_id": 1, "time_series_id": 10, "type": "POSSIBLE_OUTAGE"},
+        {"outage_queue_id": 1, "time_series_id": 11, "type": "OFF"}]}]
+    groups, _ = c.parse_operator(sch, ts, queues)
+    sp = groups["5.2"]
+    assert len(sp["pale"]) == 1 and len(sp["off"]) == 1 and sp["maybe"] == []
+    now = dt.datetime(2026, 12, 8, 9, 0, tzinfo=c.TZ)
+    c.record(str(tmp_path), "mykolaiv", "5.2", "oper", sp["off"], "u", now, sp["maybe"], sp["pale"])
+    path = tmp_path / "schedules" / "mykolaiv__5.2.json"
+    d = json.load(open(path, encoding="utf-8"))["days"]["2026-12-08"]
+    assert d["pale"] == [[720, 750]] and d["pale_first"] == [[720, 750]]
+    later = dt.datetime(2026, 12, 9, 0, 15, tzinfo=c.TZ)                  # після півночі доба закрилась
+    c.record(str(tmp_path), "mykolaiv", "5.2", "oper", [], "u", later, [], [])
+    d = json.load(open(path, encoding="utf-8"))["days"]["2026-12-08"]
+    assert d["closed"] and d["pale"] == [[720, 750]] and d["pale_first"] == [[720, 750]]
+
+
+def test_other_sources_do_not_get_pale_field(tmp_path):
+    import datetime as dt
+    import json
+    from collector import collect as c
+    now = dt.datetime(2026, 12, 8, 6, 0, tzinfo=c.TZ)
+    off = [(dt.datetime(2026, 12, 8, 15, 0, tzinfo=c.TZ), dt.datetime(2026, 12, 8, 17, 30, tzinfo=c.TZ))]
+    c.record(str(tmp_path), "odesa", "1.1", "gpv", off, "u", now, [])
+    d = json.load(open(tmp_path / "schedules" / "odesa__1.1.json", encoding="utf-8"))["days"]["2026-12-08"]
+    assert "pale" not in d

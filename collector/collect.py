@@ -155,7 +155,7 @@ def parse_operator(schedules, time_series, queues):
         if m and q.get("id") is not None:
             qname[q["id"]] = m.group(0)
     slots = {t["id"]: (_secs(t["start"]), _secs(t["end"])) for t in time_series or [] if t.get("id") is not None}
-    raw = {g: {"off": [], "maybe": []} for g in set(qname.values())}
+    raw = {g: {"off": [], "maybe": [], "pale": []} for g in set(qname.values())}
     updated = None
     for sch in schedules or []:
         base = _local_day(sch.get("from"))
@@ -172,10 +172,12 @@ def parse_operator(schedules, time_series, queues):
                 raw[g]["off"].append(span)
             elif kind == "PROBABLY_OFF":
                 raw[g]["maybe"].append(span)
+            elif kind == "POSSIBLE_OUTAGE":                              # бліде «Відключення можливе» (бежева зона Миколаєва)
+                raw[g]["pale"].append(span)
             u = s.get("updated_at") or s.get("created_at")
             if u and (updated is None or str(u) > updated):
                 updated = str(u)
-    return {g: {"off": merge(v["off"]), "maybe": merge(v["maybe"])} for g, v in raw.items()}, updated
+    return {g: {"off": merge(v["off"]), "maybe": merge(v["maybe"]), "pale": merge(v["pale"])} for g, v in raw.items()}, updated
 
 
 # ───────────────────────── доба в хвилинах ─────────────────────────
@@ -332,6 +334,10 @@ def refresh_summary(sdata, vdata, now):
         s = summarize_day(vers, iso, now)
         if s is None:
             continue
+        if old:                                                       # доба закривається: зони, записані, поки вона була відкрита, не губимо
+            for k in ZONE_KEYS:
+                if k in old and k not in s:
+                    s[k] = old[k]
         if s.get("closed"):
             s["frozen"] = True
         days[iso] = s
@@ -381,7 +387,16 @@ def safe_name(op, group):
     return re.sub(r"[^0-9A-Za-z._-]", "_", f"{op}__{group}")
 
 
-def record(out_dir, op, group, src, spans, updated, now, maybe=None):
+def _remember_first(dd, key):
+    """Перший непорожній вигляд зони за добу (key_first) і останній (key): Ритмові потрібні обидва, щоб бачити, чим «можливе» стало."""
+    if dd.get(key) and not dd.get(key + "_first"):
+        dd[key + "_first"] = dd[key]
+
+
+ZONE_KEYS = ("maybe", "maybe_first", "pale", "pale_first")
+
+
+def record(out_dir, op, group, src, spans, updated, now, maybe=None, pale=None):
     """Усе для однієї пари (оператор, черга, джерело): версія → підсумок. Повертає True, якщо щось записано."""
     vpath = os.path.join(out_dir, "versions", safe_name(op, group) + ".json")
     spath = os.path.join(out_dir, "schedules", safe_name(op, group) + ".json")
@@ -394,7 +409,12 @@ def record(out_dir, op, group, src, spans, updated, now, maybe=None):
     for iso in day_view(spans, now):
         dd = sdata["days"].get(iso)
         if dd is not None and not dd.get("closed"):
-            dd["maybe"] = clip(maybe, dt.date.fromisoformat(iso))
+            day = dt.date.fromisoformat(iso)
+            dd["maybe"] = clip(maybe, day)
+            _remember_first(dd, "maybe")
+            if pale is not None:                                          # лише джерела, що віддають бліду зону (сайт оператора Миколаєва); в інших полів нема
+                dd["pale"] = clip(pale, day)
+                _remember_first(dd, "pale")
     a = _write(vpath, vdata)
     b = _write(spath, sdata)
     return ch or a or b
@@ -481,7 +501,7 @@ def run(out_dir, ops="all", now=None, get=_get_json):
                 continue
             groups, updated = res
             for group, sp in groups.items():
-                wrote = record(out_dir, op, group, src, sp["off"], updated, now, sp.get("maybe")) or wrote
+                wrote = record(out_dir, op, group, src, sp["off"], updated, now, sp.get("maybe"), sp.get("pale")) or wrote
     if ops == "all":
         for slug, url in list_gpv(get):
             try:
