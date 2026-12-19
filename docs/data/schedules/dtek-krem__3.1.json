@@ -505,7 +505,7 @@
    "src": "mirror"
   },
   "2026-12-19": {
-   "changes": 10,
+   "changes": 11,
    "closed": false,
    "date": "2026-12-19",
    "diverge_min": 0,
@@ -532,14 +532,14 @@
     ],
     [
      1110,
-     1440
+     1320
     ]
    ],
    "maybe": [],
    "partial": false,
-   "pct": 44,
+   "pct": 52,
    "per_src": {
-    "mirror": 10
+    "mirror": 11
    },
    "pre": true,
    "src": "mirror"
