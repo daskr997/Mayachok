@@ -1,7 +1,9 @@
 {
  "group": "2.2",
  "op": "svb-sumy",
- "suspect": {},
+ "suspect": {
+  "gpv": "2026-12-19T10:15:21+02:00"
+ },
  "v": 1,
  "versions": [
   {
