@@ -1,7 +1,9 @@
 {
  "group": "1.1",
  "op": "gpv-baskerville42-odesa",
- "suspect": {},
+ "suspect": {
+  "gpv": "2026-12-20T12:45:21+02:00"
+ },
  "v": 1,
  "versions": [
   {
