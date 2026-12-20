@@ -383,11 +383,12 @@
   },
   "2026-12-20": {
    "changes": 0,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-20",
    "diverge_min": 0,
    "first": [],
    "first_seen": null,
+   "frozen": true,
    "kind": "none",
    "last": [],
    "maybe": [],
@@ -450,10 +451,10 @@
  "group": "2.2",
  "op": "gpv-yaroslav2901-ternopiloblenerho",
  "stats": {
-  "avg_match": 44,
+  "avg_match": 48,
   "changed_days": 10,
-  "changed_pct": 83,
-  "days": 12
+  "changed_pct": 77,
+  "days": 13
  },
  "v": 1
 }

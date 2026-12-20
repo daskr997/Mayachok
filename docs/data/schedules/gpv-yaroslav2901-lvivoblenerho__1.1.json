@@ -351,11 +351,12 @@
   },
   "2026-12-20": {
    "changes": 0,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-20",
    "diverge_min": 0,
    "first": [],
    "first_seen": null,
+   "frozen": true,
    "kind": "none",
    "last": [],
    "maybe": [],
@@ -399,10 +400,10 @@
  "group": "1.1",
  "op": "gpv-yaroslav2901-lvivoblenerho",
  "stats": {
-  "avg_match": 60,
+  "avg_match": 63,
   "changed_days": 7,
-  "changed_pct": 58,
-  "days": 12
+  "changed_pct": 54,
+  "days": 13
  },
  "v": 1
 }

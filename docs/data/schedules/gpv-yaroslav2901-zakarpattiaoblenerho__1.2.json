@@ -400,11 +400,12 @@
   },
   "2026-12-20": {
    "changes": 0,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-20",
    "diverge_min": 0,
    "first": [],
    "first_seen": null,
+   "frozen": true,
    "kind": "none",
    "last": [],
    "maybe": [],
@@ -456,10 +457,10 @@
  "group": "1.2",
  "op": "gpv-yaroslav2901-zakarpattiaoblenerho",
  "stats": {
-  "avg_match": 86,
+  "avg_match": 87,
   "changed_days": 3,
-  "changed_pct": 25,
-  "days": 12
+  "changed_pct": 23,
+  "days": 13
  },
  "v": 1
 }

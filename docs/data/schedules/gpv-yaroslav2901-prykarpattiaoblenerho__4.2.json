@@ -424,11 +424,12 @@
   },
   "2026-12-20": {
    "changes": 0,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-20",
    "diverge_min": 0,
    "first": [],
    "first_seen": null,
+   "frozen": true,
    "kind": "none",
    "last": [],
    "maybe": [],
@@ -472,10 +473,10 @@
  "group": "4.2",
  "op": "gpv-yaroslav2901-prykarpattiaoblenerho",
  "stats": {
-  "avg_match": 44,
+  "avg_match": 48,
   "changed_days": 11,
-  "changed_pct": 92,
-  "days": 12
+  "changed_pct": 85,
+  "days": 13
  },
  "v": 1
 }
