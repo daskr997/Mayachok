@@ -1,7 +1,9 @@
 {
  "group": "1.1",
  "op": "svb-kirovohrad",
- "suspect": {},
+ "suspect": {
+  "gpv": "2026-12-20T16:00:35+02:00"
+ },
  "v": 1,
  "versions": [
   {
