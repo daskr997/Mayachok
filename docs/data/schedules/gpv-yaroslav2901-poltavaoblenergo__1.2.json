@@ -677,7 +677,7 @@
    "src": "gpv"
   },
   "2026-12-20": {
-   "changes": 3,
+   "changes": 4,
    "closed": false,
    "date": "2026-12-20",
    "diverge_min": 0,
@@ -702,10 +702,6 @@
    "first_seen": "2026-12-19T19:30+02:00",
    "kind": "outages",
    "last": [
-    [
-     600,
-     660
-    ],
     [
      870,
      1020
@@ -748,9 +744,9 @@
     ]
    ],
    "partial": false,
-   "pct": 59,
+   "pct": 47,
    "per_src": {
-    "gpv": 3
+    "gpv": 4
    },
    "pre": true,
    "src": "gpv"
