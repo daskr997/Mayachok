@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-20T21:15+02:00",
+ "checked": "2026-12-20T22:00+02:00",
  "ok": {
   "dtek-dnem/mirror": true,
   "dtek-kem/mirror": true,
@@ -33,8 +33,8 @@
   "svb-chernivtsi/4": true,
   "svb-chernivtsi/5": true,
   "svb-chernivtsi/6": true,
-  "svb-chernivtsi/7": true,
-  "svb-chernivtsi/8": true,
+  "svb-chernivtsi/7": false,
+  "svb-chernivtsi/8": false,
   "svb-chernivtsi/9": true,
   "svb-kirovohrad/1.1": true,
   "svb-kirovohrad/1.2": true,
