@@ -1,7 +1,9 @@
 {
  "group": "5.1",
  "op": "gpv-yaroslav2901-poltavaoblenergo",
- "suspect": {},
+ "suspect": {
+  "gpv": "2026-12-20T17:30:20+02:00"
+ },
  "v": 1,
  "versions": [
   {
