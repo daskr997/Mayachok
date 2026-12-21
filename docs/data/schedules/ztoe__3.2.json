@@ -646,7 +646,7 @@
    "src": "mirror"
   },
   "2026-12-21": {
-   "changes": 2,
+   "changes": 3,
    "closed": false,
    "date": "2026-12-21",
    "diverge_min": 0,
@@ -674,13 +674,61 @@
     [
      840,
      960
+    ],
+    [
+     1320,
+     1440
     ]
    ],
    "maybe": [],
    "partial": false,
-   "pct": 61,
+   "pct": 50,
    "per_src": {
-    "mirror": 2
+    "mirror": 3
+   },
+   "pre": true,
+   "src": "mirror"
+  },
+  "2026-12-22": {
+   "changes": 0,
+   "closed": false,
+   "date": "2026-12-22",
+   "diverge_min": 0,
+   "first": [
+    [
+     600,
+     840
+    ],
+    [
+     960,
+     1200
+    ],
+    [
+     1320,
+     1440
+    ]
+   ],
+   "first_seen": "2026-12-21T22:30+02:00",
+   "kind": "outages",
+   "last": [
+    [
+     600,
+     840
+    ],
+    [
+     960,
+     1200
+    ],
+    [
+     1320,
+     1440
+    ]
+   ],
+   "maybe": [],
+   "partial": false,
+   "pct": 100,
+   "per_src": {
+    "mirror": 0
    },
    "pre": true,
    "src": "mirror"
