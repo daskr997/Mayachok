@@ -617,6 +617,42 @@
    },
    "pre": true,
    "src": "mirror"
+  },
+  "2026-12-22": {
+   "changes": 0,
+   "closed": false,
+   "date": "2026-12-22",
+   "diverge_min": 0,
+   "first": [
+    [
+     360,
+     720
+    ],
+    [
+     900,
+     1230
+    ]
+   ],
+   "first_seen": "2026-12-21T21:30+02:00",
+   "kind": "outages",
+   "last": [
+    [
+     360,
+     720
+    ],
+    [
+     900,
+     1230
+    ]
+   ],
+   "maybe": [],
+   "partial": false,
+   "pct": 100,
+   "per_src": {
+    "mirror": 0
+   },
+   "pre": true,
+   "src": "mirror"
   }
  },
  "group": "4.1",
