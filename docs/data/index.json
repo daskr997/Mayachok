@@ -15,6 +15,9 @@
   "gpv|https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/main/data/cherkasy.json": {
    "slug": "gpv-baskerville42-cherkasy"
   },
+  "gpv|https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/main/data/chernihiv.json": {
+   "slug": "gpv-baskerville42-chernihiv"
+  },
   "gpv|https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/main/data/dnipro.json": {
    "slug": "gpv-baskerville42-dnipro"
   },
@@ -53,6 +56,9 @@
   },
   "gpv|https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/main/data/sumy.json": {
    "slug": "gpv-baskerville42-sumy"
+  },
+  "gpv|https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/main/data/ternopil.json": {
+   "slug": "gpv-baskerville42-ternopil"
   },
   "gpv|https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/main/data/volyn.json": {
    "slug": "gpv-baskerville42-volyn"
