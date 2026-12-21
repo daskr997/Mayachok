@@ -536,7 +536,7 @@
   },
   "2026-12-21": {
    "changes": 0,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-21",
    "diverge_min": 0,
    "first": [
@@ -550,6 +550,7 @@
     ]
    ],
    "first_seen": "2026-12-20T20:15+02:00",
+   "frozen": true,
    "kind": "outages",
    "last": [
     [
@@ -618,10 +619,10 @@
  "group": "3.2",
  "op": "gpv-yaroslav2901-khmelnytskoblenerho",
  "stats": {
-  "avg_match": 75,
+  "avg_match": 77,
   "changed_days": 7,
-  "changed_pct": 54,
-  "days": 13
+  "changed_pct": 50,
+  "days": 14
  },
  "v": 1
 }

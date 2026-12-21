@@ -624,7 +624,7 @@
   },
   "2026-12-21": {
    "changes": 2,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-21",
    "diverge_min": 0,
    "first": [
@@ -638,6 +638,7 @@
     ]
    ],
    "first_seen": "2026-12-20T21:38+02:00",
+   "frozen": true,
    "kind": "outages",
    "last": [
     [
@@ -706,10 +707,10 @@
  "group": "5.1",
  "op": "dtek-dnem",
  "stats": {
-  "avg_match": 95,
-  "changed_days": 5,
-  "changed_pct": 38,
-  "days": 13
+  "avg_match": 91,
+  "changed_days": 6,
+  "changed_pct": 43,
+  "days": 14
  },
  "v": 1
 }
