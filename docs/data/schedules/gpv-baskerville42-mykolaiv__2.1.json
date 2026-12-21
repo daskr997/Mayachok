@@ -1,0 +1,137 @@
+{
+ "days": {
+  "2026-12-21": {
+   "changes": 0,
+   "closed": false,
+   "date": "2026-12-21",
+   "diverge_min": 0,
+   "first": [],
+   "first_seen": null,
+   "kind": "none",
+   "last": [],
+   "maybe": [
+    [
+     0,
+     240
+    ],
+    [
+     360,
+     600
+    ],
+    [
+     720,
+     960
+    ],
+    [
+     1080,
+     1320
+    ]
+   ],
+   "maybe_first": [
+    [
+     0,
+     240
+    ],
+    [
+     360,
+     600
+    ],
+    [
+     720,
+     960
+    ],
+    [
+     1080,
+     1320
+    ]
+   ],
+   "partial": true,
+   "pct": 100,
+   "per_src": {
+    "gpv": 0
+   },
+   "pre": false,
+   "src": "gpv"
+  },
+  "2026-12-22": {
+   "changes": 0,
+   "closed": false,
+   "date": "2026-12-22",
+   "diverge_min": 0,
+   "first": [
+    [
+     510,
+     570
+    ],
+    [
+     870,
+     1050
+    ],
+    [
+     1230,
+     1290
+    ]
+   ],
+   "first_seen": "2026-12-21T20:45+02:00",
+   "kind": "outages",
+   "last": [
+    [
+     510,
+     570
+    ],
+    [
+     870,
+     1050
+    ],
+    [
+     1230,
+     1290
+    ]
+   ],
+   "maybe": [
+    [
+     120,
+     360
+    ],
+    [
+     600,
+     720
+    ],
+    [
+     1320,
+     1440
+    ]
+   ],
+   "maybe_first": [
+    [
+     120,
+     360
+    ],
+    [
+     600,
+     720
+    ],
+    [
+     1320,
+     1440
+    ]
+   ],
+   "partial": false,
+   "pct": 100,
+   "per_src": {
+    "gpv": 0
+   },
+   "pre": true,
+   "src": "gpv"
+  }
+ },
+ "group": "2.1",
+ "op": "gpv-baskerville42-mykolaiv",
+ "stats": {
+  "avg_match": null,
+  "changed_days": 0,
+  "changed_pct": null,
+  "days": 0
+ },
+ "v": 1
+}

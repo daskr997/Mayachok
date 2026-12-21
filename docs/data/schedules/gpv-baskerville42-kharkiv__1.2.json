@@ -1,0 +1,109 @@
+{
+ "days": {
+  "2026-12-21": {
+   "changes": 0,
+   "closed": false,
+   "date": "2026-12-21",
+   "diverge_min": 0,
+   "first": [
+    [
+     60,
+     270
+    ],
+    [
+     600,
+     900
+    ],
+    [
+     1320,
+     1440
+    ]
+   ],
+   "first_seen": "2026-12-21T20:45+02:00",
+   "kind": "outages",
+   "last": [
+    [
+     60,
+     270
+    ],
+    [
+     600,
+     900
+    ],
+    [
+     1320,
+     1440
+    ]
+   ],
+   "maybe": [],
+   "partial": true,
+   "pct": 100,
+   "per_src": {
+    "gpv": 0
+   },
+   "pre": false,
+   "src": "gpv"
+  },
+  "2026-12-22": {
+   "changes": 0,
+   "closed": false,
+   "date": "2026-12-22",
+   "diverge_min": 0,
+   "first": [
+    [
+     0,
+     90
+    ],
+    [
+     360,
+     720
+    ],
+    [
+     840,
+     930
+    ],
+    [
+     1140,
+     1350
+    ]
+   ],
+   "first_seen": "2026-12-21T20:45+02:00",
+   "kind": "outages",
+   "last": [
+    [
+     0,
+     90
+    ],
+    [
+     360,
+     720
+    ],
+    [
+     840,
+     930
+    ],
+    [
+     1140,
+     1350
+    ]
+   ],
+   "maybe": [],
+   "partial": false,
+   "pct": 100,
+   "per_src": {
+    "gpv": 0
+   },
+   "pre": true,
+   "src": "gpv"
+  }
+ },
+ "group": "1.2",
+ "op": "gpv-baskerville42-kharkiv",
+ "stats": {
+  "avg_match": null,
+  "changed_days": 0,
+  "changed_pct": null,
+  "days": 0
+ },
+ "v": 1
+}

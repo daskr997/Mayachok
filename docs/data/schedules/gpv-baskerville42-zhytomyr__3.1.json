@@ -1,0 +1,101 @@
+{
+ "days": {
+  "2026-12-21": {
+   "changes": 0,
+   "closed": false,
+   "date": "2026-12-21",
+   "diverge_min": 0,
+   "first": [
+    [
+     600,
+     840
+    ],
+    [
+     1080,
+     1170
+    ]
+   ],
+   "first_seen": "2026-12-21T20:45+02:00",
+   "kind": "outages",
+   "last": [
+    [
+     600,
+     840
+    ],
+    [
+     1080,
+     1170
+    ]
+   ],
+   "maybe": [],
+   "partial": true,
+   "pct": 100,
+   "per_src": {
+    "gpv": 0
+   },
+   "pre": false,
+   "src": "gpv"
+  },
+  "2026-12-22": {
+   "changes": 0,
+   "closed": false,
+   "date": "2026-12-22",
+   "diverge_min": 0,
+   "first": [
+    [
+     0,
+     180
+    ],
+    [
+     480,
+     600
+    ],
+    [
+     840,
+     960
+    ],
+    [
+     1320,
+     1440
+    ]
+   ],
+   "first_seen": "2026-12-21T20:45+02:00",
+   "kind": "outages",
+   "last": [
+    [
+     0,
+     180
+    ],
+    [
+     480,
+     600
+    ],
+    [
+     840,
+     960
+    ],
+    [
+     1320,
+     1440
+    ]
+   ],
+   "maybe": [],
+   "partial": false,
+   "pct": 100,
+   "per_src": {
+    "gpv": 0
+   },
+   "pre": true,
+   "src": "gpv"
+  }
+ },
+ "group": "3.1",
+ "op": "gpv-baskerville42-zhytomyr",
+ "stats": {
+  "avg_match": null,
+  "changed_days": 0,
+  "changed_pct": null,
+  "days": 0
+ },
+ "v": 1
+}
