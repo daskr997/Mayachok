@@ -18,6 +18,9 @@
   "gpv|https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/main/data/chernihiv.json": {
    "slug": "gpv-baskerville42-chernihiv"
   },
+  "gpv|https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/main/data/chernivtsi.json": {
+   "slug": "gpv-baskerville42-chernivtsi"
+  },
   "gpv|https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/main/data/dnipro.json": {
    "slug": "gpv-baskerville42-dnipro"
   },
