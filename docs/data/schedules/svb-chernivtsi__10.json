@@ -78,7 +78,7 @@
   },
   "2026-12-21": {
    "changes": 1,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-21",
    "diverge_min": 0,
    "first": [
@@ -88,6 +88,7 @@
     ]
    ],
    "first_seen": "2026-12-21T04:15+02:00",
+   "frozen": true,
    "kind": "outages",
    "last": [],
    "maybe": [],
@@ -98,15 +99,51 @@
    },
    "pre": false,
    "src": "gpv"
+  },
+  "2026-12-22": {
+   "changes": 0,
+   "closed": false,
+   "date": "2026-12-22",
+   "diverge_min": 0,
+   "first": [
+    [
+     480,
+     630
+    ],
+    [
+     1080,
+     1230
+    ]
+   ],
+   "first_seen": "2026-12-22T00:15+02:00",
+   "kind": "outages",
+   "last": [
+    [
+     480,
+     630
+    ],
+    [
+     1080,
+     1230
+    ]
+   ],
+   "maybe": [],
+   "partial": false,
+   "pct": 100,
+   "per_src": {
+    "gpv": 0
+   },
+   "pre": false,
+   "src": "gpv"
   }
  },
  "group": "10",
  "op": "svb-chernivtsi",
  "stats": {
   "avg_match": 0,
-  "changed_days": 1,
+  "changed_days": 2,
   "changed_pct": 100,
-  "days": 1
+  "days": 2
  },
  "v": 1
 }
