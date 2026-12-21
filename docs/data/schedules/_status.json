@@ -1,12 +1,12 @@
 {
- "checked": "2026-12-21T16:00+02:00",
+ "checked": "2026-12-21T16:15+02:00",
  "ok": {
-  "dtek-dnem/mirror": false,
+  "dtek-dnem/mirror": true,
   "dtek-kem/mirror": true,
   "dtek-krem/mirror": true,
-  "dtek-oem/mirror": false,
-  "gpv-baskerville42-dnipro": false,
-  "gpv-baskerville42-kyiv": true,
+  "dtek-oem/mirror": true,
+  "gpv-baskerville42-dnipro": true,
+  "gpv-baskerville42-kyiv": false,
   "gpv-baskerville42-kyiv-region": true,
   "gpv-baskerville42-odesa": false,
   "gpv-baskerville42-poltava": true,
@@ -84,7 +84,7 @@
   "svb-volyn/5.2": true,
   "svb-volyn/6.1": true,
   "svb-volyn/6.2": true,
-  "ztoe/mirror": false
+  "ztoe/mirror": true
  },
  "v": 1
 }
