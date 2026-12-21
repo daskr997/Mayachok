@@ -51,6 +51,15 @@
   "gpv|https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/main/data/rivne.json": {
    "slug": "gpv-baskerville42-rivne"
   },
+  "gpv|https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/main/data/sumy.json": {
+   "slug": "gpv-baskerville42-sumy"
+  },
+  "gpv|https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/main/data/volyn.json": {
+   "slug": "gpv-baskerville42-volyn"
+  },
+  "gpv|https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/main/data/zakarpattia.json": {
+   "slug": "gpv-baskerville42-zakarpattia"
+  },
   "gpv|https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/main/data/zaporizhzhia.json": {
    "slug": "gpv-baskerville42-zaporizhzhia"
   },
