@@ -1,7 +1,9 @@
 {
  "group": "5",
  "op": "svb-chernivtsi",
- "suspect": {},
+ "suspect": {
+  "gpv": "2026-12-21T08:00:19+02:00"
+ },
  "v": 1,
  "versions": [
   {
