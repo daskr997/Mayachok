@@ -1,7 +1,9 @@
 {
  "group": "2.2",
  "op": "dtek-oem",
- "suspect": {},
+ "suspect": {
+  "mirror": "2026-12-21T11:45:25+02:00"
+ },
  "v": 1,
  "versions": [
   {
