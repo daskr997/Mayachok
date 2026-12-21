@@ -432,6 +432,53 @@
    },
    "pre": true,
    "src": "gpv"
+  },
+  "2026-12-22": {
+   "changes": 0,
+   "closed": false,
+   "date": "2026-12-22",
+   "diverge_min": 0,
+   "first": [
+    [
+     660,
+     780
+    ]
+   ],
+   "first_seen": "2026-12-21T22:45+02:00",
+   "kind": "outages",
+   "last": [
+    [
+     660,
+     780
+    ]
+   ],
+   "maybe": [
+    [
+     600,
+     630
+    ],
+    [
+     780,
+     810
+    ]
+   ],
+   "maybe_first": [
+    [
+     600,
+     630
+    ],
+    [
+     780,
+     810
+    ]
+   ],
+   "partial": false,
+   "pct": 100,
+   "per_src": {
+    "gpv": 0
+   },
+   "pre": true,
+   "src": "gpv"
   }
  },
  "group": "2.2",
