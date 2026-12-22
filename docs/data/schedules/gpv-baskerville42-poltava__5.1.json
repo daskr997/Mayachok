@@ -337,7 +337,7 @@
    "src": "gpv"
   },
   "2026-12-22": {
-   "changes": 2,
+   "changes": 3,
    "closed": false,
    "date": "2026-12-22",
    "diverge_min": 0,
@@ -367,10 +367,6 @@
      510
     ],
     [
-     600,
-     660
-    ],
-    [
      840,
      1050
     ],
@@ -379,12 +375,7 @@
      1350
     ]
    ],
-   "maybe": [
-    [
-     660,
-     690
-    ]
-   ],
+   "maybe": [],
    "maybe_first": [
     [
      180,
@@ -396,9 +387,9 @@
     ]
    ],
    "partial": false,
-   "pct": 75,
+   "pct": 65,
    "per_src": {
-    "gpv": 2
+    "gpv": 3
    },
    "pre": true,
    "src": "gpv"
