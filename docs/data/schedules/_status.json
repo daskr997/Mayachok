@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-22T19:30+02:00",
+ "checked": "2026-12-22T19:45+02:00",
  "ok": {
   "dtek-dnem/mirror": true,
   "dtek-kem/mirror": true,
@@ -49,7 +49,7 @@
   "svb-chernivtsi/4": true,
   "svb-chernivtsi/5": true,
   "svb-chernivtsi/6": true,
-  "svb-chernivtsi/7": true,
+  "svb-chernivtsi/7": false,
   "svb-chernivtsi/8": true,
   "svb-chernivtsi/9": true,
   "svb-kirovohrad/1.1": true,
@@ -100,7 +100,7 @@
   "svb-volyn/5.2": true,
   "svb-volyn/6.1": true,
   "svb-volyn/6.2": true,
-  "ztoe/mirror": true
+  "ztoe/mirror": false
  },
  "v": 1
 }
