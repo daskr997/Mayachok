@@ -110,7 +110,7 @@
   },
   "2026-12-22": {
    "changes": 1,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-22",
    "diverge_min": 0,
    "first": [
@@ -120,6 +120,7 @@
     ]
    ],
    "first_seen": "2026-12-22T00:15+02:00",
+   "frozen": true,
    "kind": "outages",
    "last": [],
    "maybe": [],
@@ -136,9 +137,9 @@
  "op": "svb-chernivtsi",
  "stats": {
   "avg_match": 0,
-  "changed_days": 2,
+  "changed_days": 3,
   "changed_pct": 100,
-  "days": 2
+  "days": 3
  },
  "v": 1
 }
