@@ -865,7 +865,7 @@
    "partial": false,
    "pct": 0,
    "per_src": {
-    "mirror": 2,
+    "mirror": 3,
     "oper": 3
    },
    "pre": true,
@@ -965,6 +965,7 @@
    "partial": false,
    "pct": 100,
    "per_src": {
+    "mirror": 0,
     "oper": 0
    },
    "pre": true,
