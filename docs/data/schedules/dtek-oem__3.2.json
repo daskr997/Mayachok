@@ -520,7 +520,7 @@
   },
   "2026-12-22": {
    "changes": 4,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-22",
    "diverge_min": 0,
    "first": [
@@ -534,6 +534,7 @@
     ]
    ],
    "first_seen": "2026-12-21T21:00+02:00",
+   "frozen": true,
    "kind": "outages",
    "last": [],
    "maybe": [],
@@ -585,10 +586,10 @@
  "group": "3.2",
  "op": "dtek-oem",
  "stats": {
-  "avg_match": 58,
-  "changed_days": 14,
+  "avg_match": 54,
+  "changed_days": 15,
   "changed_pct": 100,
-  "days": 14
+  "days": 15
  },
  "v": 1
 }

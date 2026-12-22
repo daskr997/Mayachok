@@ -197,7 +197,7 @@
   },
   "2026-12-22": {
    "changes": 4,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-22",
    "diverge_min": 0,
    "first": [
@@ -223,6 +223,7 @@
     ]
    ],
    "first_seen": "2026-12-21T22:15+02:00",
+   "frozen": true,
    "kind": "outages",
    "last": [
     [
@@ -238,15 +239,59 @@
    },
    "pre": true,
    "src": "gpv"
+  },
+  "2026-12-23": {
+   "changes": 0,
+   "closed": false,
+   "date": "2026-12-23",
+   "diverge_min": 0,
+   "first": [
+    [
+     480,
+     600
+    ],
+    [
+     720,
+     840
+    ],
+    [
+     960,
+     1080
+    ]
+   ],
+   "first_seen": "2026-12-23T00:00+02:00",
+   "kind": "outages",
+   "last": [
+    [
+     480,
+     600
+    ],
+    [
+     720,
+     840
+    ],
+    [
+     960,
+     1080
+    ]
+   ],
+   "maybe": [],
+   "partial": false,
+   "pct": 100,
+   "per_src": {
+    "gpv": 0
+   },
+   "pre": false,
+   "src": "gpv"
   }
  },
  "group": "2.2",
  "op": "svb-kirovohrad",
  "stats": {
   "avg_match": 20,
-  "changed_days": 3,
+  "changed_days": 4,
   "changed_pct": 100,
-  "days": 3
+  "days": 4
  },
  "v": 1
 }

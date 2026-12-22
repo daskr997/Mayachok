@@ -449,7 +449,7 @@
   },
   "2026-12-22": {
    "changes": 1,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-22",
    "diverge_min": 0,
    "first": [
@@ -459,6 +459,7 @@
     ]
    ],
    "first_seen": "2026-12-21T22:45+02:00",
+   "frozen": true,
    "kind": "outages",
    "last": [],
    "maybe": [],
@@ -484,10 +485,10 @@
  "group": "2.1",
  "op": "gpv-yaroslav2901-ternopiloblenerho",
  "stats": {
-  "avg_match": 31,
-  "changed_days": 13,
+  "avg_match": 29,
+  "changed_days": 14,
   "changed_pct": 93,
-  "days": 14
+  "days": 15
  },
  "v": 1
 }

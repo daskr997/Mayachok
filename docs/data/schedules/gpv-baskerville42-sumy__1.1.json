@@ -39,7 +39,7 @@
   },
   "2026-12-22": {
    "changes": 1,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-22",
    "diverge_min": 0,
    "first": [
@@ -57,6 +57,7 @@
     ]
    ],
    "first_seen": "2026-12-21T22:00+02:00",
+   "frozen": true,
    "kind": "outages",
    "last": [
     [
@@ -105,10 +106,10 @@
  "group": "1.1",
  "op": "gpv-baskerville42-sumy",
  "stats": {
-  "avg_match": null,
-  "changed_days": 0,
-  "changed_pct": null,
-  "days": 0
+  "avg_match": 15,
+  "changed_days": 1,
+  "changed_pct": 100,
+  "days": 1
  },
  "v": 1
 }

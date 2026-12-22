@@ -3,14 +3,5 @@
  "op": "gpv-yaroslav2901-lvivoblenerho",
  "suspect": {},
  "v": 1,
- "versions": [
-  {
-   "days": {
-    "2026-12-19": []
-   },
-   "src": "gpv",
-   "t": "2026-12-19T18:15:18+02:00",
-   "updated": "2026-12-19T15:49:53.051Z"
-  }
- ]
+ "versions": []
 }
