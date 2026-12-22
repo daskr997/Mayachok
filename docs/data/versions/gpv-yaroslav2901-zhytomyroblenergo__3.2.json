@@ -1,7 +1,9 @@
 {
  "group": "3.2",
  "op": "gpv-yaroslav2901-zhytomyroblenergo",
- "suspect": {},
+ "suspect": {
+  "gpv": "2026-12-23T00:30:22+02:00"
+ },
  "v": 1,
  "versions": [
   {
