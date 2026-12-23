@@ -1,7 +1,9 @@
 {
  "group": "5.1",
  "op": "gpv-baskerville42-zaporizhzhia",
- "suspect": {},
+ "suspect": {
+  "gpv": "2026-12-23T18:45:23+02:00"
+ },
  "v": 1,
  "versions": [
   {
