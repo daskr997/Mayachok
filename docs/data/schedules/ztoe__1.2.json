@@ -709,7 +709,7 @@
    "src": "mirror"
   },
   "2026-12-23": {
-   "changes": 1,
+   "changes": 2,
    "closed": false,
    "date": "2026-12-23",
    "diverge_min": 0,
@@ -727,19 +727,15 @@
    "kind": "outages",
    "last": [
     [
-     840,
-     900
-    ],
-    [
      1050,
      1200
     ]
    ],
    "maybe": [],
    "partial": false,
-   "pct": 64,
+   "pct": 45,
    "per_src": {
-    "mirror": 1
+    "mirror": 2
    },
    "pre": true,
    "src": "mirror"
