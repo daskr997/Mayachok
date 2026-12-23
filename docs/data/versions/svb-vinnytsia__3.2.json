@@ -1,7 +1,9 @@
 {
  "group": "3.2",
  "op": "svb-vinnytsia",
- "suspect": {},
+ "suspect": {
+  "gpv": "2026-12-23T19:00:28+02:00"
+ },
  "v": 1,
  "versions": [
   {
