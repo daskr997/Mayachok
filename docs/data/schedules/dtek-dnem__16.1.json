@@ -766,7 +766,7 @@
   },
   "2026-12-23": {
    "changes": 0,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-23",
    "diverge_min": 0,
    "first": [
@@ -784,6 +784,7 @@
     ]
    ],
    "first_seen": "2026-12-22T23:15+02:00",
+   "frozen": true,
    "kind": "outages",
    "last": [
     [
@@ -858,8 +859,8 @@
  "stats": {
   "avg_match": 97,
   "changed_days": 2,
-  "changed_pct": 13,
-  "days": 15
+  "changed_pct": 12,
+  "days": 16
  },
  "v": 1
 }

@@ -463,7 +463,7 @@
   },
   "2026-12-23": {
    "changes": 3,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-23",
    "diverge_min": 0,
    "first": [
@@ -477,6 +477,7 @@
     ]
    ],
    "first_seen": "2026-12-22T21:00+02:00",
+   "frozen": true,
    "kind": "outages",
    "last": [
     [
@@ -525,10 +526,10 @@
  "group": "4.1",
  "op": "gpv-baskerville42-odesa",
  "stats": {
-  "avg_match": 54,
-  "changed_days": 11,
+  "avg_match": 53,
+  "changed_days": 12,
   "changed_pct": 92,
-  "days": 12
+  "days": 13
  },
  "v": 1
 }

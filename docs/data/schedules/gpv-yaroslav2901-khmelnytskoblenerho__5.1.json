@@ -654,11 +654,12 @@
   },
   "2026-12-23": {
    "changes": 0,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-23",
    "diverge_min": 0,
    "first": [],
    "first_seen": null,
+   "frozen": true,
    "kind": "none",
    "last": [],
    "maybe": [],
@@ -702,10 +703,10 @@
  "group": "5.1",
  "op": "gpv-yaroslav2901-khmelnytskoblenerho",
  "stats": {
-  "avg_match": 70,
+  "avg_match": 72,
   "changed_days": 9,
-  "changed_pct": 60,
-  "days": 15
+  "changed_pct": 56,
+  "days": 16
  },
  "v": 1
 }

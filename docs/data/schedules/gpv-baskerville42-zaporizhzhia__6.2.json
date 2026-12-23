@@ -68,7 +68,7 @@
   },
   "2026-12-23": {
    "changes": 3,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-23",
    "diverge_min": 0,
    "first": [
@@ -82,6 +82,7 @@
     ]
    ],
    "first_seen": "2026-12-22T23:15+02:00",
+   "frozen": true,
    "kind": "outages",
    "last": [],
    "maybe": [],
@@ -133,10 +134,10 @@
  "group": "6.2",
  "op": "gpv-baskerville42-zaporizhzhia",
  "stats": {
-  "avg_match": 17,
-  "changed_days": 1,
+  "avg_match": 8,
+  "changed_days": 2,
   "changed_pct": 100,
-  "days": 1
+  "days": 2
  },
  "v": 1
 }
