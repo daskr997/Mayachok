@@ -1,7 +1,9 @@
 {
  "group": "4.1",
  "op": "gpv-baskerville42-volyn",
- "suspect": {},
+ "suspect": {
+  "gpv": "2026-12-23T14:45:20+02:00"
+ },
  "v": 1,
  "versions": [
   {
