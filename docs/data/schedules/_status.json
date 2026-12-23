@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-23T22:15+02:00",
+ "checked": "2026-12-23T23:15+02:00",
  "ok": {
   "dtek-dnem/mirror": true,
   "dtek-kem/mirror": true,
@@ -89,9 +89,9 @@
   "svb-vinnytsia/6.1": true,
   "svb-vinnytsia/6.2": true,
   "svb-volyn/1.1": false,
-  "svb-volyn/1.2": true,
+  "svb-volyn/1.2": false,
   "svb-volyn/2.1": false,
-  "svb-volyn/2.2": true,
+  "svb-volyn/2.2": false,
   "svb-volyn/3.1": false,
   "svb-volyn/3.2": false,
   "svb-volyn/4.1": true,
@@ -100,7 +100,7 @@
   "svb-volyn/5.2": true,
   "svb-volyn/6.1": true,
   "svb-volyn/6.2": true,
-  "ztoe/mirror": false
+  "ztoe/mirror": true
  },
  "v": 1
 }
