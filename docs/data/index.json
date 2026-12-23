@@ -114,6 +114,9 @@
   "mykolaiv": {
    "slug": "mykolaiv"
   },
+  "svb|chernivtsi": {
+   "slug": "svb-chernivtsi"
+  },
   "svb|kirovohrad": {
    "slug": "svb-kirovohrad"
   },
@@ -122,6 +125,9 @@
   },
   "svb|vinnytsia": {
    "slug": "svb-vinnytsia"
+  },
+  "svb|volyn": {
+   "slug": "svb-volyn"
   },
   "ztoe": {
    "slug": "ztoe"
