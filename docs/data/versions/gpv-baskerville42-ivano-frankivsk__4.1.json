@@ -1,7 +1,9 @@
 {
  "group": "4.1",
  "op": "gpv-baskerville42-ivano-frankivsk",
- "suspect": {},
+ "suspect": {
+  "gpv": "2026-12-23T15:15:24+02:00"
+ },
  "v": 1,
  "versions": [
   {
