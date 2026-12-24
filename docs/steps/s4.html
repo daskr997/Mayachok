@@ -1,95 +1,65 @@
 <!doctype html><html lang="uk"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Маячок: крок 4</title><style>
-:root{--bg:#0a0d14;--card:#0c1018;--line:#1b2230;--text:#e7ecf5;--dim:#8d99ad;--blue:#5aa2ff;--green:#4cd08a;--yellow:#f2c14e;--red:#ff6b75}
-*{box-sizing:border-box}html,body{margin:0;background:transparent;color:var(--text);font:16px/1.55 "Segoe UI",Inter,system-ui,sans-serif}body{padding:1px}
-.slide{display:grid;grid-template-columns:1.2fr 1fr;gap:26px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;margin-bottom:18px}
-.slide.r{grid-template-columns:1fr 1.2fr}.slide.r .txt{order:-1}
-@media(max-width:780px){.slide,.slide.r{grid-template-columns:1fr}.slide.r .txt{order:0}}
-.win{background:#0a0e16;border:1px solid var(--line);border-radius:16px;padding:16px}
-.txt .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase}
-.txt h3{font-size:28px;line-height:1.15;margin:6px 0 10px}.txt p{color:var(--dim);margin:0 0 8px}.txt p b{color:var(--text)}
-.rp{margin-top:12px;font:inherit;font-size:13px;color:var(--dim);background:transparent;border:1px solid var(--line);border-radius:999px;padding:5px 14px;cursor:pointer}
-.rp:hover{color:var(--text);border-color:#2b3548}
-.mtop{display:flex;justify-content:space-between;color:var(--dim);font-size:13px;margin-bottom:10px}
-/* 1. години */
-.hrs{display:grid;grid-template-columns:repeat(24,1fr);gap:4px;height:48px;align-items:end;position:relative}
-.hrs i{display:block;height:22px;border-radius:3px;position:relative;transform-origin:bottom;transform:scaleY(.2);opacity:0;transition:transform .45s cubic-bezier(.215,.61,.355,1),opacity .35s,filter .2s}
-.hrs i.on{transform:scaleY(1);opacity:1}
-.hrs i.g{background:var(--green)}.hrs i.y{background:var(--yellow)}.hrs i.r{background:var(--red)}
-.hrs i.p.on{opacity:.5}.hrs i.c{height:34px}
-.hrs i:hover{filter:brightness(1.25)}
-.hrs i.ch u{position:absolute;left:50%;top:-14px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--blue)}
-.hrs i.ch u:after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid var(--blue);animation:rg 3s ease-out infinite}
-@keyframes rg{0%{transform:scale(1);opacity:.9}100%{transform:scale(3.4);opacity:0}}
-.hl{display:flex;gap:18px;margin-top:12px;color:var(--dim);font-size:12.5px;flex-wrap:wrap}
-.hl span:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
-.hl .a:before{background:var(--green)}.hl .b:before{background:var(--red)}.hl .c:before{background:var(--yellow)}
-.axis{display:flex;justify-content:space-between;color:#5b6678;font-size:11px;margin-top:6px}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.chips button{font:inherit;font-size:12.5px;color:var(--dim);background:transparent;border:1px solid var(--line);border-radius:999px;padding:4px 12px;cursor:pointer;transition:.25s}
-.chips button.on{color:var(--text);background:#141b2a;border-color:#2c3957}
-.cd{font-size:30px;font-weight:700;margin-top:10px;letter-spacing:.02em}.cd small{font-size:13px;color:var(--dim);font-weight:400;margin-left:8px}
-/* 2. джерела */
-.src{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.s{background:#0b0f18;border:1px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center;font-size:12.5px;transition:.45s}
-.s i{display:block;width:12px;height:12px;border-radius:50%;margin:0 auto 6px;background:#2b3548;transition:.45s}
-.s.q i{background:var(--green);box-shadow:0 0 10px rgba(76,208,138,.5)}
-.s.al{border-color:#5a2429;background:#150d11}.s.al i{background:var(--red);box-shadow:0 0 12px rgba(255,107,117,.7);animation:pl 1.4s infinite}
-.s.big{grid-column:span 3;display:flex;align-items:center;gap:12px;text-align:left;padding:10px 14px;border-color:#1f3a63}
-.s.big i{margin:0}.s.big em{font-style:normal;margin-left:auto;color:var(--dim);font-size:12px}
-.vd{margin-top:10px;border-radius:12px;padding:10px 14px;border:1px solid var(--line);transition:.5s}
-.vd b{font-size:20px;transition:.4s}.vd.red{border-color:#5a2429;background:#150d11}.vd.red b{color:var(--red)}
-.vd.yel b{color:var(--yellow)}.vd.grn b{color:var(--green)}
-@keyframes pl{50%{transform:scale(1.35)}}
-/* 3. чуйка */
-.ck{list-style:none;margin:0;padding:0}
-.ck li{display:flex;justify-content:space-between;gap:10px;padding:9px 2px;border-bottom:1px solid #121826;font-size:14px;opacity:0;transform:translateX(-12px);transition:.45s cubic-bezier(.2,.7,.2,1)}
-.ck li.on{opacity:1;transform:none}
-.ck li b{color:var(--green);font-weight:600}.ck li b:before{content:"✓ ";opacity:.9}
-.ck li.w b{color:var(--yellow)}.ck li.w b:before{content:"● "}
-.ck li.last{border:0;margin-top:4px;padding:10px 12px;border-radius:10px;background:#0b1612;border:1px solid #1d4a35}
-.ck li.last.on{animation:gl 2.4s ease-in-out infinite}
-@keyframes gl{50%{box-shadow:0 0 18px -4px rgba(76,208,138,.55)}}
-.eye{display:flex;align-items:center;gap:10px;margin-bottom:10px;color:var(--green);font-size:14px}
-.eye i{width:14px;height:14px;border-radius:50%;border:2px solid var(--green);position:relative}
-.eye i:after{content:"";position:absolute;inset:2px;border-radius:50%;background:var(--green);animation:pl 2.2s infinite}
-/* 4. ритм */
-.days{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;margin:6px 0 12px}
-.days i{height:26px;border-radius:5px;background:#1b2230;transition:.35s}
-.days i.f{background:var(--green)}.days i.p{background:var(--yellow)}
-.pct{font-size:34px;font-weight:700;min-height:44px}
-.pct small{display:block;font-size:13px;color:var(--dim);font-weight:400}
-.ph{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;font-size:12.5px;color:var(--dim)}
-.ph span{border:1px solid var(--line);border-radius:999px;padding:3px 10px;transition:.3s}
-.ph span.on{color:var(--text);background:#141b2a;border-color:#2c3957}
+:root{--bg:#0a0d14;--line:#1b2230;--text:#eef2fa;--dim:#8d99ad;--blue:#5aa2ff;--green:#3ddc97;--yellow:#f6c445;--red:#ff5d6c}
+*{box-sizing:border-box}html,body{margin:0;background:transparent;color:var(--text);font:16px/1.55 "Segoe UI",Inter,system-ui,sans-serif}body{padding:2px}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+.card{position:relative;display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:center;border-radius:24px;padding:24px;background:radial-gradient(120% 140% at 0% 0%,color-mix(in srgb,var(--c) 17%,#0b101a),#090c13 62%);transition:background .6s;overflow:hidden;isolation:isolate}
+.card:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--a),transparent 0 62%,var(--c) 78%,#fff 80%,var(--c) 82%,transparent 96%),linear-gradient(#1c2536,#1c2536);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 3.6s linear 2;pointer-events:none}
+.card.again:before{animation-name:spin2}@keyframes spin2{to{--a:360deg}}
+body.off *{animation-play-state:paused!important}
+button:active{transform:scale(.95)}
+@keyframes spin{to{--a:360deg}}
+.k{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#06110c;background:var(--c);border-radius:6px;padding:2px 9px;transform:rotate(-1.6deg);transition:background .5s}
+h3{font-size:31px;line-height:1.08;margin:12px 0 10px;font-weight:800;letter-spacing:-.01em}
+.txt p{color:var(--dim);margin:0 0 9px}.txt p b{color:var(--text)}
+button{font:inherit;cursor:pointer}
+.rp{margin-top:6px;font-size:13px;color:var(--dim);background:transparent;border:1px solid var(--line);border-radius:999px;padding:5px 14px}
+.rp:hover{color:var(--text);border-color:#34415c}
+.win{min-width:0;background:rgba(9,12,19,.78);border:1px solid #1d2638;border-radius:18px;padding:18px;box-shadow:0 24px 60px -30px #000}
+@media(max-width:780px){.card{grid-template-columns:1fr;gap:16px;padding:16px}h3{font-size:26px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.slide{margin:0}.txt h3{font-size:26px}
+
+.card{grid-template-columns:1fr 1.25fr}.txt{order:-1}
+@media(max-width:780px){.card{grid-template-columns:1fr}.txt{order:0}}
+canvas{display:block;width:100%;height:70px}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.head b{font-size:15px;color:var(--sc)}.head span{font-size:12.5px;color:var(--dim)}
+.days{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;margin:8px 0 12px}
+.days i{height:30px;border-radius:6px;background:#172032;transition:background .35s,transform .45s cubic-bezier(.34,1.7,.5,1);cursor:pointer}
+.days i.f{background:var(--sc);transform:scaleY(1.12)}
+.pct{font-size:46px;font-weight:800;line-height:1.1;min-height:52px;color:var(--sc);font-variant-numeric:tabular-nums}
+.note{color:var(--dim);font-size:13.5px;min-height:22px}
+input[type=range]{width:100%;accent-color:var(--green);margin-top:10px}
 </style><body>
-<div class="slide r" id="s4"><div class="win">
- <div class="mtop"><span>Ритм світла</span><span id="dn">день 0 з 14</span></div>
- <div class="days" id="days"></div>
- <div class="pct" id="pc">Збираємо дані<small>Менше 3 повних діб: жодної цифри</small></div>
- <div class="ph"><span data-d="3">з 3-ї доби: лише факти</span><span data-d="5">з 5-ї: попередній відсоток</span><span data-d="14">з 14-ї: повний</span></div></div>
- <div class="txt"><div class="k" style="color:var(--yellow)">Ритм світла</div><h3>Скільки можна вірити графіку</h3><p>Порівнює графік із тим, що справді було. Перші дні лише факти, з п'ятого попередній відсоток, з чотирнадцятого повний. <b>Мало даних так і каже</b>, без вигаданих відсотків.</p><button class="rp" data-r="4">↻ Ще раз</button></div></div>
+<div class="card" id="card" style="--c:#f6c445"><div class="win"><div class="head"><b id="hd">Мало даних</b><span id="dn"></span></div><canvas id="ln"></canvas>
+<div class="days" id="days"></div><div class="pct" id="pc">…</div><div class="note" id="nt"></div><input type="range" id="rg" min="0" max="14" value="0" aria-label="Скільки днів даних зібрано"></div>
+<div class="txt"><span class="k">Ритм світла</span><h3>Скільки можна вірити графіку</h3><p>Порівнює графік із тим, що справді було. Перші дні – лише факти, з п’ятого – попередній відсоток, з чотирнадцятого – повний. <b>Коли даних мало, так і каже.</b></p><p style="font-size:13px">Потягніть повзунок. Цифри тут – приклад.</p><button class="rp">↻ Ще раз</button></div></div>
 <script>
 (function(){
-var reduce=matchMedia("(prefers-reduced-motion:reduce)").matches,T={};
-function later(k,fn,ms){(T[k]=T[k]||[]).push(setTimeout(fn,reduce?0:ms))}
-function clear(k){(T[k]||[]).forEach(clearTimeout);T[k]=[]}
-/* 4 */
-var days=document.getElementById("days"),ds=[];for(var d=0;d<14;d++){var e=document.createElement("i");days.appendChild(e);ds.push(e)}
-var pc=document.getElementById("pc"),dn=document.getElementById("dn"),ph=document.querySelectorAll(".ph span");
-function p4(){clear("4");ds.forEach(function(e){e.className=""});[].forEach.call(ph,function(x){x.classList.remove("on")});pc.innerHTML="Збираємо дані<small>Менше 3 повних діб: жодної цифри</small>";dn.textContent="день 0 з 14";
- ds.forEach(function(e,i){later("4",function(){var n=i+1;e.className=n>=5?"f":"p";if(n<5)e.className="p";dn.textContent="день "+n+" з 14";
-  if(n===3){pc.innerHTML="Лише факти<small>Відсотка ще немає, бо чесно мало даних</small>";ph[0].classList.add("on")}
-  if(n===5){pc.innerHTML="~72%<small>попередньо, ще збираємо</small>";ph[1].classList.add("on")}
-  if(n===14){pc.innerHTML="86%<small>графік тримається</small>";ph[2].classList.add("on");ds.forEach(function(x){x.className="f"})}},500+i*420)})}
+var RM=matchMedia("(prefers-reduced-motion:reduce)").matches,TM=[];
+function later(f,ms){TM.push(setTimeout(f,RM?0:ms))}function clr(){TM.forEach(clearTimeout);TM=[]}
 
-var go=p4,started=false;
+var card=document.getElementById("card"),cv=document.getElementById("ln"),x=cv.getContext("2d"),rg=document.getElementById("rg"),hd=document.getElementById("hd"),dn=document.getElementById("dn"),pc=document.getElementById("pc"),nt=document.getElementById("nt"),days=document.getElementById("days"),ds=[],n=0,iv,vis=true,raf=0,dpr=Math.min(2,devicePixelRatio||1);
+for(var i=0;i<14;i++){var e=document.createElement("i");days.appendChild(e);ds.push(e);(function(k){e.onclick=function(){clearInterval(iv);set(k+1)}})(i)}
+function set(v){n=v;rg.value=v;ds.forEach(function(e,i){e.classList.toggle("f",i<v)});dn.textContent=v+" з 14 днів";
+ var c=v<5?"#8d99ad":v<14?"#f6c445":"#3ddc97";card.style.setProperty("--c",v<3?"#5aa2ff":c);card.style.setProperty("--sc",c);
+ if(v<3){hd.textContent="Мало даних";pc.textContent="…";nt.textContent="Менше 3 повних діб: жодної цифри"}else if(v<5){hd.textContent="Лише факти";pc.textContent=v+" дн.";nt.textContent="Відсотка ще немає, бо чесно мало даних"}else if(v<14){hd.textContent="Попередньо";pc.textContent="~"+(72+v)+"%";nt.textContent="Ще збираємо"}else{hd.textContent="Графік тримається";pc.textContent="92%";nt.textContent="Два тижні даних: повний підсумок"}}
+rg.oninput=function(){clearInterval(iv);set(+rg.value)};
+function go(){clearInterval(iv);set(0);iv=setInterval(function(){if(n>=14)return clearInterval(iv);set(n+1)},RM?0:420)}
+function beat(p){p=((p%1)+1)%1;if(p<.36||p>.62)return 0;var q=(p-.36)/.26;return q<.2?-q*1.2:q<.45?(q-.2)*4.8-.24:q<.7?.96-(q-.45)*6.4:-.64+(q-.7)*2.13}
+function draw(t){raf=0;if(!vis)return;var W=cv.clientWidth,H=70;if(cv.width!==W*dpr){cv.width=W*dpr;cv.height=H*dpr}x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);
+ var c=getComputedStyle(card).getPropertyValue("--sc").trim()||"#8d99ad",head=((RM?.8:t/2600)%1)*W,amp=n<3?0:24;
+ x.lineWidth=2.2;x.lineJoin="round";for(var px=0;px<W;px+=2){var d=(head-px+W)%W,a=Math.max(.08,1-d/(W*.75));x.globalAlpha=a;x.strokeStyle=c;x.beginPath();x.moveTo(px,H/2-beat(px/150)*amp);x.lineTo(px+2,H/2-beat((px+2)/150)*amp);x.stroke()}
+ x.globalAlpha=1;x.fillStyle="#fff";x.shadowColor=c;x.shadowBlur=14;x.beginPath();x.arc(head,H/2-beat(head/150)*amp,3.5,0,6.283);x.fill();x.shadowBlur=0;if(!RM)raf=requestAnimationFrame(draw)}
+if(window.IntersectionObserver)new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis&&!raf)raf=requestAnimationFrame(draw)}).observe(cv);
+set(0);raf=requestAnimationFrame(draw);
+
+
+var started=false;function play(){if(!started){started=true;go()}}
 document.addEventListener("click",function(e){if(e.target.closest(".rp"))go()});
-function play(){if(!started){started=true;go()}}
-addEventListener("message",function(e){if(e.data==="play")play()});
-if(parent===window)play();
+addEventListener("message",function(e){if(e.data==="play")play()});if(parent===window)play();
+var cardEl=document.getElementById("card");document.addEventListener("click",function(e){if(e.target.closest(".rp"))cardEl.classList.toggle("again")});
+if(window.IntersectionObserver)new IntersectionObserver(function(e){document.body.classList.toggle("off",!e[0].isIntersecting)}).observe(cardEl);
 function rs(){try{parent.postMessage({steph:document.body.scrollHeight+2,i:4},"*")}catch(e){}}
 if(window.ResizeObserver)new ResizeObserver(rs).observe(document.body);addEventListener("load",function(){rs();try{parent.postMessage({stepready:4},"*")}catch(e){}});
+
 })();
 </script></html>
