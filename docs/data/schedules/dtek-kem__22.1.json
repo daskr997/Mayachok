@@ -711,7 +711,7 @@
   },
   "2026-12-24": {
    "changes": 0,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-24",
    "diverge_min": 0,
    "first": [
@@ -729,6 +729,7 @@
     ]
    ],
    "first_seen": "2026-12-23T22:00+02:00",
+   "frozen": true,
    "kind": "outages",
    "last": [
     [
@@ -801,10 +802,10 @@
  "group": "22.1",
  "op": "dtek-kem",
  "stats": {
-  "avg_match": 95,
+  "avg_match": 96,
   "changed_days": 3,
-  "changed_pct": 19,
-  "days": 16
+  "changed_pct": 18,
+  "days": 17
  },
  "v": 1
 }

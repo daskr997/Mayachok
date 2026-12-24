@@ -580,11 +580,12 @@
   },
   "2026-12-24": {
    "changes": 0,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-24",
    "diverge_min": 0,
    "first": [],
    "first_seen": null,
+   "frozen": true,
    "kind": "none",
    "last": [],
    "maybe": [],
@@ -628,10 +629,10 @@
  "group": "5.1",
  "op": "dtek-oem",
  "stats": {
-  "avg_match": 56,
+  "avg_match": 58,
   "changed_days": 15,
-  "changed_pct": 100,
-  "days": 15
+  "changed_pct": 94,
+  "days": 16
  },
  "v": 1
 }
