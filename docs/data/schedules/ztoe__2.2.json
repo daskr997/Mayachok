@@ -712,7 +712,7 @@
    "src": "mirror"
   },
   "2026-12-24": {
-   "changes": 1,
+   "changes": 2,
    "closed": false,
    "date": "2026-12-24",
    "diverge_min": 0,
@@ -732,17 +732,13 @@
     [
      870,
      1020
-    ],
-    [
-     1200,
-     1320
     ]
    ],
    "maybe": [],
    "partial": false,
-   "pct": 90,
+   "pct": 50,
    "per_src": {
-    "mirror": 1
+    "mirror": 2
    },
    "pre": true,
    "src": "mirror"
