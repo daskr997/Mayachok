@@ -527,6 +527,34 @@
    },
    "pre": true,
    "src": "gpv"
+  },
+  "2026-12-25": {
+   "changes": 0,
+   "closed": false,
+   "date": "2026-12-25",
+   "diverge_min": 0,
+   "first": [
+    [
+     960,
+     1200
+    ]
+   ],
+   "first_seen": "2026-12-24T21:53+02:00",
+   "kind": "outages",
+   "last": [
+    [
+     960,
+     1200
+    ]
+   ],
+   "maybe": [],
+   "partial": false,
+   "pct": 100,
+   "per_src": {
+    "gpv": 0
+   },
+   "pre": true,
+   "src": "gpv"
   }
  },
  "group": "5.2",
