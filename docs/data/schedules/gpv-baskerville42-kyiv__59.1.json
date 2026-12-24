@@ -579,7 +579,7 @@
   },
   "2026-12-24": {
    "changes": 0,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-24",
    "diverge_min": 0,
    "first": [
@@ -597,6 +597,7 @@
     ]
    ],
    "first_seen": "2026-12-23T22:15+02:00",
+   "frozen": true,
    "kind": "outages",
    "last": [
     [
@@ -669,10 +670,10 @@
  "group": "59.1",
  "op": "gpv-baskerville42-kyiv",
  "stats": {
-  "avg_match": 94,
+  "avg_match": 95,
   "changed_days": 3,
-  "changed_pct": 23,
-  "days": 13
+  "changed_pct": 21,
+  "days": 14
  },
  "v": 1
 }

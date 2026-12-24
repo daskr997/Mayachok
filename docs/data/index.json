@@ -1,17 +1,5 @@
 {
  "ops": {
-  "dtek-dnem": {
-   "slug": "dtek-dnem"
-  },
-  "dtek-kem": {
-   "slug": "dtek-kem"
-  },
-  "dtek-krem": {
-   "slug": "dtek-krem"
-  },
-  "dtek-oem": {
-   "slug": "dtek-oem"
-  },
   "gpv|https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/main/data/cherkasy.json": {
    "slug": "gpv-baskerville42-cherkasy"
   },
@@ -119,15 +107,6 @@
   },
   "svb|sumy": {
    "slug": "svb-sumy"
-  },
-  "svb|vinnytsia": {
-   "slug": "svb-vinnytsia"
-  },
-  "svb|volyn": {
-   "slug": "svb-volyn"
-  },
-  "ztoe": {
-   "slug": "ztoe"
   }
  },
  "v": 1

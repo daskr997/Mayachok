@@ -476,11 +476,12 @@
   },
   "2026-12-24": {
    "changes": 0,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-24",
    "diverge_min": 0,
    "first": [],
    "first_seen": null,
+   "frozen": true,
    "kind": "none",
    "last": [],
    "maybe": [],
@@ -524,10 +525,10 @@
  "group": "5.1",
  "op": "gpv-baskerville42-odesa",
  "stats": {
-  "avg_match": 52,
+  "avg_match": 55,
   "changed_days": 12,
-  "changed_pct": 100,
-  "days": 12
+  "changed_pct": 92,
+  "days": 13
  },
  "v": 1
 }

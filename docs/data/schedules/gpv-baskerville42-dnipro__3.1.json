@@ -562,7 +562,7 @@
   },
   "2026-12-24": {
    "changes": 1,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-24",
    "diverge_min": 0,
    "first": [
@@ -576,6 +576,7 @@
     ]
    ],
    "first_seen": "2026-12-23T22:45+02:00",
+   "frozen": true,
    "kind": "outages",
    "last": [
     [
@@ -624,10 +625,10 @@
  "group": "3.1",
  "op": "gpv-baskerville42-dnipro",
  "stats": {
-  "avg_match": 85,
-  "changed_days": 3,
-  "changed_pct": 23,
-  "days": 13
+  "avg_match": 83,
+  "changed_days": 4,
+  "changed_pct": 29,
+  "days": 14
  },
  "v": 1
 }
