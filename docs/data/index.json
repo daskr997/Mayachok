@@ -1,17 +1,5 @@
 {
  "ops": {
-  "dtek-dnem": {
-   "slug": "dtek-dnem"
-  },
-  "dtek-kem": {
-   "slug": "dtek-kem"
-  },
-  "dtek-krem": {
-   "slug": "dtek-krem"
-  },
-  "dtek-oem": {
-   "slug": "dtek-oem"
-  },
   "gpv|https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/main/data/cherkasy.json": {
    "slug": "gpv-baskerville42-cherkasy"
   },
@@ -114,14 +102,17 @@
   "mykolaiv": {
    "slug": "mykolaiv"
   },
+  "svb|chernivtsi": {
+   "slug": "svb-chernivtsi"
+  },
   "svb|kirovohrad": {
    "slug": "svb-kirovohrad"
   },
   "svb|sumy": {
    "slug": "svb-sumy"
   },
-  "ztoe": {
-   "slug": "ztoe"
+  "svb|vinnytsia": {
+   "slug": "svb-vinnytsia"
   }
  },
  "v": 1
