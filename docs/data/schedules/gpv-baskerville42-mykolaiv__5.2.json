@@ -280,11 +280,12 @@
   },
   "2026-12-25": {
    "changes": 0,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-25",
    "diverge_min": 0,
    "first": [],
    "first_seen": null,
+   "frozen": true,
    "kind": "none",
    "last": [],
    "maybe": [
@@ -330,15 +331,68 @@
    },
    "pre": false,
    "src": "gpv"
+  },
+  "2026-12-26": {
+   "changes": 0,
+   "closed": false,
+   "date": "2026-12-26",
+   "diverge_min": 0,
+   "first": [],
+   "first_seen": null,
+   "kind": "none",
+   "last": [],
+   "maybe": [
+    [
+     120,
+     360
+    ],
+    [
+     480,
+     720
+    ],
+    [
+     840,
+     1080
+    ],
+    [
+     1200,
+     1440
+    ]
+   ],
+   "maybe_first": [
+    [
+     120,
+     360
+    ],
+    [
+     480,
+     720
+    ],
+    [
+     840,
+     1080
+    ],
+    [
+     1200,
+     1440
+    ]
+   ],
+   "partial": false,
+   "pct": 100,
+   "per_src": {
+    "gpv": 0
+   },
+   "pre": false,
+   "src": "gpv"
   }
  },
  "group": "5.2",
  "op": "gpv-baskerville42-mykolaiv",
  "stats": {
-  "avg_match": 17,
+  "avg_match": 38,
   "changed_days": 3,
-  "changed_pct": 100,
-  "days": 3
+  "changed_pct": 75,
+  "days": 4
  },
  "v": 1
 }

@@ -661,7 +661,7 @@
   },
   "2026-12-24": {
    "changes": 0,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-24",
    "diverge_min": 0,
    "first": [
@@ -671,6 +671,7 @@
     ]
    ],
    "first_seen": "2026-12-23T21:30+02:00",
+   "frozen": true,
    "kind": "outages",
    "last": [
     [
@@ -686,15 +687,33 @@
    },
    "pre": true,
    "src": "gpv"
+  },
+  "2026-12-26": {
+   "changes": 0,
+   "closed": false,
+   "date": "2026-12-26",
+   "diverge_min": 0,
+   "first": [],
+   "first_seen": null,
+   "kind": "none",
+   "last": [],
+   "maybe": [],
+   "partial": false,
+   "pct": 100,
+   "per_src": {
+    "gpv": 0
+   },
+   "pre": false,
+   "src": "gpv"
   }
  },
  "group": "6.2",
  "op": "gpv-yaroslav2901-khmelnytskoblenerho",
  "stats": {
-  "avg_match": 70,
+  "avg_match": 72,
   "changed_days": 8,
-  "changed_pct": 50,
-  "days": 16
+  "changed_pct": 47,
+  "days": 17
  },
  "v": 1
 }

@@ -105,15 +105,16 @@
   },
   "2026-12-25": {
    "changes": 0,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-25",
    "diverge_min": 0,
    "first": [],
    "first_seen": null,
+   "frozen": true,
    "kind": "none",
    "last": [],
    "maybe": [],
-   "partial": false,
+   "partial": true,
    "pct": 100,
    "per_src": {
     "gpv": 0

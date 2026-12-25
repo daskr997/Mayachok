@@ -1036,11 +1036,12 @@
   },
   "2026-12-25": {
    "changes": 0,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-25",
    "diverge_min": 0,
    "first": [],
    "first_seen": null,
+   "frozen": true,
    "kind": "none",
    "last": [],
    "maybe": [],
@@ -1095,15 +1096,69 @@
    },
    "pre": false,
    "src": "oper"
+  },
+  "2026-12-26": {
+   "changes": 0,
+   "closed": false,
+   "date": "2026-12-26",
+   "diverge_min": 0,
+   "first": [],
+   "first_seen": null,
+   "kind": "none",
+   "last": [],
+   "maybe": [],
+   "pale": [
+    [
+     0,
+     240
+    ],
+    [
+     360,
+     600
+    ],
+    [
+     720,
+     960
+    ],
+    [
+     1080,
+     1320
+    ]
+   ],
+   "pale_first": [
+    [
+     0,
+     240
+    ],
+    [
+     360,
+     600
+    ],
+    [
+     720,
+     960
+    ],
+    [
+     1080,
+     1320
+    ]
+   ],
+   "partial": false,
+   "pct": 100,
+   "per_src": {
+    "oper": 0
+   },
+   "pre": false,
+   "src": "oper"
   }
  },
  "group": "3.2",
  "op": "mykolaiv",
  "stats": {
-  "avg_match": 42,
+  "avg_match": 45,
   "changed_days": 15,
-  "changed_pct": 88,
-  "days": 17
+  "changed_pct": 83,
+  "days": 18
  },
  "v": 1
 }
