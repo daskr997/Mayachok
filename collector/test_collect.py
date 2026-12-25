@@ -419,3 +419,59 @@ def test_stale_mirror_without_current_data_is_skipped():
 def test_fresh_mirror_and_old_mirror_with_today_are_kept():
     assert c.parse_mirror(mirror_data("2026-12-07T09:00:00+02:00"), T(7, 10)) is not None
     assert c.parse_mirror(mirror_data("2026-12-01T09:00:00+02:00", "2026-12-07"), T(7, 10)) is not None
+
+
+# ── 6.3.3.1: дзеркало порожнє в усіх черг – доба «не підтверджена» ──
+def mirror_all(queues, updated="2026-12-07T09:00:00+02:00"):
+    """queues: {черга: [(доба, origin)]} – проміжок 12–14 на кожну названу добу."""
+    return {"updatedAt": updated, "status": {"ok": True}, "schedules": {
+        g: {"intervals": [{"start": f"2026-12-{d:02d}T12:00:00+02:00", "end": f"2026-12-{d:02d}T14:00:00+02:00",
+                           "kind": "maybe" if o == "preset" else "off", "origin": o} for d, o in iv]} for g, iv in queues.items()}}
+
+
+def run_mirror(out, now, data):
+    def get(url):
+        if url.endswith("ztoe.json"):
+            return data
+        raise OSError("нема")
+    c.run(str(out), "ztoe", now=now, get=get)
+
+
+def mirror_day(out, g="5.2", iso="2026-12-07"):
+    return load(out, f"ztoe__{g}.json")["days"][iso]
+
+
+def test_mirror_empty_for_all_is_kept_but_not_counted(tmp_path):
+    empty = mirror_all({"5.2": [], "1.1": []})
+    run_mirror(tmp_path, T(7, 0, 10), empty)
+    run_mirror(tmp_path, T(8, 0, 10), empty)
+    d = mirror_day(tmp_path)
+    assert d["unconfirmed"] and d["partial"] and d["closed"]
+    assert load(tmp_path, "ztoe__5.2.json")["stats"]["days"] == 0
+
+
+def test_mirror_template_only_does_not_confirm(tmp_path):
+    run_mirror(tmp_path, T(7, 10), mirror_all({"5.2": [(7, "preset")], "1.1": [(7, "preset")]}))
+    assert mirror_day(tmp_path)["unconfirmed"]
+
+
+def test_mirror_other_queue_confirms_and_stays_confirmed(tmp_path):
+    run_mirror(tmp_path, T(7, 0, 10), mirror_all({"5.2": [], "1.1": [(7, "fact")]}))
+    run_mirror(tmp_path, T(7, 12), mirror_all({"5.2": [], "1.1": []}))
+    d = mirror_day(tmp_path)
+    assert d["kind"] == "none" and "unconfirmed" not in d and not d["partial"]
+
+
+def test_mirror_all_cancelled_is_recorded_as_cancellation(tmp_path):
+    run_mirror(tmp_path, T(7, 0, 10), mirror_all({"5.2": [(7, "fact")], "1.1": [(7, "fact")]}))
+    for m in (0, 15):
+        run_mirror(tmp_path, T(7, 9, m), mirror_all({"5.2": [], "1.1": []}))
+    d = mirror_day(tmp_path)
+    assert d["last"] == [] and d["changes"] == 1 and "unconfirmed" not in d
+
+
+def test_gpv_day_of_yes_is_a_real_zero(tmp_path):
+    groups, upd = c.parse_gpv_all(gpv_file(day_ts(7)), T(7, 10))
+    c.record(str(tmp_path), "gpv-x", "1.1", "gpv", groups["1.1"]["off"], upd, T(7, 10))
+    d = load(tmp_path, "gpv-x__1.1.json")["days"]["2026-12-07"]
+    assert d["kind"] == "none" and "unconfirmed" not in d

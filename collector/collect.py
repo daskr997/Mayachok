@@ -53,18 +53,30 @@ def parse_mirror(data, now=None):
     Застаріле (не оновлювалось понад GPV_STALE_H і нема жодного проміжку від сьогодні) → теж None."""
     if not isinstance(data, dict) or (data.get("status") or {}).get("ok", True) is False:
         return None
-    groups = {}
+    groups, confirmed = {}, set()
     for name, sched in (data.get("schedules") or {}).items():
         off, maybe = [], []
         for i in (sched or {}).get("intervals", []):
             pair = (dt.datetime.fromisoformat(i["start"]), dt.datetime.fromisoformat(i["end"]))
             (off if i.get("kind") == "off" else maybe).append(pair)
-        groups[name] = {"off": merge(off), "maybe": merge(maybe)}
+            if i.get("origin") != "preset":                    # шаблон («preset») – не відповідь про цю добу
+                confirmed.update(_dates(*pair))
+        groups[name] = {"off": merge(off), "maybe": merge(maybe), "confirmed": confirmed}   # одна множина на всі черги файлу
     if now is not None and _stale(data.get("updatedAt"), now):
         start = dt.datetime.combine(now.date(), dt.time.min, tzinfo=TZ)
-        if not any(e > start for g in groups.values() for spans in g.values() for _s, e in spans):
+        if not any(e > start for g in groups.values() for k in ("off", "maybe") for _s, e in g[k]):
             return None
     return groups, data.get("updatedAt")
+
+
+def _dates(start, end):
+    """Київські доби, які зачіпає проміжок."""
+    d, last = start.astimezone(TZ).date(), (end.astimezone(TZ) - dt.timedelta(seconds=1)).date()
+    out = []
+    while d <= last and len(out) < 14:
+        out.append(d.isoformat())
+        d += dt.timedelta(days=1)
+    return out
 
 
 def _stale(updated, now):
@@ -374,6 +386,8 @@ def refresh_summary(sdata, vdata, now):
             for k in ZONE_KEYS:
                 if k in old and k not in s:
                     s[k] = old[k]
+        if s.get("src") == "mirror" and s.get("kind") == "none" and iso not in vdata.get("confirmed", []):
+            s["unconfirmed"] = s["partial"] = True      # порожньо в усіх черг: зберігаємо, але не рахуємо (partial пропускає й програма 6.3.3)
         if s.get("closed"):
             s["frozen"] = True
         days[iso] = s
@@ -432,7 +446,7 @@ def _remember_first(dd, key):
 ZONE_KEYS = ("maybe", "maybe_first", "pale", "pale_first")
 
 
-def record(out_dir, op, group, src, spans, updated, now, maybe=None, pale=None, known=None):
+def record(out_dir, op, group, src, spans, updated, now, maybe=None, pale=None, known=None, confirmed=None):
     """Усе для однієї пари (оператор, черга, джерело): версія → підсумок. Повертає True, якщо щось записано."""
     vpath = os.path.join(out_dir, "versions", safe_name(op, group) + ".json")
     spath = os.path.join(out_dir, "schedules", safe_name(op, group) + ".json")
@@ -442,6 +456,9 @@ def record(out_dir, op, group, src, spans, updated, now, maybe=None, pale=None, 
     days, today_known = known_days(day_view(spans, now), vdata, src, spans, known, now)
     ch = False if silent else add_version(vdata, src, days, updated, now)
     ch = prune_versions(vdata, now) or ch
+    if confirmed is not None:                               # раз підтверджена доба такою й лишається (скасування – теж відповідь)
+        cutoff = (now.date() - dt.timedelta(days=KEEP_VERSION_DAYS)).isoformat()
+        vdata["confirmed"] = sorted(d for d in set(vdata.get("confirmed", [])) | set(confirmed) if d >= cutoff)
     refresh_summary(sdata, vdata, now)
     # «можливі» відключення (жовта зона) пишемо окремим полем відкритих діб і лише в підсумок: у версії й у Ритм вони не потрапляють
     for iso in ([] if silent else days):
@@ -543,7 +560,7 @@ def run(out_dir, ops="all", now=None, get=_get_json):
                 continue
             groups, updated = res
             for group, sp in groups.items():
-                wrote = record(out_dir, op, group, src, sp["off"], updated, now, sp.get("maybe"), sp.get("pale"), sp.get("known")) or wrote
+                wrote = record(out_dir, op, group, src, sp["off"], updated, now, sp.get("maybe"), sp.get("pale"), sp.get("known"), sp.get("confirmed")) or wrote
     if ops == "all":
         for slug, url in list_gpv(get):
             try:
