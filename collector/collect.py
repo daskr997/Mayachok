@@ -57,10 +57,11 @@ def parse_mirror(data, now=None):
     for name, sched in (data.get("schedules") or {}).items():
         off, maybe = [], []
         for i in (sched or {}).get("intervals", []):
+            if i.get("origin") == "preset":                    # шаблон («preset») – тижнева заготовка, а не відповідь про цю добу: не беремо й у жовту зону
+                continue
             pair = (dt.datetime.fromisoformat(i["start"]), dt.datetime.fromisoformat(i["end"]))
             (off if i.get("kind") == "off" else maybe).append(pair)
-            if i.get("origin") != "preset":                    # шаблон («preset») – не відповідь про цю добу
-                confirmed.update(_dates(*pair))
+            confirmed.update(_dates(*pair))
         groups[name] = {"off": merge(off), "maybe": merge(maybe), "confirmed": confirmed}   # одна множина на всі черги файлу
     if now is not None and _stale(data.get("updatedAt"), now):
         start = dt.datetime.combine(now.date(), dt.time.min, tzinfo=TZ)
@@ -285,9 +286,12 @@ def add_version(vdata, src, days, updated, now):
         vers.append({"t": now.isoformat(timespec="seconds"), "src": src, "updated": updated, "days": days})
         return True
     if not changed(prev["days"], days, now.date()):
-        if susp.pop(src, None) is not None:
+        cleared = susp.pop(src, None) is not None
+        if now.date().isoformat() not in prev["days"] and now.date().isoformat() in days:
+            # нова доба без змін (тиха): теж записуємо, інакше вона зникала з історії, а стара версія через 3 доби стиралась
+            vers.append({"t": now.isoformat(timespec="seconds"), "src": src, "updated": updated, "days": days})
             return True
-        return False
+        return cleared
     all_empty = not any(days.get(d) for d in days if d >= now.date().isoformat())
     prev_has = any(prev["days"].get(d) for d in prev["days"] if d >= now.date().isoformat())
     if all_empty and prev_has and src not in susp:

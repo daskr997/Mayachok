@@ -494,3 +494,30 @@ def test_beige_half_hours_are_not_rounded():
     c.refresh_summary(sdata, vers, T(7, 10))
     d = sdata["days"]["2026-12-07"]
     assert d["pale"] == [[1050, 1110]] and "unconfirmed" not in d
+
+def test_mirror_template_is_not_taken_at_all():
+    """Шаблон («preset») не стає ні жовтою зоною, ні відключенням, ні підтвердженням доби; справжні інтервали лишаються."""
+    from collector import collect as c
+
+    def iv(day, origin, kind):
+        return {"start": f"2026-12-{day}T10:00:00+02:00", "end": f"2026-12-{day}T12:00:00+02:00", "origin": origin, "kind": kind}
+    data = {"schedules": {"1.1": {"intervals": [iv("25", "fact", "off"), iv("26", "preset", "possible")]},
+                          "1.2": {"intervals": [iv("25", "preset", "possible"), iv("26", "preset", "off")]}}}
+    groups, _ = c.parse_mirror(data)
+    assert len(groups["1.1"]["off"]) == 1 and groups["1.1"]["maybe"] == []
+    assert groups["1.2"]["off"] == [] and groups["1.2"]["maybe"] == []
+    assert groups["1.2"]["confirmed"] == {"2026-12-25"}
+
+def test_quiet_days_are_all_recorded(tmp_path):
+    """Графік тиждень порожній і не міняється – кожна доба все одно є в історії, повна й заморожена."""
+    import datetime as dt
+    import json
+    from collector import collect as c
+    for d in range(1, 11):
+        for h in range(0, 24, 3):
+            c.record(str(tmp_path), "x", "1.1", "gpv", [], "u", dt.datetime(2026, 12, d, h, 7, tzinfo=c.TZ), [])
+    days = json.load(open(tmp_path / "schedules" / "x__1.1.json", encoding="utf-8"))["days"]
+    assert sorted(days) == [f"2026-12-{d:02d}" for d in range(1, 11)]
+    assert all(days[k]["closed"] and not days[k]["partial"] for k in sorted(days)[1:-1])
+    vers = json.load(open(tmp_path / "versions" / "x__1.1.json", encoding="utf-8"))["versions"]
+    assert len(vers) <= 4                                                  # по одній на добу, старше 3 діб стирається
