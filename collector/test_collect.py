@@ -485,3 +485,12 @@ def test_beige_only_day_is_not_marked_unconfirmed():
     c.refresh_summary(sdata, vers, now)
     d = sdata["days"]["2026-12-07"]
     assert "unconfirmed" not in d and d["pale"] == [[600, 720]] and d["last"] == []
+
+
+def test_beige_half_hours_are_not_rounded():
+    """17:30–18:30 лишається хвилинами, а не годинами."""
+    vers = {"versions": [{"t": T(7, 0, 10).isoformat(), "src": "mirror", "updated": None, "days": {"2026-12-07": []}}]}
+    sdata = {"days": {"2026-12-07": {"pale": [[1050, 1110]]}}}
+    c.refresh_summary(sdata, vers, T(7, 10))
+    d = sdata["days"]["2026-12-07"]
+    assert d["pale"] == [[1050, 1110]] and "unconfirmed" not in d
