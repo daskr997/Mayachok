@@ -475,3 +475,13 @@ def test_gpv_day_of_yes_is_a_real_zero(tmp_path):
     c.record(str(tmp_path), "gpv-x", "1.1", "gpv", groups["1.1"]["off"], upd, T(7, 10))
     d = load(tmp_path, "gpv-x__1.1.json")["days"]["2026-12-07"]
     assert d["kind"] == "none" and "unconfirmed" not in d
+
+
+def test_beige_only_day_is_not_marked_unconfirmed():
+    """Бежева зона сайту оператора – це відповідь про добу: такий день не порожній, але й не справжнє відключення."""
+    now = T(7, 10)
+    vers = {"versions": [{"t": T(7, 0, 10).isoformat(), "src": "mirror", "updated": None, "days": {"2026-12-07": []}}]}
+    sdata = {"days": {"2026-12-07": {"pale": [[600, 720]]}}}
+    c.refresh_summary(sdata, vers, now)
+    d = sdata["days"]["2026-12-07"]
+    assert "unconfirmed" not in d and d["pale"] == [[600, 720]] and d["last"] == []

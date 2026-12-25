@@ -386,7 +386,7 @@ def refresh_summary(sdata, vdata, now):
             for k in ZONE_KEYS:
                 if k in old and k not in s:
                     s[k] = old[k]
-        if s.get("src") == "mirror" and s.get("kind") == "none" and iso not in vdata.get("confirmed", []):
+        if s.get("src") == "mirror" and s.get("kind") == "none" and not s.get("pale") and iso not in vdata.get("confirmed", []):
             s["unconfirmed"] = s["partial"] = True      # порожньо в усіх черг: зберігаємо, але не рахуємо (partial пропускає й програма 6.3.3)
         if s.get("closed"):
             s["frozen"] = True
