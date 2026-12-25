@@ -1,7 +1,9 @@
 {
  "group": "2.1",
  "op": "gpv-baskerville42-zhytomyr",
- "suspect": {},
+ "suspect": {
+  "gpv": "2026-12-25T18:15:23+02:00"
+ },
  "v": 1,
  "versions": [
   {
