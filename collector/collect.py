@@ -31,7 +31,7 @@ HEARTBEAT_MIN = 60         # «живий» пишемо не частіше, щ
 GPV_REPOS = [("yaroslav2901/OE_OUTAGE_DATA", "data"), ("Baskerville42/outage-data-ua", "data")]
 SVB_BASE = "https://raw.githubusercontent.com/Svitlobot-official/timetables/main/"     # Світлобот, CC BY 4.0
 SVB_REGIONS = ("vinnytsia", "kirovohrad", "chernivtsi", "volyn", "sumy")
-GPV_STALE_H = 36           # ГПВ-файл, не оновлений довше, не пишемо: це збій джерела, а не графік
+GPV_STALE_H = 36           # файл джерела (ГПВ, Світлобот, дзеркало), не оновлений довше, не пишемо: це збій джерела, а не графік
 SLOT_KIND = {"no": ("off", 0, 60), "first": ("off", 0, 30), "second": ("off", 30, 60),
              "maybe": ("maybe", 0, 60), "mfirst": ("maybe", 0, 30), "msecond": ("maybe", 30, 60)}
 _NAME = re.compile(r"\d+\.\d+")
@@ -48,8 +48,9 @@ def merge(spans):
     return out
 
 
-def parse_mirror(data):
-    """Файл дзеркала → ({група: {"off": [(a,b)], "maybe": [...]}}, updatedAt). Несправне дзеркало → None."""
+def parse_mirror(data, now=None):
+    """Файл дзеркала → ({група: {"off": [(a,b)], "maybe": [...]}}, updatedAt). Несправне дзеркало → None.
+    Застаріле (не оновлювалось понад GPV_STALE_H і нема жодного проміжку від сьогодні) → теж None."""
     if not isinstance(data, dict) or (data.get("status") or {}).get("ok", True) is False:
         return None
     groups = {}
@@ -59,7 +60,22 @@ def parse_mirror(data):
             pair = (dt.datetime.fromisoformat(i["start"]), dt.datetime.fromisoformat(i["end"]))
             (off if i.get("kind") == "off" else maybe).append(pair)
         groups[name] = {"off": merge(off), "maybe": merge(maybe)}
+    if now is not None and _stale(data.get("updatedAt"), now):
+        start = dt.datetime.combine(now.date(), dt.time.min, tzinfo=TZ)
+        if not any(e > start for g in groups.values() for spans in g.values() for _s, e in spans):
+            return None
     return groups, data.get("updatedAt")
+
+
+def _stale(updated, now):
+    """Чи мітка оновлення старша за GPV_STALE_H. Мітки нема чи вона нечитна – не судимо."""
+    try:
+        u = dt.datetime.fromisoformat(str(updated).replace("Z", "+00:00"))
+        if u.tzinfo is None:
+            u = u.replace(tzinfo=TZ)
+        return now - u > dt.timedelta(hours=GPV_STALE_H)
+    except Exception:
+        return False
 
 
 def _gpv_base(ts):
@@ -148,7 +164,8 @@ def _local_day(ts):
 
 
 def parse_operator(schedules, time_series, queues):
-    """Сайт оператора → ({група: {"off","maybe"}}, updated). Проміжки доби, активні графіки, черги."""
+    """Сайт оператора → ({група: {"off","maybe","pale","known"}}, updated). Проміжки доби, активні графіки, черги.
+    known – доби, для яких у відповіді є дані хоч якоїсь черги: лише про них можна казати «у вашої черги відключень нема»."""
     qname = {}
     for q in queues or []:
         m = _NAME.search(str(q.get("name", "")))
@@ -156,7 +173,7 @@ def parse_operator(schedules, time_series, queues):
             qname[q["id"]] = m.group(0)
     slots = {t["id"]: (_secs(t["start"]), _secs(t["end"])) for t in time_series or [] if t.get("id") is not None}
     raw = {g: {"off": [], "maybe": [], "pale": []} for g in set(qname.values())}
-    updated = None
+    updated, known = None, set()
     for sch in schedules or []:
         base = _local_day(sch.get("from"))
         for s in sch.get("series") or []:
@@ -168,6 +185,8 @@ def parse_operator(schedules, time_series, queues):
                 b_s += 86400
             span = (base + dt.timedelta(seconds=a_s), base + dt.timedelta(seconds=b_s))
             kind = str(s.get("type", "")).upper()
+            if kind:
+                known.add(base.date().isoformat())
             if kind in ("OFF", "SURE_OFF"):
                 raw[g]["off"].append(span)
             elif kind == "PROBABLY_OFF":
@@ -177,7 +196,7 @@ def parse_operator(schedules, time_series, queues):
             u = s.get("updated_at") or s.get("created_at")
             if u and (updated is None or str(u) > updated):
                 updated = str(u)
-    return {g: {"off": merge(v["off"]), "maybe": merge(v["maybe"]), "pale": merge(v["pale"])} for g, v in raw.items()}, updated
+    return {g: {"off": merge(v["off"]), "maybe": merge(v["maybe"]), "pale": merge(v["pale"]), "known": known} for g, v in raw.items()}, updated
 
 
 # ───────────────────────── доба в хвилинах ─────────────────────────
@@ -205,6 +224,21 @@ def overlap(first, last):
     a, b = minutes(first), minutes(last)
     union = a | b
     return 1.0 if not union else len(a & b) / len(union)
+
+
+def known_days(days, vdata, src, spans, known, now):
+    """Джерело, що саме каже, які доби віддало (known): непідтверджене «сьогодні» не вважаємо порожнім, а лишаємо,
+    яким його бачили востаннє (або не пишемо зовсім). None – джерело такого не каже, усе як було."""
+    today = now.date()
+    iso = today.isoformat()
+    end = dt.datetime.combine(today, dt.time.min, tzinfo=TZ) + dt.timedelta(days=1)
+    if known is None or iso in known or days.get(iso) or any(e > end for _s, e in spans or []):
+        return days, True
+    days = {k: v for k, v in days.items() if k != iso}
+    prev = next((v for v in reversed(vdata.get("versions", [])) if v["src"] == src), None)
+    if prev and iso in prev["days"]:
+        days[iso] = prev["days"][iso]
+    return days, False
 
 
 def day_view(off, now):
@@ -282,6 +316,8 @@ def _diverge(vers, iso):
     lo = (dt.date.fromisoformat(iso) - dt.timedelta(days=1)).isoformat()
     for v in vers:
         if not (lo <= v["t"][:10] <= iso):
+            continue
+        if iso not in v["days"] and v["src"] not in latest:          # джерело про цю добу нічого не казало: це не «інший графік»
             continue
         latest[v["src"]] = minutes(v["days"].get(iso, []))
         if len(latest) == 2:
@@ -396,17 +432,21 @@ def _remember_first(dd, key):
 ZONE_KEYS = ("maybe", "maybe_first", "pale", "pale_first")
 
 
-def record(out_dir, op, group, src, spans, updated, now, maybe=None, pale=None):
+def record(out_dir, op, group, src, spans, updated, now, maybe=None, pale=None, known=None):
     """Усе для однієї пари (оператор, черга, джерело): версія → підсумок. Повертає True, якщо щось записано."""
     vpath = os.path.join(out_dir, "versions", safe_name(op, group) + ".json")
     spath = os.path.join(out_dir, "schedules", safe_name(op, group) + ".json")
     vdata = _read(vpath, {"v": 1, "op": op, "group": group, "versions": []})
     sdata = _read(spath, {"v": 1, "op": op, "group": group, "days": {}})
-    ch = add_version(vdata, src, day_view(spans, now), updated, now)
+    silent = known is not None and not known                # джерело відповіло порожнечею: версію не пишемо, але минулі доби закриваємо
+    days, today_known = known_days(day_view(spans, now), vdata, src, spans, known, now)
+    ch = False if silent else add_version(vdata, src, days, updated, now)
     ch = prune_versions(vdata, now) or ch
     refresh_summary(sdata, vdata, now)
     # «можливі» відключення (жовта зона) пишемо окремим полем відкритих діб і лише в підсумок: у версії й у Ритм вони не потрапляють
-    for iso in day_view(spans, now):
+    for iso in ([] if silent else days):
+        if iso == now.date().isoformat() and not today_known:
+            continue
         dd = sdata["days"].get(iso)
         if dd is not None and not dd.get("closed"):
             day = dt.date.fromisoformat(iso)
@@ -415,6 +455,8 @@ def record(out_dir, op, group, src, spans, updated, now, maybe=None, pale=None):
             if pale is not None:                                          # лише джерела, що віддають бліду зону (сайт оператора Миколаєва); в інших полів нема
                 dd["pale"] = clip(pale, day)
                 _remember_first(dd, "pale")
+    if not vdata["versions"] and not sdata["days"]:          # про цю чергу ще нічого не відомо: порожніх файлів не створюємо
+        return False
     a = _write(vpath, vdata)
     b = _write(spath, sdata)
     return ch or a or b
@@ -482,7 +524,7 @@ def run(out_dir, ops="all", now=None, get=_get_json):
     for op in mirror_ops:
         mir = oper = None
         try:
-            mir = parse_mirror(_call(get, MIRROR + f"{op}.json"))
+            mir = parse_mirror(_call(get, MIRROR + f"{op}.json"), now)
             ok[f"{op}/mirror"] = mir is not None
         except Exception as e:
             ok[f"{op}/mirror"] = False
@@ -501,7 +543,7 @@ def run(out_dir, ops="all", now=None, get=_get_json):
                 continue
             groups, updated = res
             for group, sp in groups.items():
-                wrote = record(out_dir, op, group, src, sp["off"], updated, now, sp.get("maybe"), sp.get("pale")) or wrote
+                wrote = record(out_dir, op, group, src, sp["off"], updated, now, sp.get("maybe"), sp.get("pale"), sp.get("known")) or wrote
     if ops == "all":
         for slug, url in list_gpv(get):
             try:

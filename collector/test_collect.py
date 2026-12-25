@@ -324,3 +324,98 @@ def test_other_sources_do_not_get_pale_field(tmp_path):
     c.record(str(tmp_path), "odesa", "1.1", "gpv", off, "u", now, [])
     d = json.load(open(tmp_path / "schedules" / "odesa__1.1.json", encoding="utf-8"))["days"]["2026-12-08"]
     assert "pale" not in d
+
+
+# ── 6.3.3.1: порожня відповідь – не «день без відключень» ──
+QUEUES = [{"id": 1, "name": "Черга 5.2"}, {"id": 2, "name": "Черга 1.1"}]
+SLOTS = [{"id": 10, "start": "12:00:00", "end": "14:00:00"}]
+
+
+def oper_answer(*series_days):
+    """Відповідь оператора: для кожної доби (число, черга, тип) один проміжок 12–14."""
+    return [{"from": f"2026-12-{d - 1:02d}T22:00:00Z", "series": [{"outage_queue_id": q, "time_series_id": 10, "type": typ}]}
+            for d, q, typ in series_days]
+
+
+def run_oper(out, now, sch):
+    def get(url):
+        if "schedule/active" in url:
+            return sch
+        if "time-series" in url:
+            return SLOTS
+        if "outage-queue" in url:
+            return QUEUES
+        raise OSError("дзеркала нема")
+    c.run(str(out), "mykolaiv", now=now, get=get)
+
+
+def summary(out, g="5.2"):
+    p = os.path.join(str(out), "schedules", f"mykolaiv__{g}.json")
+    if not os.path.exists(p):
+        return {}
+    return load(out, f"mykolaiv__{g}.json")["days"]
+
+
+def test_operator_empty_answer_is_not_a_day_without_outages(tmp_path):
+    run_oper(tmp_path, T(7, 10), [])
+    run_oper(tmp_path, T(7, 10, 15), [])
+    assert summary(tmp_path) == {}
+
+
+def test_operator_data_for_other_queue_confirms_empty_day(tmp_path):
+    run_oper(tmp_path, T(7, 10), oper_answer((7, 2, "OFF")))
+    assert summary(tmp_path)["2026-12-07"]["kind"] == "none"
+
+
+def test_operator_going_silent_keeps_schedule(tmp_path):
+    run_oper(tmp_path, T(7, 10), oper_answer((7, 1, "OFF")))
+    for m in (15, 30, 45):
+        run_oper(tmp_path, T(7, 10, m), [])
+    d = summary(tmp_path)["2026-12-07"]
+    assert d["last"] == [[720, 840]] and d["changes"] == 0
+
+
+def test_operator_silent_after_midnight_still_closes_yesterday(tmp_path):
+    run_oper(tmp_path, T(7, 0, 10), oper_answer((7, 1, "OFF")))
+    run_oper(tmp_path, T(8, 0, 15), [])
+    days = summary(tmp_path)
+    assert days["2026-12-07"]["closed"] and "2026-12-08" not in days
+
+
+def test_operator_answer_without_today_keeps_today(tmp_path):
+    run_oper(tmp_path, T(7, 10), oper_answer((7, 1, "OFF")))
+    run_oper(tmp_path, T(7, 11), oper_answer((8, 2, "OFF")))
+    run_oper(tmp_path, T(7, 11, 15), oper_answer((8, 2, "OFF")))
+    d = summary(tmp_path)["2026-12-07"]
+    assert d["last"] == [[720, 840]] and d["changes"] == 0
+
+
+def test_operator_cancellation_is_still_recorded(tmp_path):
+    run_oper(tmp_path, T(7, 8), oper_answer((7, 1, "OFF")))
+    run_oper(tmp_path, T(7, 9), oper_answer((7, 2, "OFF")))
+    run_oper(tmp_path, T(7, 9, 15), oper_answer((7, 2, "OFF")))
+    d = summary(tmp_path)["2026-12-07"]
+    assert d["last"] == [] and d["changes"] == 1
+
+
+def test_source_without_that_day_is_not_a_divergence(tmp_path):
+    rec(tmp_path, "mirror", [span(8, 9, 10)], T(7, 9))
+    rec(tmp_path, "oper", [span(7, 12, 14), span(8, 9, 10)], T(7, 9, 5))
+    vers = load(tmp_path, kind="versions")["versions"]
+    vers[0]["days"].pop("2026-12-07")
+    assert c._diverge(vers, "2026-12-07") == 0
+
+
+def mirror_data(updated, start=None):
+    iv = [{"start": f"{start}T12:00:00+02:00", "end": f"{start}T14:00:00+02:00", "kind": "off"}] if start else []
+    return {"updatedAt": updated, "status": {"ok": True}, "schedules": {"5.2": {"intervals": iv}}}
+
+
+def test_stale_mirror_without_current_data_is_skipped():
+    assert c.parse_mirror(mirror_data("2026-12-01T09:00:00+02:00"), T(7, 10)) is None
+    assert c.parse_mirror(mirror_data("2026-12-01T09:00:00+02:00", "2026-12-01"), T(7, 10)) is None
+
+
+def test_fresh_mirror_and_old_mirror_with_today_are_kept():
+    assert c.parse_mirror(mirror_data("2026-12-07T09:00:00+02:00"), T(7, 10)) is not None
+    assert c.parse_mirror(mirror_data("2026-12-01T09:00:00+02:00", "2026-12-07"), T(7, 10)) is not None
