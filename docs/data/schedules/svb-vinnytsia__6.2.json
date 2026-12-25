@@ -229,15 +229,25 @@
    "closed": false,
    "date": "2026-12-26",
    "diverge_min": 0,
-   "first": [],
-   "first_seen": null,
-   "kind": "none",
-   "last": [],
+   "first": [
+    [
+     900,
+     960
+    ]
+   ],
+   "first_seen": "2026-12-26T00:45+02:00",
+   "kind": "outages",
+   "last": [
+    [
+     900,
+     960
+    ]
+   ],
    "maybe": [],
    "partial": false,
    "pct": 100,
    "per_src": {
-    "gpv": 0
+    "gpv": 1
    },
    "pre": false,
    "src": "gpv"
