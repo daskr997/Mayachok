@@ -1,7 +1,9 @@
 {
  "group": "12.1",
  "op": "dtek-dnem",
- "suspect": {},
+ "suspect": {
+  "mirror": "2026-12-25T13:00:28+02:00"
+ },
  "v": 1,
  "versions": [
   {
