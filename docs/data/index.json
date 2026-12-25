@@ -1,67 +1,16 @@
 {
  "ops": {
-  "gpv|https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/main/data/cherkasy.json": {
-   "slug": "gpv-baskerville42-cherkasy"
+  "dtek-dnem": {
+   "slug": "dtek-dnem"
   },
-  "gpv|https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/main/data/chernihiv.json": {
-   "slug": "gpv-baskerville42-chernihiv"
+  "dtek-kem": {
+   "slug": "dtek-kem"
   },
-  "gpv|https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/main/data/chernivtsi.json": {
-   "slug": "gpv-baskerville42-chernivtsi"
+  "dtek-krem": {
+   "slug": "dtek-krem"
   },
-  "gpv|https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/main/data/dnipro.json": {
-   "slug": "gpv-baskerville42-dnipro"
-  },
-  "gpv|https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/main/data/ivano-frankivsk.json": {
-   "slug": "gpv-baskerville42-ivano-frankivsk"
-  },
-  "gpv|https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/main/data/kharkiv.json": {
-   "slug": "gpv-baskerville42-kharkiv"
-  },
-  "gpv|https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/main/data/khmelnytskyi.json": {
-   "slug": "gpv-baskerville42-khmelnytskyi"
-  },
-  "gpv|https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/main/data/kirovohrad.json": {
-   "slug": "gpv-baskerville42-kirovohrad"
-  },
-  "gpv|https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/main/data/kyiv-region.json": {
-   "slug": "gpv-baskerville42-kyiv-region"
-  },
-  "gpv|https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/main/data/kyiv.json": {
-   "slug": "gpv-baskerville42-kyiv"
-  },
-  "gpv|https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/main/data/lviv.json": {
-   "slug": "gpv-baskerville42-lviv"
-  },
-  "gpv|https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/main/data/mykolaiv.json": {
-   "slug": "gpv-baskerville42-mykolaiv"
-  },
-  "gpv|https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/main/data/odesa.json": {
-   "slug": "gpv-baskerville42-odesa"
-  },
-  "gpv|https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/main/data/poltava.json": {
-   "slug": "gpv-baskerville42-poltava"
-  },
-  "gpv|https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/main/data/rivne.json": {
-   "slug": "gpv-baskerville42-rivne"
-  },
-  "gpv|https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/main/data/sumy.json": {
-   "slug": "gpv-baskerville42-sumy"
-  },
-  "gpv|https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/main/data/ternopil.json": {
-   "slug": "gpv-baskerville42-ternopil"
-  },
-  "gpv|https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/main/data/volyn.json": {
-   "slug": "gpv-baskerville42-volyn"
-  },
-  "gpv|https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/main/data/zakarpattia.json": {
-   "slug": "gpv-baskerville42-zakarpattia"
-  },
-  "gpv|https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/main/data/zaporizhzhia.json": {
-   "slug": "gpv-baskerville42-zaporizhzhia"
-  },
-  "gpv|https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/main/data/zhytomyr.json": {
-   "slug": "gpv-baskerville42-zhytomyr"
+  "dtek-oem": {
+   "slug": "dtek-oem"
   },
   "gpv|https://raw.githubusercontent.com/yaroslav2901/OE_OUTAGE_DATA/main/data/Cherkasyoblenergo.json": {
    "slug": "gpv-yaroslav2901-cherkasyoblenergo"
@@ -113,6 +62,9 @@
   },
   "svb|vinnytsia": {
    "slug": "svb-vinnytsia"
+  },
+  "ztoe": {
+   "slug": "ztoe"
   }
  },
  "v": 1
