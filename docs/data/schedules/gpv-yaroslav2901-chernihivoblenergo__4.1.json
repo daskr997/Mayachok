@@ -659,7 +659,7 @@
   },
   "2026-12-24": {
    "changes": 0,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-24",
    "diverge_min": 0,
    "first": [
@@ -673,6 +673,7 @@
     ]
    ],
    "first_seen": "2026-12-23T21:59+02:00",
+   "frozen": true,
    "kind": "outages",
    "last": [
     [
@@ -692,15 +693,43 @@
    },
    "pre": true,
    "src": "gpv"
+  },
+  "2026-12-25": {
+   "changes": 0,
+   "closed": false,
+   "date": "2026-12-25",
+   "diverge_min": 0,
+   "first": [
+    [
+     1230,
+     1320
+    ]
+   ],
+   "first_seen": "2026-12-25T17:15+02:00",
+   "kind": "outages",
+   "last": [
+    [
+     1230,
+     1320
+    ]
+   ],
+   "maybe": [],
+   "partial": false,
+   "pct": 100,
+   "per_src": {
+    "gpv": 0
+   },
+   "pre": false,
+   "src": "gpv"
   }
  },
  "group": "4.1",
  "op": "gpv-yaroslav2901-chernihivoblenergo",
  "stats": {
-  "avg_match": 91,
+  "avg_match": 92,
   "changed_days": 6,
-  "changed_pct": 38,
-  "days": 16
+  "changed_pct": 35,
+  "days": 17
  },
  "v": 1
 }
