@@ -1,7 +1,9 @@
 {
  "group": "15.1",
  "op": "gpv-baskerville42-dnipro",
- "suspect": {},
+ "suspect": {
+  "gpv": "2026-12-26T09:15:21+02:00"
+ },
  "v": 1,
  "versions": [
   {
