@@ -581,6 +581,16 @@ def _call(get, url, headers=None):
     return get(url, headers) if headers else get(url)
 
 
+def _known_ops(path):
+    """Записи попереднього покажчика; нема або зіпсований – порожньо."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            ops = json.load(f)["ops"]
+        return ops if isinstance(ops, dict) else {}
+    except (OSError, ValueError, KeyError, TypeError):
+        return {}
+
+
 def run(out_dir, ops="all", now=None, get=_get_json):
     """ops: "all" (усе дзеркало + ГПВ) або імена дзеркальних операторів через кому."""
     now = now or dt.datetime.now(TZ)
@@ -649,7 +659,9 @@ def run(out_dir, ops="all", now=None, get=_get_json):
                     index["svb|" + reg] = {"slug": slug}
                     wrote = record(out_dir, slug, g, "gpv", res[0]["off"], res[1], now, confirmed=res[0].get("confirmed")) or wrote
     if index:
-        wrote = _write(os.path.join(out_dir, "index.json"), {"v": 1, "ops": index}) or wrote
+        path = os.path.join(out_dir, "index.json")
+        # не отримали список (GitHub не відповів) – раніше відомі джерела з покажчика не викидаємо: інакше програма пише E-COL-03
+        wrote = _write(path, {"v": 1, "ops": {**_known_ops(path), **index}}) or wrote
     wrote = heartbeat(out_dir, ok, now) or wrote
     return wrote
 

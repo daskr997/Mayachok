@@ -571,3 +571,20 @@ def test_yellow_only_update_is_counted(tmp_path):
     rec(_at(9, 0), _span(8, 12), _span(14, 18))        # червона й жовта разом – це одна зміна, вже в changes
     d = _day(tmp_path)["2026-12-01"]
     assert d["changes"] == 1 and d.get("zextra") == 0
+
+
+def test_index_keeps_known_sources_when_listing_fails(tmp_path):
+    url = "https://raw.githubusercontent.com/x/y/main/data/Cherkasyoblenergo.json"
+    broken = [False]
+
+    def get(u, headers=None):
+        if u.startswith("https://api.github.com/repos/yaroslav2901") and not broken[0]:
+            return [{"type": "file", "name": "Cherkasyoblenergo.json", "download_url": url}]
+        if u == url:
+            return gpv_file(day_ts(7))
+        raise OSError("GitHub не відповів")
+    c.run(str(tmp_path), "all", now=T(7, 10), get=get)
+    assert "gpv|" + url in load(tmp_path, "../index.json")["ops"]
+    broken[0] = True
+    c.run(str(tmp_path), "all", now=T(7, 11), get=get)
+    assert "gpv|" + url in load(tmp_path, "../index.json")["ops"]
