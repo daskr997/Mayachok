@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-26T10:45+02:00",
+ "checked": "2026-12-26T11:00+02:00",
  "ok": {
   "dtek-dnem/mirror": true,
   "dtek-kem/mirror": true,
@@ -11,7 +11,7 @@
   "gpv-baskerville42-dnipro": true,
   "gpv-baskerville42-ivano-frankivsk": false,
   "gpv-baskerville42-kharkiv": false,
-  "gpv-baskerville42-khmelnytskyi": false,
+  "gpv-baskerville42-khmelnytskyi": true,
   "gpv-baskerville42-kirovohrad": true,
   "gpv-baskerville42-kyiv": true,
   "gpv-baskerville42-kyiv-region": true,
@@ -100,7 +100,7 @@
   "svb-volyn/5.2": false,
   "svb-volyn/6.1": false,
   "svb-volyn/6.2": false,
-  "ztoe/mirror": true
+  "ztoe/mirror": false
  },
  "v": 1
 }
