@@ -325,11 +325,30 @@
   },
   "2026-12-26": {
    "changes": 0,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-26",
    "diverge_min": 0,
    "first": [],
    "first_seen": null,
+   "frozen": true,
+   "kind": "none",
+   "last": [],
+   "maybe": [],
+   "partial": false,
+   "pct": 100,
+   "per_src": {
+    "gpv": 0
+   },
+   "pre": false,
+   "src": "gpv"
+  },
+  "2026-12-27": {
+   "changes": 0,
+   "closed": false,
+   "date": "2026-12-27",
+   "diverge_min": 0,
+   "first": [],
+   "first_seen": "2026-12-27T00:15+02:00",
    "kind": "none",
    "last": [],
    "maybe": [],
@@ -345,10 +364,10 @@
  "group": "2.2",
  "op": "svb-sumy",
  "stats": {
-  "avg_match": 67,
+  "avg_match": 71,
   "changed_days": 4,
-  "changed_pct": 57,
-  "days": 7
+  "changed_pct": 50,
+  "days": 8
  },
  "v": 1
 }
