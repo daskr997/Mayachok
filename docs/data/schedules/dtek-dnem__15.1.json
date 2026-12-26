@@ -872,19 +872,28 @@
    "closed": false,
    "date": "2026-12-26",
    "diverge_min": 0,
-   "first": [],
-   "first_seen": null,
-   "kind": "none",
-   "last": [],
+   "first": [
+    [
+     1020,
+     1260
+    ]
+   ],
+   "first_seen": "2026-12-26T09:00+02:00",
+   "kind": "outages",
+   "last": [
+    [
+     1020,
+     1260
+    ]
+   ],
    "maybe": [],
-   "partial": true,
+   "partial": false,
    "pct": 100,
    "per_src": {
-    "mirror": 0
+    "mirror": 1
    },
    "pre": false,
-   "src": "mirror",
-   "unconfirmed": true
+   "src": "mirror"
   }
  },
  "group": "15.1",
