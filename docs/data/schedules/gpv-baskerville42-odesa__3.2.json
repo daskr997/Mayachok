@@ -510,8 +510,27 @@
   },
   "2026-12-25": {
    "changes": 0,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-25",
+   "diverge_min": 0,
+   "first": [],
+   "first_seen": null,
+   "frozen": true,
+   "kind": "none",
+   "last": [],
+   "maybe": [],
+   "partial": false,
+   "pct": 100,
+   "per_src": {
+    "gpv": 0
+   },
+   "pre": false,
+   "src": "gpv"
+  },
+  "2026-12-26": {
+   "changes": 0,
+   "closed": false,
+   "date": "2026-12-26",
    "diverge_min": 0,
    "first": [],
    "first_seen": null,
@@ -530,10 +549,10 @@
  "group": "3.2",
  "op": "gpv-baskerville42-odesa",
  "stats": {
-  "avg_match": 50,
+  "avg_match": 53,
   "changed_days": 14,
-  "changed_pct": 100,
-  "days": 14
+  "changed_pct": 93,
+  "days": 15
  },
  "v": 1
 }

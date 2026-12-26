@@ -1,5 +1,7 @@
 {
- "confirmed": [],
+ "confirmed": [
+  "2026-12-26"
+ ],
  "group": "3.2",
  "op": "dtek-oem",
  "suspect": {},
