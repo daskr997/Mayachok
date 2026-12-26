@@ -733,7 +733,7 @@
   },
   "2026-12-26": {
    "changes": 3,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-26",
    "diverge_min": 0,
    "first": [
@@ -747,6 +747,7 @@
     ]
    ],
    "first_seen": "2026-12-25T21:45+02:00",
+   "frozen": true,
    "kind": "outages",
    "last": [
     [
@@ -816,9 +817,9 @@
  "op": "dtek-krem",
  "stats": {
   "avg_match": 72,
-  "changed_days": 16,
+  "changed_days": 17,
   "changed_pct": 89,
-  "days": 18
+  "days": 19
  },
  "v": 1
 }

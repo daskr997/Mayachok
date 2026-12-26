@@ -833,7 +833,7 @@
   },
   "2026-12-26": {
    "changes": 0,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-26",
    "diverge_min": 0,
    "first": [
@@ -843,6 +843,7 @@
     ]
    ],
    "first_seen": "2026-12-25T21:26+02:00",
+   "frozen": true,
    "kind": "outages",
    "last": [
     [
@@ -891,10 +892,10 @@
  "group": "1.1",
  "op": "gpv-yaroslav2901-cherkasyoblenergo",
  "stats": {
-  "avg_match": 77,
+  "avg_match": 78,
   "changed_days": 9,
-  "changed_pct": 50,
-  "days": 18
+  "changed_pct": 47,
+  "days": 19
  },
  "v": 1
 }

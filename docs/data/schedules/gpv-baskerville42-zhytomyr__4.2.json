@@ -156,7 +156,7 @@
   },
   "2026-12-26": {
    "changes": 1,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-26",
    "diverge_min": 0,
    "first": [
@@ -166,6 +166,7 @@
     ]
    ],
    "first_seen": "2026-12-25T21:15+02:00",
+   "frozen": true,
    "kind": "outages",
    "last": [],
    "maybe": [],
@@ -210,9 +211,9 @@
  "op": "gpv-baskerville42-zhytomyr",
  "stats": {
   "avg_match": 2,
-  "changed_days": 4,
+  "changed_days": 5,
   "changed_pct": 100,
-  "days": 4
+  "days": 5
  },
  "v": 1
 }

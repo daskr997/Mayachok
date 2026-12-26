@@ -753,11 +753,12 @@
   },
   "2026-12-26": {
    "changes": 0,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-26",
    "diverge_min": 0,
    "first": [],
    "first_seen": "2026-12-26T15:07+02:00",
+   "frozen": true,
    "kind": "none",
    "last": [],
    "maybe": [],
@@ -803,8 +804,8 @@
  "stats": {
   "avg_match": 92,
   "changed_days": 5,
-  "changed_pct": 28,
-  "days": 18
+  "changed_pct": 26,
+  "days": 19
  },
  "v": 1
 }

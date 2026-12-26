@@ -636,7 +636,7 @@
   },
   "2026-12-26": {
    "changes": 1,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-26",
    "diverge_min": 0,
    "first": [
@@ -646,6 +646,7 @@
     ]
    ],
    "first_seen": "2026-12-26T08:00+02:00",
+   "frozen": true,
    "kind": "outages",
    "last": [],
    "maybe": [],
@@ -656,15 +657,34 @@
    },
    "pre": false,
    "src": "mirror"
+  },
+  "2026-12-27": {
+   "changes": 0,
+   "closed": false,
+   "date": "2026-12-27",
+   "diverge_min": 0,
+   "first": [],
+   "first_seen": null,
+   "kind": "none",
+   "last": [],
+   "maybe": [],
+   "partial": true,
+   "pct": 100,
+   "per_src": {
+    "mirror": 0
+   },
+   "pre": false,
+   "src": "mirror",
+   "unconfirmed": true
   }
  },
  "group": "2.2",
  "op": "dtek-oem",
  "stats": {
-  "avg_match": 53,
-  "changed_days": 14,
+  "avg_match": 50,
+  "changed_days": 15,
   "changed_pct": 88,
-  "days": 16
+  "days": 17
  },
  "v": 1
 }
