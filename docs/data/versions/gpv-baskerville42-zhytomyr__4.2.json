@@ -2,9 +2,14 @@
  "confirmed": [
   "2026-12-26"
  ],
+ "empty_ok": {
+  "gpv|2026-12-26": "2026-12-26T17:19:51+02:00"
+ },
  "group": "4.2",
  "op": "gpv-baskerville42-zhytomyr",
- "suspect": {},
+ "suspect": {
+  "gpv": "2026-12-26T17:19:51+02:00"
+ },
  "v": 1,
  "versions": [
   {
