@@ -1,4 +1,7 @@
 {
+ "confirmed": [
+  "2026-12-26"
+ ],
  "group": "3.1",
  "op": "gpv-yaroslav2901-cherkasyoblenergo",
  "suspect": {},
@@ -85,5 +88,13 @@
    "t": "2026-12-25T21:26:29+02:00",
    "updated": "2026-12-25T19:24:50.126Z"
   }
- ]
+ ],
+ "zones": {
+  "gpv|2026-12-26": {
+   "cur": [
+    [],
+    null
+   ]
+  }
+ }
 }
