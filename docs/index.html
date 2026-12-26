@@ -669,6 +669,47 @@ html,body{overflow-x:clip}
 <div class="wrap">
 <nav><div class="brand"><img src="logo.png" alt="" width="34" height="34"><b>Маячок</b><span>для України</span></div><a href="#v6331" style="margin-left:auto;margin-right:16px">6.3.3.1</a><a href="#faq">Питання</a></nav>
 
+<section id="vox" aria-label="Маячок 6.3.3.1: велике виправлення" style="position:relative;height:min(78vh,640px);min-height:440px;margin:0 calc(50% - 50vw);overflow:hidden">
+<canvas id="voxc" aria-hidden="true" style="display:block;width:100%;height:100%;touch-action:pan-y"></canvas>
+<div style="position:absolute;left:0;right:0;bottom:22px;text-align:center;padding:0 16px">
+<div style="font-weight:800;font-size:clamp(24px,5vw,44px);line-height:1.1">ВЕЛИКЕ <span style="color:#3ddc97">ВИПРАВЛЕННЯ</span></div>
+<div style="color:var(--dim);margin:6px 0 12px">Сірий графік із причиною · Ритм 3.0</div>
+<a class="btn" href="#v6331">Що нового</a></div></section>
+<script>
+(function(){
+var cv=document.getElementById("voxc");if(!cv)return;var x=cv.getContext("2d"),RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
+/* 5x7 піксельні цифри, кожен піксель – 2x2 кубики */
+var F={"6":["01110","10000","10000","11110","10001","10001","01110"],"3":["11110","00001","00001","01110","00001","00001","11110"],"1":["00100","01100","00100","00100","00100","00100","01110"],".":["0","0","0","0","0","0","1"]};
+var P=[],col=0;"6.3.3.1".split("").forEach(function(ch){var g=F[ch];g.forEach(function(row,r){row.split("").forEach(function(v,c){if(v==="1")for(var a=0;a<4;a++)P.push({x:col+c+(a%2)*.5,y:r+(a>>1)*.5})})});col+=g[0].length+1});
+var TW=col-1;
+P.forEach(function(p,i){var q=Math.sin(i*91.7)*43758.5,u=q-Math.floor(q);q=Math.sin(i*17.3)*9631.1;var v=q-Math.floor(q);q=Math.sin(i*53.9)*2753.3;var w=q-Math.floor(q);p.sx=(u-.5)*70;p.sy=(v-.5)*44;p.sz=(w-.5)*60;p.d=(p.x/TW)*.45+u*.25});
+var W=0,H=0,mx=0,my=0,t0=0,vis=false,raf=0;
+function size(){var d=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0)}
+function ease(t){return t<0?0:t>1?1:1-Math.pow(1-t,3)}
+function quad(a,b,c,d,f){x.fillStyle=f;x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.lineTo(c[0],c[1]);x.lineTo(d[0],d[1]);x.closePath();x.fill()}
+function draw(t){
+ var T=RM?3:((t-t0)/1000)%11,out=T>9.6?Math.pow((T-9.6)/1.4,2):0;
+ var yaw=RM?-.3:Math.sin(t*.00045)*.42+mx*.35,pit=(RM?.12:.14+Math.sin(t*.0006)*.05)+my*.2,cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pit),sp=Math.sin(pit);
+ var U=Math.min(W*.86/TW,(H-190)/8.5),FOV=60,ox=W/2,oy=(H-150)/2+10;
+ function pr(X,Y,Z){var x1=X*cy+Z*sy,z1=-X*sy+Z*cy,y1=Y*cp-z1*sp,z2=Y*sp+z1*cp,k=FOV/(FOV+z2);return[ox+x1*k*U,oy+y1*k*U,z2]}
+ x.clearRect(0,0,W,H);
+ var list=P.map(function(p){var e=ease((T-.2-p.d*1.6)/1.5)*(1-ease(out)),wave=Math.sin(t*.003-p.x*.45)*.45*e;
+  var X=(p.x-TW/2)*e+p.sx*(1-e),Y=(p.y-3.25)*e+p.sy*(1-e),Z=wave+p.sz*(1-e);return{X:X,Y:Y,Z:Z,e:e,p:p,z:-X*sy+Z*cy}});
+ list.sort(function(a,b){return b.z-a.z});
+ var h=.21;
+ list.forEach(function(o){var X=o.X,Y=o.Y,Z=o.Z,glow=Math.max(0,Math.sin(t*.0022-o.p.x*.35-o.p.y*.2)),g=o.e<.98?[92,110,140]:[46+glow*40|0,200+glow*55|0,135+glow*40|0];
+  var A=pr(X-h,Y-h,Z-h),B=pr(X+h,Y-h,Z-h),C=pr(X+h,Y+h,Z-h),D=pr(X-h,Y+h,Z-h),E=pr(X-h,Y-h,Z+h*3),Fp=pr(X+h,Y-h,Z+h*3),G=pr(X+h,Y+h,Z+h*3),I=pr(X-h,Y+h,Z+h*3);
+  function sh(k){return"rgb("+(g[0]*k|0)+","+(g[1]*k|0)+","+(g[2]*k|0)+")"}
+  if(sy>0)quad(A,E,I,D,sh(.38));else quad(B,Fp,G,C,sh(.38));
+  if(sp>0)quad(A,B,Fp,E,sh(.62));else quad(D,C,G,I,sh(.62));
+  quad(A,B,C,D,sh(1))})}
+function loop(t){if(!vis){raf=0;return}draw(t);raf=requestAnimationFrame(loop)}
+size();t0=performance.now();draw(t0);
+addEventListener("resize",function(){size();draw(performance.now())});
+cv.addEventListener("pointermove",function(e){var r=cv.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5});
+cv.addEventListener("pointerleave",function(){mx=my=0});
+if(!RM&&"IntersectionObserver" in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis&&!raf){t0=performance.now();raf=requestAnimationFrame(loop)}},{threshold:.05}).observe(cv)})();
+</script>
 <section class="bsc" id="bsc" aria-label="Маячок: вступ"><div class="bst"><canvas id="bcv" aria-hidden="true"></canvas>
 <div class="bcap"><div class="bc1 on"><div class="bk">Маячок</div><div class="bh">Тихо стежить<br>за світлом</div></div><div class="bc2"><div class="bk">Уся країна</div><div class="bh">Працюю по всій<br>Україні</div></div><div class="bc3"><div class="bk">Ваше місто</div><div class="bh">Будь-яке місто,<br>будь-яка область</div></div><div class="bc4"><div class="bk">Тривога</div><div class="bh">Скажу одразу,<br>без метушні</div></div><div class="bc5"><div class="bk">Світло є</div><div class="bh">І чесно скажу,<br>коли не впевнений</div></div></div>
 <div class="bhint" id="bhint">Гортайте вниз</div><div class="bbar"><i id="bbar"></i></div></div></section>
@@ -679,6 +720,7 @@ html,body{overflow-x:clip}
 <a class="btn" href="https://github.com/daskr997/Mayachok/releases/latest">Завантажити для Windows</a>
 <a class="btn ghost" href="#what">Що вміє</a>
 <div class="trust">Безкоштовно · Налаштування й адреси лишаються на вашому ПК</div>
+<div class="hreq"><div><b>6.3.3.1 beta</b> · 133 МБ · Windows 10 або 11 (64-біт)</div><div>Мінімум: 2 ядра / 4 потоки, 4 ГБ пам’яті, 1 ГБ місця. <a href="#install">Рекомендовані</a></div><div><a href="https://www.virustotal.com/gui/file/96be6b3e7155d1d74331f8b98f4b81207578c23999f4ad9858aca39a136a41a5" target="_blank" rel="noopener">VirusTotal: 0 з 66 на 26.12</a></div><div class="sha">SHA-256: <code>96be6b3e7155d1d74331f8b98f4b81207578c23999f4ad9858aca39a136a41a5</code></div></div>
 
 <div class="mock">
 <div class="mtop"><b>Сьогодні</b><span class="mchip"><span class="dotw"><i class="ring"></i><i class="d"></i></span><span class="mtxt"><span>Джерела збігаються</span><span>Джерела розходяться</span></span><em>›</em></span><span class="mnext">Завтра →</span></div>
@@ -699,7 +741,7 @@ html,body{overflow-x:clip}
 <style>
 .r63 h2{margin-top:44px}.r63 .lead{color:var(--dim);margin:-6px 0 16px;max-width:780px}
 .r63 .tag{display:inline-block;background:#34d399;color:#06231a;font-weight:800;border-radius:9px;padding:5px 12px;transform:rotate(-1.5deg);margin:0 0 6px}
-.ring63{position:relative;border:1px solid var(--line);border-radius:22px;background:radial-gradient(ellipse at 50% 30%,#10222a 0,#080b13 70%);overflow:hidden}
+.ring63{position:relative}
 .ring63 canvas{display:block;width:100%;height:380px}
 .ring63 .cap{position:absolute;left:0;right:0;top:18px;text-align:center;padding:0 14px;pointer-events:none}
 .ring63 .cap b{display:block;font-size:clamp(24px,5.4vw,40px);font-weight:800;letter-spacing:-.01em;line-height:1.1}
@@ -768,7 +810,7 @@ var S=[["Чекаємо графік","У джерелі порожньо. Що�
 var h=document.getElementById("h63"),s=document.getElementById("s63"),bb=document.getElementById("b63");
 var cur=0,auto=true,since=0,flip=[],i;for(i=0;i<24;i++)flip[i]=0;
 S.forEach(function(v,k){var b=document.createElement("button");b.type="button";b.textContent=v[0];b.onclick=function(){auto=false;set(k)};bb.appendChild(b)});
-function set(k){cur=k;since=performance.now();h.textContent=S[k][0];s.textContent=S[k][1];[].forEach.call(bb.children,function(b,j){b.classList.toggle("on",j===k)});if(RM)draw(since)}
+var was=0;function set(k){was=S[cur][2];cur=k;since=performance.now();h.textContent=S[k][0];h.style.color=S[k][2]?"#4cd08a":"";s.textContent=S[k][1];[].forEach.call(bb.children,function(b,j){b.classList.toggle("on",j===k)});if(RM)draw(since)}
 var W=0,H=0,D=1;
 function size(){D=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*D;cv.height=H*D;x.setTransform(D,0,0,D,0,0)}
 function col(i){if(i===14||i===15)return[255,107,117];if(i===21||i===22)return[242,193,78];return[76,208,138]}
@@ -780,14 +822,21 @@ function draw(t){
  list.sort(function(a,b){return a.z-b.z});
  var base=Math.min(38,rx*.128);
  list.forEach(function(c){var k=.72+.28*(c.z+1)/2,px=cx+Math.cos(c.a)*rx,py=cy+c.z*ry+(RM?0:Math.sin(t*.003+c.i*.5)*3),f=flip[c.i],g=[84,98,124],n=col(c.i),
-  sq=Math.abs(Math.cos(f*Math.PI)),use=f>.5?n:g,w=base*k*Math.max(.12,sq),hh=base*1.55*k,al=.45+.55*(c.z+1)/2;
+  sq=Math.abs(Math.cos(f*Math.PI)),use=f>.5?n:g,w=base*k*Math.max(.12,sq),hh=base*1.55*k;if(mo>0){w+=(Math.min(W*.94,720)/24*.82-w)*mo;hh+=(46-hh)*mo}var al=.45+.55*(c.z+1)/2;
+  var age=(t-since)/1000,io=function(v){v=Math.max(0,Math.min(1,v));return v<.5?4*v*v*v:1-Math.pow(-2*v+2,3)/2},mo=RM?(on?1:0):on?io((age-1.7-c.i*.028)/.75):was?1-io((age-c.i*.018)/.7):0;
+  if(mo>0){var step=Math.min(W*.94,720)/24,bx=cx+(c.i-11.5)*step,by=cy-18,hop=(on&&age>3.1&&age<4.6)?Math.max(0,Math.sin((age-3.1)*7-c.i*.45))*16:0;
+   px+=(bx-px)*mo;py+=(by-hop-py)*mo-Math.sin(mo*Math.PI)*(34+(c.i%5)*9);k+=(1-k)*mo;al+=(1-al)*mo}
   var wave=(!on&&!RM)?Math.max(0,Math.cos(((t*.0011)%1)*Math.PI*2-c.i/24*Math.PI*2))*28:0;
   x.fillStyle="rgba("+Math.min(255,use[0]+wave|0)+","+Math.min(255,use[1]+wave|0)+","+Math.min(255,use[2]+wave|0)+","+al+")";
   if(f>.5){x.shadowColor=x.fillStyle;x.shadowBlur=14}else x.shadowBlur=0;
   var L=px-w/2,T=py-hh/2,r=Math.min(5,w/2);x.beginPath();x.moveTo(L+r,T);x.arcTo(L+w,T,L+w,T+hh,r);x.arcTo(L+w,T+hh,L,T+hh,r);x.arcTo(L,T+hh,L,T,r);x.arcTo(L,T,L+w,T,r);x.closePath();x.fill()});
- x.shadowBlur=0}
+ x.shadowBlur=0;
+ if(on&&!RM){var ag=(t-since)/1000,bw=Math.min(W*.94,720);
+  if(ag>2.9){var fa=Math.min(1,(ag-2.9)*2);x.fillStyle="rgba(141,153,173,"+fa+")";x.font="12px system-ui,sans-serif";x.textAlign="center";[0,6,12,18,24].forEach(function(hr){x.fillText((hr<10?"0":"")+hr,cx-bw/2+bw*hr/24,cy+28)})}
+  if(ag>3&&ag<4.4){var q=(ag-3)/1.4;x.strokeStyle="rgba(76,208,138,"+(.6*(1-q))+")";x.lineWidth=3;x.beginPath();x.ellipse(cx,cy-18,bw*.5*q+30,70*q+14,0,0,6.283);x.stroke();
+   for(var j=0;j<46;j++){var an=j*2.399,d=q*(60+(j*37%160));x.fillStyle="rgba("+(j%7?"76,208,138":"242,193,78")+","+(1-q)+")";var sz=3+j%4;x.fillRect(cx+Math.cos(an)*d*2.1+((j%9)-4)*24,cy-18+Math.sin(an)*d*.7+q*q*40,sz,sz)}}}}
 var vis=false,raf=0;
-function loop(t){if(!vis){raf=0;return}if(auto&&t-since>(S[cur][2]?5200:3200))set((cur+1)%S.length);draw(t);raf=requestAnimationFrame(loop)}
+function loop(t){if(!vis){raf=0;return}if(auto&&t-since>(S[cur][2]?6800:3400))set((cur+1)%S.length);draw(t);raf=requestAnimationFrame(loop)}
 size();set(0);draw(performance.now());addEventListener("resize",function(){size();draw(performance.now())});
 var rooms=document.getElementById("rooms").children,ri=0;
 if(!RM&&"IntersectionObserver" in window){
@@ -951,9 +1000,13 @@ else fr.forEach(function(f){vis[f.dataset.i]=1;f.addEventListener("load",functio
 <p><b>Приватність.</b> Налаштування й адреси лишаються на вашому ПК. Місце визначається лише після вашої кнопки. Звіти й анонімний сигнал можна вимкнути в налаштуваннях, а що саме надсилається, програма показує у вікні «Що бачить розробник».</p>
 </div>
 
-<h2 id="video" class="reveal">Ролик про 6.3.3</h2>
+<h2 id="video" class="reveal">Ролик про 6.3.3.1</h2>
+<div class="reveal" style="max-width:380px;margin:0 auto 10px;border-radius:22px;overflow:hidden;border:1px solid #1d2638;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 60px -30px #3ddc97;background:#070b12"><video controls playsinline preload="none" poster="video/poster_6331.jpg" src="video/mayachok-6331.mp4" style="display:block;width:100%;aspect-ratio:9/16;object-fit:contain"></video></div>
+<p class="reveal" style="text-align:center;color:var(--dim);font-size:14px;margin:0 0 30px">1 хв 14 с, зі звуком. Дані на екрані демонстраційні, частину вікон спрощено для ролика.</p>
+<details class="oldv"><summary>Попередній ролик про 6.3.3</summary>
 <div class="reveal" style="max-width:380px;margin:0 auto 10px;border-radius:22px;overflow:hidden;border:1px solid #1d2638;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 60px -30px #3ddc97;background:#070b12"><video controls playsinline preload="none" poster="video/poster_633.jpg" src="video/mayachok-633.mp4" style="display:block;width:100%;aspect-ratio:9/16;object-fit:contain"></video></div>
 <p class="reveal" style="text-align:center;color:var(--dim);font-size:14px;margin:0 0 30px">1 хв 43 с, зі звуком. Дані на екрані демонстраційні, частину вікон спрощено для ролика.</p>
+</details>
 <h2 id="news" class="reveal">Що нового</h2>
 <p class="reveal" style="color:var(--dim);margin:-6px 0 14px">Гортайте вбік: найважливіше з усіх версій.</p>
 <div class="news reveal"><div class="nc" style="--c:#4cd08a"><div class="nv">6.3.3.1</div><div class="ni"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="23" cy="23" r="14"/><path class="a1" d="M16 23 L21 28 L30 18"/></svg></div><h3>Велике виправлення: сірий графік з причиною й Ритм 3.0</h3><p>Коли графіка немає, екран більше не порожній і не «зелений»: сірі смужки й причина словами. Чип розрізняє «зʼявився» і «змінився». Ритм переїхав на 3.0: чотири кімнати й «Метроном». Чесно: частину перевірено тестами, але ще не на різних компʼютерах.</p></div><div class="nc" style="--c:#4cd08a"><div class="nv">6.3.3</div><div class="ni"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="23" cy="23" r="14"/><path class="a1" d="M16 23 L21 28 L30 18"/></svg></div><h3>Зв’язок з автором, Чуйка 3.0 і перероблений «Ритм»</h3><p>Напишіть авторові прямо з програми: видно, на якому етапі звернення, а відповідь приходить туди ж. Чуйка перевіряє все по вузлах і показує, що саме робить. Видно, коли джерела тривог сперечаються. «Ритм світла» всередині перероблено, вікна стали живішими. Після оновлення програма один раз попросить прийняти угоду користувача: без «Приймаю» вона не працює. Чесно: частину нового перевірено тестами, але ще не наживо.</p></div><div class="nc" style="--c:#4cd08a"><div class="nv">6.3.2.5</div><div class="ni"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="23" cy="23" r="14"/><path class="a1" d="M16 23 L21 28 L30 18"/></svg></div><h3>Графік без черг, менше хибних помилок, режим «Гра» тільки для ігор</h3><p>Деякі міста віддавали черги не там, де їх шукав Маячок, і він писав «у даних оператора немає черг»: тепер бере їх із запасного місця в даних оператора. Чуйка менше лякає даремно: після сну ПК, чужого навантаження й запасної папки звітів вона не вважає збоєм те, що збоєм не є. Повноекранні Telegram, Claude, Office, браузери й інші робочі програми більше не вмикають режим «Гра». Чесно: перевірено тестами; справжні зависання вікна на слабких ПК ще спостерігаємо, остаточну причину не знайдено.</p></div><div class="nc" style="--c:#4cd08a"><div class="nv">6.3.2.4</div><div class="ni"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="23" cy="23" r="14"/><path class="a1" d="M16 23 L21 28 L30 18"/></svg></div><h3>Менше хибних тривог Чуйки й зависань вікна</h3><p>Тривога «пам'ять росте» спрацьовувала просто тому, що програма щойно запустилась: виправлено, а в звіті з'явився рядок «Пам'ять по сеансу». Фонові перевірки більше не створюють новий потік щоразу, а стан повного екрана й значок у треї не чекають оболонку Windows: саме це стояло за зависаннями в іграх у звітах. Після зміни міста Чуйка не каже хибне «жодне джерело не відповідає». Чесно: перевірено тестами, у справжній грі ще спостерігаємо. Швидка перевірка поки читає стан, а не опитує сервери заново.</p></div><div class="nc" style="--c:#4cd08a"><div class="nv">6.3.2.3</div><div class="ni"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="23" cy="23" r="14"/><path class="a1" d="M16 23 L21 28 L30 18"/></svg></div><h3>«Завтра» з блідими зонами й без збоїв на перемиканні</h3><p>Оператор інколи публікує завтра лише бліді зони «Відключення можливе», а Маячок вважав такий день неопублікованим. Тепер він показується. Також після зміни міста більше не зникає на кілька секунд друге джерело й «Завтра», а Чуйка не жовтіє від одиничних зупинок вікна, коли ПК вантажать інші програми. Ми ще в бета-версії: Чуйка ловить не все, і ми її вдосконалюємо.</p></div><div class="nc" style="--c:#4cd08a"><div class="nv">6.3.2.2</div><div class="ni"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="23" cy="23" r="14"/><path class="a1" d="M16 23 L21 28 L30 18"/></svg></div><h3>Менше зависань під грою</h3><p>Коли гра вантажила ПК на 100%, вікно могло зависати на кілька секунд: Маячок надто часто читав список програм у головному потоці. Тепер це рідше й у фоні. Також прибрано хибне «Дзеркало не відповідає» й зайві самоперевірки Чуйки через чуже навантаження. Перевірено тестами, на живих ПК під грою ще спостерігаємо.</p></div><div class="nc" style="--c:#4cd08a"><div class="nv">6.3.2.1</div><div class="ni"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="23" cy="23" r="14"/><path class="a1" d="M16 23 L21 28 L30 18"/></svg></div><h3>Графік більше не відкочується</h3><p>Оператор іноді прибирає точні відключення й лишає лише «Відключення можливе». Раніше Маячок вважав це збоєм і показував старі години, а друге джерело графіка зникало з екрана. Тепер це свіжий графік оператора. Виправлення працює для всіх міст із сайтом оператора.</p></div><div class="nc" style="--c:#4cd08a"><div class="nv">6.3.2</div><div class="ni"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle class="a1" cx="23" cy="23" r="7"/><path d="M23 5v5M23 36v5M5 23h5M36 23h5M10 10l3 3M33 33l3 3M36 10l-3 3M13 33l-3 3"/></svg></div><h3>Розумний автозвіт і миттєві місця</h3><p>Звіт Чуйки як на долоні: світлофор, вердикт, головні проблеми. Місця перемикаються одразу, крапка статусу живе за кольором, а коли вікно сховане, програма не навантажує комп'ютер. «Відключення можливе» для Миколаєва записується навіть при вимкненому ПК. Чуйка записує, що полагодила сама.</p></div><div class="nc" style="--c:#4cd08a"><div class="nv">6.3.1</div><div class="ni"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle class="a1" cx="17" cy="19" r="7"/><path d="M17 6v3M17 29v3M4 19h3M27 19h3M8 10l2 2M26 10l-2 2"/><path d="M22 38a6 6 0 0 1 1-12 9 9 0 0 1 16 3 5 5 0 0 1-1 9z"/></svg></div><h3>Живе небо й нова Чуйка</h3><p>Схід і захід сонця для вашого міста, місяць зі справжньою фазою, зорі, хмари й туман. Нові вікно Чуйки, меню та значки в треї, сповіщення. Маячок попереджає, якщо у Windows вимкнено звук. Виправлено «Тихо на 1 годину»: у 6.3 ця кнопка нічого не глушила.</p></div><div class="nc" style="--c:#5aa2ff"><div class="nv">6.3</div><div class="ni"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="a1" d="M13 27a8 8 0 0 1 1-16 12 12 0 0 1 22 3 7 7 0 0 1-1 13z"/><path d="M16 33l-2 6M25 33l-2 6M34 33l-2 6"/></svg></div><h3>Погода, нові загрози, свято</h3><p>Погода вашого міста у вікні. Тривога по громаді, району чи області та нові види загроз. Повернуто голос «Немає зв'язку з тривогами»: у 6.0–6.2 він мовчав. Новий майстер, питання «О котрій дали світло?», святковий вигляд із 15 грудня по 15 січня.</p></div><div class="nc" style="--c:#4cd08a"><div class="nv">6.2.1.9</div><div class="ni"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="23" cy="23" r="14"/><path class="a1" d="M16 23 L21 28 L30 18"/></svg></div><h3>Звіти знову працюють</h3><p>Виправлено надсилання звітів автору й джерело alerts.in.ua. Звіти, що накопичилися, йдуть одним повідомленням. Списки в налаштуваннях закриваються повторним кліком, ліцензія читається у вікні, а в «Місцях» можна змінити назву й колір адреси.</p></div><div class="nc" style="--c:#4cd08a"><div class="nv">6.2.1.8</div><div class="ni"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M23 41 C14 30 10 24 10 18 A13 13 0 0 1 36 18 C36 24 32 30 23 41Z"/><circle class="a1" cx="23" cy="18" r="4.5"/></svg></div><h3>Більше міст і чесність</h3><p>Вінниця й Кропивницький тепер із графіком. Де графіка немає, Маячок так і каже й працює як сповіщувач тривог, без вигаданого «світло є». Ритм наповнюється сам навіть при вимкненому ПК, місто знаходиться з першого разу.</p></div><div class="nc" style="--c:#4cd08a"><div class="nv">6.2.1.7</div><div class="ni"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M23 5 L38 11 V23 C38 32 31 38 23 41 C15 38 8 32 8 23 V11Z"/><path class="a2" d="M16 23 L21 28 L31 17"/></svg></div><h3>Надійніше після вимкнення світла</h3><p>Файли пульсу й кешу більше не псуються при раптовому вимкненні. Маячок питає, чи ви вимкнули ПК самі, а Ритм показує, чи завантажується графік і хто підтвердив відключення.</p></div><div class="nc" style="--c:#4cd08a"><div class="nv">6.2.1.6</div><div class="ni"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="23" cy="23" r="14"/><path class="a1" d="M16 23 L21 28 L30 18"/></svg></div><h3>Тихіше й чесніше</h3><p>Виділення в Чуйці стало спокійним, без зеленого. Порожні дні Ритму пояснюють себе за справжніми даними, а самоперевірка більше не схожа на помилку.</p></div><div class="nc" style="--c:#ffd23a"><div class="nv">6.2.1.5</div><div class="ni"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 24 H14 L18 14 L24 34 L29 20 L32 24 H40"/></svg></div><h3>Чесніший Ритм світла</h3><p>Графіки збирає окремий збирач кожні 15 хвилин, навіть коли ПК вимкнений. Дні без запуску не порожні, а якщо даних немає, Ритм так і пише. Новий журнал і розширений звіт.</p></div><div class="nc" style="--c:#5aa2ff"><div class="nv">6.2.1.4</div><div class="ni"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M23 8 L26 19 L37 23 L26 27 L23 38 L20 27 L9 23 L20 19 Z"/><path class="a1" d="M36 8 V13 M33.5 10.5 H38.5"/></svg></div><h3>Розумні оновлення</h3><p>Програма сама пояснює, що в оновленні: критичне, виправлення чи нове. «Що нового» показується після будь-якого оновлення.</p></div><div class="nc" style="--c:#4cd08a"><div class="nv">6.2.1.3</div><div class="ni"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 34 H38"/><path class="a1" d="M12 34 V24 M20 34 V16 M28 34 V22 M36 34 V12"/></svg></div><h3>Минуле на шкалі</h3><p>Відключення, що вже минули сьогодні, більше не зникають зі шкали, якщо їх ще тримає сайт оператора.</p></div><div class="nc" style="--c:#5aa2ff"><div class="nv">6.2.1.2</div><div class="ni"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 24 L20 34 L37 13"/><path class="a1" d="M23 5 V9"/></svg></div><h3>Точніший графік</h3><p>Якщо дзеркало відстає, показуємо графік оператора, а розбіжні години підсвічує жовта скобка.</p></div><div class="nc" style="--c:#ff6b75"><div class="nv">6.2.1.1</div><div class="ni"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 33 C8 20 15 10 23 10 C31 10 38 20 38 33 Z"/><path class="a1" d="M23 4 V7"/><circle class="a2" cx="23" cy="38" r="2.4" fill="currentColor"/></svg></div><h3>Чистіша тривога</h3><p>Без розмитого свічення, а знак питання лише коли джерела справді не згодні.</p></div><div class="nc" style="--c:#4cd08a"><div class="nv">6.2.1</div><div class="ni"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="23" cy="23" r="15"/><path class="a1" d="M23 13 V23 L30 27"/><path class="a2" d="M23 4 V8 M23 38 V42"/></svg></div><h3>Вахтер</h3><p>Маячок упав або завис? Помічник сам його підніме. Закрили програму самі, і він не чіпає.</p></div><div class="nc" style="--c:#f2c14e"><div class="nv">6.2.1</div><div class="ni"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="a1" d="M30 12 H16 A9 9 0 0 0 16 30 H20"/><path d="M26 6 L31 12 L25 17"/><circle class="a2" cx="30" cy="36" r="2.6" fill="currentColor"/></svg></div><h3>Автовідкат</h3><p>Після невдалого оновлення програма сама повертає попередню версію. Є кнопка «Перевстановити поверх».</p></div><div class="nc" style="--c:#ff6b75"><div class="nv">6.2.1</div><div class="ni"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle class="a2" cx="23" cy="23" r="4" fill="currentColor"/><circle class="a1" cx="23" cy="23" r="10"/><circle cx="23" cy="23" r="17" opacity=".5"/></svg></div><h3>Масштаб тривоги</h3><p>Вся область, район чи ваша громада. Тривога в області, а у вас тихо? Плашка жовта, звук інший, голос так і скаже.</p></div><div class="nc" style="--c:#5aa2ff"><div class="nv">6.2.1</div><div class="ni"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 36 H40"/><rect class="a1" x="9" y="22" width="5" height="14" rx="1.5"/><rect class="a1" x="19" y="14" width="5" height="22" rx="1.5" style="animation-delay:.3s"/><rect class="a1" x="29" y="8" width="5" height="28" rx="1.5" style="animation-delay:.6s"/></svg></div><h3>Шосте джерело: alerts.in.ua</h3><p>Точніше за інші, бо бачить райони й громади. Його слово важить більше, але одне воно не вирішує.</p></div><div class="nc" style="--c:#f2c14e"><div class="nv">6.2</div><div class="ni"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="9" width="34" height="22" rx="6"/><path d="M14 31 L12 39 L21 31"/><circle class="a2" cx="23" cy="20" r="2.4" fill="currentColor"/></svg></div><h3>Питання про світло</h3><p>Коли графік і життя розходяться, Маячок тихо питає. Відповідь в один клік, працює й у режимі «Стрім». Про резервне живлення можна вибрати кілька варіантів.</p></div><div class="nc" style="--c:#4cd08a"><div class="nv">6.2</div><div class="ni"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 36 H40"/><path class="a1" d="M8 28 L17 20 L25 25 L38 11"/><circle class="a2" cx="38" cy="11" r="2.4" fill="currentColor"/></svg></div><h3>«Збіг із життям»</h3><p>Ритм показує, наскільки графік збігається з вашими відповідями. Поки даних мало, чесно пише «збираю дані».</p></div><div class="nc" style="--c:#5aa2ff"><div class="nv">6.2</div><div class="ni"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M23 6 L38 12 V23 C38 31 31 37 23 40 C15 37 8 31 8 23 V12 Z"/><path class="a1" d="M16 23 L21 28 L30 18"/></svg></div><h3>Самолікування</h3><p>Щогодини перевіряє файли, битий замінює справною копією, копія даних перед оновленням, відкат без інтернету, захист від петлі оновлень.</p></div><div class="nc" style="--c:#b48cff"><div class="nv">6.2</div><div class="ni"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="14" height="14" rx="3"/><rect class="a1" x="25" y="7" width="14" height="14" rx="3"/><rect x="7" y="25" width="14" height="14" rx="3"/><rect class="a2" x="25" y="25" width="14" height="14" rx="3"/></svg></div><h3>«Клітки» для збоїв</h3><p>Питання, статистика, чипи й свята працюють окремо: упав один блок, решта живе, а він сам перезапускається.</p></div><div class="nc" style="--c:#4cd08a"><div class="nv">6.1.15</div><div class="ni"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path class="a1" d="M23 5 L33 20 H27 L36 32 H10 L19 20 H13 Z"/><path d="M23 32 V41"/><circle class="a2" cx="23" cy="5" r="2.2" fill="currentColor"/></svg></div><h3>Святковий настрій</h3><p>Ялинка під кнопкою «Режим» і ніжний сніг. Під час тривоги гасне лише гірлянда, решта лишається.</p></div><div class="nc" style="--c:#5aa2ff"><div class="nv">6.1.13</div><div class="ni"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="6" y="8" width="34" height="9" rx="4.5"/><rect class="a1" x="6" y="23" width="34" height="9" rx="4.5"/><path class="a2" d="M12 39 H34"/></svg></div><h3>Сповіщення по одному</h3><p>Плашки більше не налазять одна на одну. Тривога завжди йде першою, а звук і голос лунають разом із плашкою.</p></div><div class="nc" style="--c:#f2c14e"><div class="nv">6.1.12</div><div class="ni"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 36 H40"/><rect class="a1" x="9" y="22" width="5" height="14" rx="1.5"/><rect class="a1" x="19" y="14" width="5" height="22" rx="1.5" style="animation-delay:.3s"/><rect class="a1" x="29" y="8" width="5" height="28" rx="1.5" style="animation-delay:.6s"/></svg></div><h3>Підсумок під шкалою доби</h3><p>Скільки годин зі світлом, без світла й «можливо». Натисніть пункт, і відповідні клітинки підсвітяться.</p></div><div class="nc" style="--c:#5aa2ff"><div class="nv">6.1.10</div><div class="ni"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path class="a3" d="M23 4 C28 12 31 16 31 20 A8 8 0 0 1 15 20 C15 16 18 12 23 4Z"/><ellipse class="a2" cx="23" cy="38" rx="12" ry="3.5"/></svg></div><h3>Нова анімація води</h3><p>На вкладці «Вода» крапля падає, а від неї розходяться кола.</p></div><div class="nc" style="--c:#4cd08a"><div class="nv">6.1.6</div><div class="ni"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M23 5 L38 11 V23 C38 32 31 38 23 41 C15 38 8 32 8 23 V11Z"/><path class="a2" d="M16 23 L21 28 L31 17"/></svg></div><h3>Вартовий</h3><p>Програма стежить за пульсом своїх функцій і чесно показує, яка з них мовчить.</p></div><div class="nc" style="--c:#f2c14e"><div class="nv">6.1.11</div><div class="ni"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="7" y="12" width="32" height="24" rx="5"/><path class="a2" d="M14 24 H20 L23 18 L27 30 L30 24 H33"/></svg></div><h3>Чуйка пам'ятає, чому закрилась</h3><p>Вихід із меню, перезапуск, оновлення чи вимкнення Windows: причина записується з кодом.</p></div></div>
@@ -1477,13 +1530,15 @@ function draw(p,time){
   var sc=function(lo,la){var q=PJ(lo,la);return[Ax+(q[0]-HOME[0])*scl,Ay+(q[1]-HOME[1])*scl]};
   cx.save();cx.beginPath();cx.rect(0,0,W*rev*1.08,H);cx.clip();
   cx.beginPath();UK.forEach(function(q,i){var t=sc(q[0],q[1]);i?cx.lineTo(t[0],t[1]):cx.moveTo(t[0],t[1])});cx.closePath();
-  cx.fillStyle="rgba(90,162,255,"+(.07*mapA).toFixed(3)+")";cx.fill();
+  var TH=mob?12:20;for(var ex=TH;ex>0;ex-=2){cx.save();cx.translate(0,ex);cx.fillStyle="rgba("+(ex>TH-3?"70,130,220,":"14,28,54,")+(.75*mapA).toFixed(3)+")";cx.beginPath();UK.forEach(function(q,i){var t=sc(q[0],q[1]);i?cx.lineTo(t[0],t[1]):cx.moveTo(t[0],t[1])});cx.closePath();cx.fill();cx.restore()}
+  cx.beginPath();UK.forEach(function(q,i){var t=sc(q[0],q[1]);i?cx.lineTo(t[0],t[1]):cx.moveTo(t[0],t[1])});cx.closePath();cx.fillStyle="rgba(22,44,82,"+(.9*mapA).toFixed(3)+")";cx.fill();
   cx.lineJoin="round";cx.strokeStyle="rgba(90,162,255,"+(.14*mapA).toFixed(3)+")";cx.lineWidth=7;cx.stroke();
   cx.strokeStyle="rgba(150,200,255,"+(.8*mapA).toFixed(3)+")";cx.lineWidth=1.6;cx.stroke();
   var la=mapA*Math.max(0,1-zt*3);
   var kv=sc(30.52,50.45);
   CITIES.forEach(function(ct,ci){if(ct[0]==="Київ")return;var t=sc(ct[1],ct[2]),pl=.5+.5*Math.sin(time/600+ct[1]),mj=ct[3];
    if(mj&&la>.02){cx.strokeStyle="rgba(76,208,138,"+(.1*la).toFixed(3)+")";cx.lineWidth=1;cx.beginPath();cx.moveTo(kv[0],kv[1]);cx.lineTo(t[0],t[1]);cx.stroke();var q=((time/2600)+ci*.37)%1;cx.fillStyle="rgba(190,255,220,"+(.8*la*Math.sin(q*3.1416)).toFixed(3)+")";cx.beginPath();cx.arc(mix(kv[0],t[0],q),mix(kv[1],t[1],q),2,0,6.283);cx.fill()}
+   if(la>.02){var ph=(mj?54:24)*(.75+.25*Math.sin(time/700+ci*1.7))*(mob?.6:1),pg=cx.createLinearGradient(0,t[1]-ph,0,t[1]);pg.addColorStop(0,"rgba(76,208,138,0)");pg.addColorStop(1,"rgba(120,255,185,"+(.85*la).toFixed(3)+")");cx.fillStyle=pg;cx.fillRect(t[0]-(mj?2:1.2),t[1]-ph,mj?4:2.4,ph)}
    cx.fillStyle="rgba(76,208,138,"+((mj?.9:.6)*la).toFixed(3)+")";cx.shadowColor="rgb(76,208,138)";cx.shadowBlur=(mj?10:6)*la;cx.beginPath();cx.arc(t[0],t[1],(mj?2.6:1.9)+pl*(mj?1:.6),0,6.283);cx.fill();cx.shadowBlur=0;
    if(mj||(!mob&&la>.5)){cx.fillStyle="rgba(200,215,240,"+((mj?.75:.5)*la).toFixed(3)+")";cx.font=(mj?"12px":"10.5px")+" system-ui,sans-serif";cx.fillText(ct[0],t[0]+8,t[1]+4)}});
   var hp=sc(30.52,50.45),hr=3.5+((mob?20:26)-3.5)*sm(.3,.5,p),hpl=.5+.5*Math.sin(time/500);
@@ -1761,5 +1816,327 @@ var last=0;(function loop(ms){if(!document.hidden&&ms-last>32){last=ms;draw((ms|
 .msky{position:absolute;left:0;top:0;width:100%;height:100%;z-index:-1;pointer-events:none;border-radius:19px}
 </style>
 <script>(function(){var t=document.getElementById("dtabs"),w=document.getElementById("dwin");if(!t||!w)return;t.addEventListener("click",function(e){if(!e.target.closest("button"))return;[].forEach.call(w.children,function(c){c.style.animation="none";void c.offsetWidth;c.style.animation=""})})})()</script>
+<script>
+/* велике кільце доби на фоні всієї сторінки: крутиться саме, клітинки то сірі, то оживають */
+(function(){
+var cv=document.createElement("canvas");cv.id="bgring";cv.setAttribute("aria-hidden","true");cv.style.cssText="position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:-1";document.body.appendChild(cv);
+var x=cv.getContext("2d"),RM=matchMedia("(prefers-reduced-motion:reduce)").matches,W=0,H=0,last=0;
+function size(){var d=Math.min(1.5,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0)}
+function draw(t){
+ x.clearRect(0,0,W,H);var cx=W/2,cy=H*.58,rx=Math.max(W*.46,330),ry=Math.min(H*.3,rx*.36),a0=t*.00012+scrollY*.0006,c=(t%14000)/14000,list=[],i;
+ for(i=0;i<24;i++){var a=a0+i/24*Math.PI*2;list.push({i:i,a:a,z:Math.sin(a)})}
+ list.sort(function(p,q){return p.z-q.z});
+ list.forEach(function(o){var on=c>.35&&c<.95&&(c-.35)*90>o.i,g=(o.i===14||o.i===15)?"255,107,117":(o.i===21||o.i===22)?"242,193,78":"76,208,138",
+  k=.55+.45*(o.z+1)/2,w=Math.min(56,Math.max(22,rx*.055))*k,h=w*1.6,px=cx+Math.cos(o.a)*rx-w/2,py=cy+o.z*ry-h/2,r=w*.18,al=(on?.24:.19)*(.45+.55*(o.z+1)/2);
+  x.fillStyle="rgba("+(on?g:"120,138,170")+","+al+")";x.beginPath();x.moveTo(px+r,py);x.arcTo(px+w,py,px+w,py+h,r);x.arcTo(px+w,py+h,px,py+h,r);x.arcTo(px,py+h,px,py,r);x.arcTo(px,py,px+w,py,r);x.closePath();x.fill()})}
+function loop(t){if(t-last>33){last=t;if(!document.hidden)draw(t)}requestAnimationFrame(loop)}
+size();addEventListener("resize",function(){size();draw(performance.now())});
+if(RM)draw(0);else requestAnimationFrame(loop)})();
+</script>
+<style>
+.h3d .wd{display:inline-block;white-space:nowrap;perspective:600px}
+.h3d .ch{display:inline-block;opacity:0;transform:translateY(.7em) rotateX(-95deg) translateZ(-40px);transform-origin:50% 100%;transition:opacity .4s,transform .7s cubic-bezier(.2,1.5,.35,1);transition-delay:calc(var(--n)*28ms)}
+.h3d.go .ch{opacity:1;transform:none}
+.card.tilt{transition:transform .12s linear,opacity .5s!important;background-image:radial-gradient(260px circle at var(--gx) var(--gy),rgba(160,190,255,.11),transparent 62%);will-change:transform}
+.lg3{display:inline-grid;place-items:center;position:relative;width:42px;height:42px;perspective:300px;flex:none}
+.lg3 .beam{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 62%,rgba(76,208,138,.9) 82%,transparent 84%,transparent);-webkit-mask:radial-gradient(circle,transparent 17px,#000 18px);mask:radial-gradient(circle,transparent 17px,#000 18px);animation:lgb 3s linear infinite}
+.lg3 img{animation:lgf 7s ease-in-out infinite}
+@keyframes lgb{to{transform:rotate(360deg)}}
+@keyframes lgf{0%,70%{transform:rotateY(0)}85%{transform:rotateY(180deg)}100%{transform:rotateY(360deg)}}
+.decktabs,.dchips3{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 14px}
+.decktabs button,.dchips3 button{font:inherit;font-size:14px;cursor:pointer;color:var(--dim);background:rgba(15,20,32,.7);border:1px solid #222c40;border-radius:999px;padding:7px 16px;transition:.25s}
+.decktabs button.on,.dchips3 button.on{color:var(--text);background:#1a2234;border-color:#3a4763}
+.decktabs em{font-style:normal;color:var(--c);font-weight:700;margin-left:4px}
+.deck{position:relative;perspective:1400px;transform-style:preserve-3d;margin:0 0 22px;overflow:hidden;transition:height .3s}
+.deck>.card{position:absolute;left:50%;top:14px;box-sizing:border-box;margin:0;cursor:pointer;backface-visibility:hidden;background-color:#0d111c;transition:transform .8s cubic-bezier(.2,.85,.25,1),opacity .6s;box-shadow:0 30px 60px -30px #000}
+.deck>.card.front{cursor:default}
+.deck .card li{opacity:1;transform:none}
+.deck .card.front li{animation:lin .5s both;animation-delay:calc(var(--k)*70ms + .25s)}
+@keyframes lin{from{opacity:0;transform:translateX(-14px)}}
+.vicon{display:block;width:100%;height:96px;margin:-4px 0 6px}
+.diff3{margin-bottom:22px}
+.vstage{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:stretch;perspective:1200px}
+.vs{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;border:1px solid #222c40;border-radius:22px;padding:18px 14px 20px;background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--c) 16%,#0c111c),#0a0d15 70%);transition:background .5s;min-width:0}
+.vs small{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.vs.us small{color:#4cd08a}.vs.them{filter:saturate(.75)}
+.vs canvas{width:100%;height:110px;display:block}
+.vs b{font-size:25px;line-height:1.15;color:var(--c);filter:brightness(1.25)}
+.vs span{color:var(--dim);font-size:14.5px}
+.vs.flip{animation:vfl .7s cubic-bezier(.2,.9,.3,1)}
+.vs.us.flip{animation-delay:.12s;animation-fill-mode:backwards}
+@keyframes vfl{from{transform:rotateY(-75deg);opacity:.2}}
+.vsm{align-self:center;font-weight:800;font-size:15px;color:var(--dim);border:1px solid #2a3550;border-radius:50%;width:42px;height:42px;display:grid;place-items:center;background:#0d111c}
+.dwhy{max-width:720px;margin:14px auto 0;text-align:center;color:var(--dim);min-height:3.2em}
+@media(max-width:640px){.vstage{grid-template-columns:1fr}.vsm{justify-self:center}.vs canvas{height:80px}.vs b{font-size:21px}}
+.flow{display:block;width:100%;height:220px;margin:6px 0 12px}
+.sfx{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.85;-webkit-mask:radial-gradient(ellipse 42% 40% at 50% 50%,rgba(0,0,0,.25),#000 100%);mask:radial-gradient(ellipse 42% 40% at 50% 50%,rgba(0,0,0,.25),#000 100%)}
+@media(prefers-reduced-motion:reduce){.h3d .ch{opacity:1;transform:none;transition:none}.lg3 .beam,.lg3 img,.vs.flip,.deck .card.front li{animation:none}.deck>.card{transition:none}}
+.emb2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:16px;margin-bottom:26px}
+.ebox{border:1px solid #222c40;border-radius:22px;padding:18px 16px;text-align:center;background:radial-gradient(120% 100% at 50% 0%,#101727,#0a0d15 70%)}
+.ebox h3{margin:0 0 8px}
+.ecv{display:block;width:100%;height:230px}.mcv{display:block;width:100%;height:215px}
+.ename{display:block;font-size:24px}.esub{display:block;color:var(--dim);font-size:14.5px;min-height:1.6em}
+.ebox .decktabs{margin:12px 0 0;gap:6px}.ebox .decktabs button{padding:5px 12px;font-size:13px}
+.hreq{margin:14px auto 0;max-width:600px;font-size:13.5px;line-height:1.75;color:var(--dim);border:1px solid #222c40;border-radius:16px;padding:10px 16px;background:rgba(10,13,21,.78)}
+.hreq b{color:var(--text)}.hreq a{color:var(--blue)}
+.hreq .sha code{font-size:12px;overflow-wrap:anywhere;user-select:all;color:#b8c4da}
+.qlist{list-style:none;margin:8px auto 0;padding:0;max-width:280px;min-height:130px;text-align:left;font-size:14px}
+.qlist li{color:var(--dim);padding:2px 0 2px 24px;position:relative;transition:color .3s}
+.qlist li:before{content:"";position:absolute;left:4px;top:8px;width:9px;height:9px;border-radius:50%;border:1.5px solid #3a4763;transition:.3s}
+.qlist li.ok{color:var(--text)}.qlist li.ok:before{background:#4cd08a;border-color:#4cd08a;transform:scale(1.15)}
+.isle{border:1px solid #222c40;border-radius:22px;padding:18px 16px;text-align:center;background:rgba(13,17,28,.85);margin-bottom:26px}
+.isle h3{margin:0}.isle p{color:var(--dim);margin:4px 0 14px;font-size:14.5px}
+.cap2{display:inline-flex;align-items:center;gap:14px;max-width:100%;background:#05070b;border:1px solid #222c40;border-radius:999px;padding:6px 8px 6px 20px;box-shadow:0 18px 34px -18px #000}
+.stg{position:relative;display:flex}.stg i{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:rgba(76,208,138,.16);transition:transform .35s cubic-bezier(.2,.9,.3,1),width .35s}
+.stg span{position:relative;padding:7px 13px;font-size:14px;color:var(--dim)}.stg span.was{color:#b8c4da}.stg span.cur{color:#4cd08a;font-weight:700}
+@media(max-width:640px){.cap2{flex-direction:column;gap:6px;border-radius:22px;padding:10px 8px}.stg{flex-wrap:wrap;justify-content:center}.stg span{padding:6px 8px;font-size:13px}}
+.m3{position:relative;perspective:1300px}
+.m3 .mock{transform-style:preserve-3d;will-change:transform;box-shadow:0 40px 70px -30px #000,12px 16px 0 -5px rgba(22,30,48,.9),24px 32px 0 -12px rgba(16,22,36,.65)}
+.misl{display:inline-flex;align-items:center;gap:10px;max-width:92%;margin:26px auto -8px;background:#05070b;border:1px solid #222c40;border-radius:999px;padding:8px 18px;font-size:14px;font-variant-numeric:tabular-nums;position:relative;z-index:2;box-shadow:0 16px 30px -16px #000;text-align:left}
+.m3{text-align:center}.m3 .mock{text-align:left}
+.misl i{width:9px;height:9px;border-radius:50%;background:var(--c);flex:none;animation:p 2.2s infinite}
+.misl.pop{animation:ipop .55s cubic-bezier(.2,1.6,.4,1)}
+@keyframes ipop{from{transform:scale(.82,.9);opacity:.4}}
+.hero .mock .hours b{box-shadow:2px -2px 0 rgba(255,255,255,.18) inset,3px -3px 0 rgba(0,0,0,.5),5px -5px 0 rgba(0,0,0,.25)}
+.emb.live{position:relative}.emb.live>*:not(.memb){visibility:hidden}
+.memb{position:absolute;left:50%;top:50%;width:68px;height:68px;transform:translate(-50%,-50%);pointer-events:none}
+.oldv{max-width:420px;margin:-16px auto 30px;text-align:center}.oldv summary{cursor:pointer;color:var(--dim);margin-bottom:12px}
+</style>
+<script>
+/* 3D-шар: заголовки, нахил карток, лого, колода можливостей, порівняння, потік даних, сцени */
+(function(){
+var RM=matchMedia("(prefers-reduced-motion:reduce)").matches,FINE=matchMedia("(hover:hover) and (pointer:fine)").matches;
+function $(s,r){return(r||document).querySelector(s)}function $$(s,r){return[].slice.call((r||document).querySelectorAll(s))}
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+/* малює тільки коли блок видно */
+function live(node,fn){var on=false,raf=0,last=0;
+ function f(t){raf=0;if(!on||document.hidden)return;if(t-last>30){last=t;fn(t)}raf=requestAnimationFrame(f)}
+ function go(){if(on&&!raf)raf=requestAnimationFrame(f)}
+ if(RM){setTimeout(function(){fn(4200)},200);return}
+ new IntersectionObserver(function(e){on=e[0].isIntersecting;go()},{rootMargin:"80px"}).observe(node);
+ document.addEventListener("visibilitychange",go)}
+function fit(cv){var d=Math.min(2,devicePixelRatio||1),w=cv.clientWidth,h=cv.clientHeight;if(cv._w!==w||cv._h!==h||cv._d!==d){cv._w=w;cv._h=h;cv._d=d;cv.width=w*d;cv.height=h*d}var x=cv.getContext("2d");x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);return{x:x,w:w,h:h}}
+/* кубик в ізометрії з поворотом навколо вертикалі */
+function cube(x,cx,cy,s,a,rgb,al){var top=[],i;for(i=0;i<4;i++){var q=a+i*1.5708;top.push([cx+Math.cos(q)*s,cy+Math.sin(q)*s*.5])}
+ for(i=0;i<4;i++){var p=top[i],n=top[(i+1)%4],m=(p[1]+n[1])/2-cy;if(m<=0)continue;var sh=(p[0]+n[0])/2<cx?.62:.42;
+  x.fillStyle="rgba("+rgb.map(function(v){return Math.round(v*sh)})+","+al+")";x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(n[0],n[1]);x.lineTo(n[0],n[1]+s*1.05);x.lineTo(p[0],p[1]+s*1.05);x.closePath();x.fill()}
+ x.fillStyle="rgba("+rgb+","+al+")";x.beginPath();top.forEach(function(p,i){i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])});x.closePath();x.fill()}
+var G=[76,208,138],R=[255,107,117],B=[90,162,255],Y=[242,193,78],S=[104,118,146];
+
+/* 1. Заголовки складаються з літер у 3D */
+$$("h2.reveal").forEach(function(h){var t=h.textContent,k=0;h.setAttribute("aria-label",t);h.textContent="";h.classList.add("h3d");
+ t.split(" ").forEach(function(w,wi){if(wi)h.appendChild(document.createTextNode(" "));var ws=el("span","wd");ws.setAttribute("aria-hidden","true");
+  w.split("").forEach(function(c){var s=el("span","ch");s.textContent=c;s.style.setProperty("--n",k++);ws.appendChild(s)});h.appendChild(ws)})});
+var hio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("go");hio.unobserve(e.target)}})},{threshold:.4});
+$$(".h3d").forEach(function(h){hio.observe(h)});
+
+/* 2. Нахил карток із відблиском */
+if(FINE&&!RM){var cur=null;
+ var pick=".diff3 .vs, .how>div, #news~div .card, .card, .stepsnum";
+ document.addEventListener("pointermove",function(e){var c=e.target.closest&&e.target.closest(".card");if(c&&(c.closest(".sworld")||c.closest(".deck")||c.clientHeight>620))c=null;
+  if(cur&&cur!==c){cur.style.transform="";cur.classList.remove("tilt");cur=null}
+  if(!c)return;cur=c;var r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height,k=Math.min(9,2600/Math.max(r.width,260));
+  c.classList.add("tilt");c.style.transform="perspective(900px) rotateX("+((.5-py)*k).toFixed(2)+"deg) rotateY("+((px-.5)*k).toFixed(2)+"deg) translateZ(8px)";
+  c.style.setProperty("--gx",(px*100).toFixed(1)+"%");c.style.setProperty("--gy",(py*100).toFixed(1)+"%")},{passive:true})}
+
+/* 3. Лого: монета з променем */
+var br=$("nav .brand img");if(br){var w=el("span","lg3");br.parentNode.insertBefore(w,br);w.appendChild(el("i","beam"));w.appendChild(br)}
+
+/* 4. Усі можливості: колода 3D-карток */
+var feat=$(".feat");if(feat){
+ var cards=$$(".card",feat),names=cards.map(function(c){return $("h3",c).textContent}),cols=[B,R,G,Y];
+ var ICON=[["...##","..##.",".##..","#####","..##.",".##..","##..."],["..#..",".###.",".###.",".###.","#####",".....","..#.."],[".....","....#","...##","#.##.","###..",".#...","....."],["#####","#...#","#.#.#","#.#.#",".#.#.",".###.","..#.."]];
+ var deck=el("div","deck"),tabs=el("div","decktabs"),idx=0,user=false;
+ cards.forEach(function(c,i){c.classList.remove("reveal");c.classList.add("on");var cv=el("canvas","vicon");cv.setAttribute("aria-hidden","true");c.insertBefore(cv,c.firstChild);deck.appendChild(c);
+  var b=el("button",null,names[i]+" <em>"+$$("li",c).length+"</em>");b.type="button";b.style.setProperty("--c","rgb("+cols[i]+")");b.onclick=function(){user=true;show(i)};tabs.appendChild(b);
+  c.addEventListener("click",function(){if(idx!==i){user=true;show(i)}});
+  live(cv,function(t){if(idx!==i&&cv._drawn)return;cv._drawn=1;var f=fit(cv),x=f.x,m=ICON[i],s=7,rot=Math.sin(t/1400)*.55,px=[];
+   m.forEach(function(row,r){for(var q=0;q<row.length;q++)if(row[q]==="#"){var dx=(q-2)*s*1.55,z=dx*Math.sin(rot);px.push([f.w/2+dx*Math.cos(rot),18+r*s*1.5+z*.22,z,q+r])}});
+   for(var z=2;z>=0;z--)px.slice().sort(function(a,b){return a[2]-b[2]}).forEach(function(p){var k=z?.45:1,bob=Math.sin(t/500+p[3]*.6)*1.4;cube(x,p[0]+z*2.2,p[1]+bob-z*1.6,s,.785+rot,cols[i].map(function(v){return Math.round(v*k)}),1)})})});
+ feat.parentNode.insertBefore(tabs,feat);feat.parentNode.insertBefore(deck,feat);feat.remove();
+ function place(){var W=deck.clientWidth,mob=W<700,cw=Math.min(mob?W-36:560,W),mh=0;
+  cards.forEach(function(c){c.style.width=cw+"px";mh=Math.max(mh,c.offsetHeight)});deck.style.height=(mh+40)+"px";
+  cards.forEach(function(c,i){var d=((i-idx)%4+4)%4;if(d===3)d=-1;var ab=Math.abs(d),dx=d===2?0:d*(mob?cw*.16:Math.min(330,(W-cw)/2+90));
+   c.style.height=mh+"px";c.style.zIndex=10-ab*3+(d>0?1:0);c.style.opacity=ab===2?0:ab?(mob?.35:.55):1;
+   c.style.transform="translateX(-50%) translateX("+dx+"px) translateZ("+(-ab*220)+"px) rotateY("+(d===2?180:-d*34)+"deg)";
+   c.classList.toggle("front",!d);c.setAttribute("aria-hidden",d?"true":"false")});
+  $$("button",tabs).forEach(function(b,i){b.classList.toggle("on",i===idx)})}
+ function show(i){idx=(i+4)%4;var c=cards[idx];c.classList.remove("front");void c.offsetWidth;place()}
+ place();addEventListener("resize",place);addEventListener("load",place);
+ var vis=false;new IntersectionObserver(function(e){vis=e[0].isIntersecting},{threshold:.35}).observe(deck);
+ if(!RM)setInterval(function(){if(vis&&!user&&!document.hidden)show(idx+1)},5200)}
+
+/* 5. Чим інший: дві однакові ситуації поруч */
+var diff=$(".diff");if(diff){
+ var texts=$$(".card p",diff).map(function(p){return p.innerHTML});
+ var C=[
+ ["Графік не прийшов",["g","Світло є","Зелена шкала, наче все відомо"],["s","Чекаємо графік","Сіра шкала й причина словами"],0],
+ ["Джерела кажуть різне",["g","Світло є","Показує одне, про інше мовчить"],["y","Джерела розходяться","Видно, що є сумнів"],1],
+ ["Щось зламалося",["x","Завмерло","Помічаєте самі, коли вже пізно"],["g","Перезапускаю блок","Решта працює далі"],2],
+ ["Ви граєте",["r","Вікно поверх гри","Відволікає в найгірший момент"],["g","Тільки голос","Гра не згортається"],3],
+ ["Чи можна вірити на 100%?",["g","✓ Усе точно","Обіцянка, якої ніхто не виконає"],["y","Ні, і кажу чесно","Звіряйтеся з сиренами"],4],
+ ["Що йде розробнику",["x","Невідомо","Треба повірити на слово"],["b","Видно у вікні","Можна вимкнути"],5]];
+ var box=el("div","diff3 reveal on"),chips=el("div","dchips3"),stage=el("div","vstage"),why=el("p","dwhy"),n=0,hand=false;
+ function side(cls,title){return'<div class="vs '+cls+'"><small>'+title+'</small><canvas aria-hidden="true"></canvas><b></b><span></span></div>'}
+ stage.innerHTML=side("them","Проста програма")+'<div class="vsm" aria-hidden="true">VS</div>'+side("us","Маячок");
+ C.forEach(function(c,i){var b=el("button",null,c[0]);b.type="button";b.onclick=function(){hand=true;set(i)};chips.appendChild(b)});
+ box.appendChild(chips);box.appendChild(stage);box.appendChild(why);diff.parentNode.insertBefore(box,diff);diff.remove();
+ var sides=$$(".vs",stage),state=["g","s"],since=0,COL={g:G,y:Y,r:R,s:S,b:B,x:[70,76,92]};
+ function set(i){n=i;since=performance.now();$$("button",chips).forEach(function(b,j){b.classList.toggle("on",j===i)});
+  [C[i][1],C[i][2]].forEach(function(d,k){var s=sides[k];state[k]=d[0];$("b",s).textContent=d[1];$("span",s).textContent=d[2];s.style.setProperty("--c","rgb("+COL[d[0]]+")");s.classList.remove("flip");void s.offsetWidth;s.classList.add("flip")});
+  why.innerHTML=texts[C[i][3]]||""}
+ set(0);
+ sides.forEach(function(s,k){var cv=$("canvas",s);live(cv,function(t){var f=fit(cv),x=f.x,N=12,sz=Math.min(16,f.w/34),gap=(f.w-sz*4)/(N-1),st=state[k],age=(t-since)/1000,i;
+  for(i=0;i<N;i++){var u=Math.min(1,Math.max(0,age*2.2-i*.07)),h=(1-u)*-40,col=COL[st],y=f.h*.52,al=.3+.7*u;
+   if(n===0&&k===1)y+=Math.sin(t/420+i*.55)*4;
+   if(n===1&&k===1&&i>6){col=i%2?Y:G;y+=Math.sin(t/180+i)*3}
+   if(n===2){if(k===1){if(i===5||i===6){var p=(t/2600)%1;col=p<.45?R:G;y+=p<.45?Math.sin(t/60)*3:0}else y+=Math.sin(t/420+i*.55)*5}else col=i===5?R:[70,76,92]}
+   if(n===3&&k===0){col=(Math.floor(t/350)%2)?R:[140,60,70];y-=i>2&&i<9?14:0}
+   if((n===3||n===5)&&k===1)y+=Math.sin(t/380+i*.6)*5;
+   if(n===5&&k===0)col=[52,58,74];
+   cube(x,sz*2+i*gap,y+h,sz,.785+(n===2&&k===0?0:Math.sin(t/900+i*.4)*.25),col,al)}})});
+ var dv=false;new IntersectionObserver(function(e){dv=e[0].isIntersecting},{threshold:.5}).observe(stage);
+ if(!RM)setInterval(function(){if(dv&&!hand&&!document.hidden)set((n+1)%C.length)},4600)}
+
+/* 6. Що бачить розробник: дані летять, особисте відбивається */
+var win=$("#win"),wtg=$("#wtg");if(win&&wtg){
+ var cv=el("canvas","flow");cv.setAttribute("aria-label","Схема: технічні дані звіту доходять до розробника, особисті залишаються на вашому ПК");win.insertBefore(cv,$(".two",win));
+ var OK=["версія","черга","помилка","клас ПК"],NO=["ім’я","адреса","IP","файли"];
+ live(cv,function(t){var f=fit(cv),x=f.x,W=f.w,H=f.h,mob=W<520,L=mob?34:80,Rr=W-L,M=W*.56,on=wtg.getAttribute("aria-pressed")!=="false",i;
+  x.font="600 "+(mob?10:12)+"px system-ui,sans-serif";x.textAlign="center";
+  /* щит */
+  for(i=0;i<7;i++){var y=16+i*(H-52)/6,p=.5+.5*Math.sin(t/300-i);cube(x,M+Math.sin(i*.9+t/900)*4,y,mob?7:10,.785,B,.25+.45*p)}
+  function pc(px,c){cube(x,px,H*.45-14,mob?22:34,.785+Math.sin(t/1600)*.3,c,1)}
+  pc(L,[58,74,110]);pc(Rr,[46,60,92]);
+  x.fillStyle="#cfd9ee";x.fillText("ваш ПК",L,H-8);x.fillText("розробник",Rr,H-8);
+  OK.forEach(function(name,i){var u=(t/5200+i/4)%1;if(!on)return;var px=L+34+(Rr-L-68)*u,py=H*.24+Math.sin(u*3.14159)*-10+(i%2)*14,a=Math.min(1,u*6,(1-u)*6);
+   cube(x,px,py,mob?8:11,.785+u*5,G,a);x.fillStyle="rgba(190,245,215,"+a+")";x.fillText(name,px,py-(mob?11:15))});
+  NO.forEach(function(name,i){var u=(t/4200+i/4+.13)%1,hit=M-(mob?16:24),a=Math.min(1,u*6,(1-u)*4),px,py;
+   if(u<.55){px=L+34+(hit-L-34)*(u/.55);py=H*.62+(i%2)*14}else{var v=(u-.55)/.45;px=hit-v*(hit-L)*.5;py=H*.62+(i%2)*14+v*v*H*.22}
+   cube(x,px,py,mob?8:11,.785+u*4,R,a);x.fillStyle="rgba(255,190,195,"+a+")";x.fillText(name,px,py-(mob?11:15));
+   if(u>.55&&u<.68){var k=(u-.55)/.13;x.strokeStyle="rgba(255,107,117,"+(1-k)+")";x.lineWidth=2;x.beginPath();x.arc(M-10,H*.62+(i%2)*14,6+k*22,0,6.283);x.stroke()}});
+  if(!on){x.fillStyle="#f2c14e";x.fillText("звіти про збої вимкнено",(L+M)/2,H*.24)}})}
+
+/* 7. Подорож усередину: свій 3D-фон у кожної сцени */
+var stg=$("#sstage"),wr=$("#sworld");if(stg&&wr){
+ var sc=el("canvas","sfx");sc.setAttribute("aria-hidden","true");stg.insertBefore(sc,wr);
+ live(sc,function(t){var f=fit(sc),x=f.x,W=f.w,H=f.h,m=(wr.className.match(/f-(\w+)/)||[])[1]||"",mob=W<700,i,j,T=t/1000;
+  if(m==="hours"){var N=mob?12:24,gp=W/N;for(i=0;i<N;i++){var hh=2+Math.round(2.4+2.4*Math.sin(T*1.3+i*.45)),c=(i%11===6||i%11===7)?R:(i%11===8?Y:G);for(j=0;j<hh;j++)cube(x,gp*(i+.5),H-20-j*gp*.42,gp*.34,.785,c,.32+.09*j)}}
+  else if(m==="plate"){var cx=W/2,cy=H*.5,rx=W*(mob?.44:.4),ry=H*.38;for(i=0;i<7;i++){var a=T*.28+i/7*6.283,px=cx+Math.cos(a)*rx,py=cy+Math.sin(a)*ry,z=(Math.sin(a)+1)/2,c2=((T*.5)%6>3&&i<5)?R:G;
+     x.strokeStyle="rgba("+c2+",.4)";x.lineWidth=1.5;x.beginPath();x.moveTo(px,py);x.lineTo(cx,cy);x.stroke();
+     for(j=0;j<3;j++){var u=(T*.45+j/3+i*.14)%1;cube(x,px+(cx-px)*u,py+(cy-py)*u,4,.785+u*6,c2,(1-u)*.9)}
+     cube(x,px,py,(mob?13:22)*(.7+z*.5),.785+T*.8+i,c2,.45+.4*z)}}
+  else if(m==="chk"){var cx3=W/2,cy3=H*.52;for(i=0;i<5;i++){var p=(T*.22+i/5)%1;x.strokeStyle="rgba("+B+","+(.6*(1-p))+")";x.lineWidth=2;x.beginPath();x.ellipse(cx3,cy3,p*W*.6,p*H*.55,0,0,6.283);x.stroke()}
+     var an=T*1.1;x.strokeStyle="rgba("+G+",.5)";x.lineWidth=2;x.beginPath();x.moveTo(cx3,cy3);x.lineTo(cx3+Math.cos(an)*W*.6,cy3+Math.sin(an)*H*.55);x.stroke();
+     for(i=0;i<14;i++){var a4=i*2.4,d=.55+.4*((i*7%10)/10),lag=((an-a4)%6.283+6.283)%6.283;cube(x,cx3+Math.cos(a4)*W*.5*d,cy3+Math.sin(a4)*H*.46*d,(mob?6:10),.785+T,G,Math.max(.08,1-lag/4))}}
+  else if(m==="rhy"){var cnt=mob?22:44;for(i=0;i<cnt;i++){var q=(i/cnt+T*.09)%1,beat=Math.exp(-Math.pow((q*4%1)-.5,2)*90);cube(x,q*W,H*.8-beat*H*.16*Math.sin((q*4%1)*40),mob?6:9,.785+T,beat>.25?G:B,.2+.6*beat)}
+     for(i=0;i<cnt;i++){var q2=(i/cnt+T*.06)%1;cube(x,q2*W,H*.14+Math.sin(q2*14+T)*16,mob?4:6,.785,B,.22)}}
+  else{for(i=0;i<26;i++){var sx=(i*137.5%100)/100*W,sy=H-((T*18*(1+i%3)+i*71)%(H+60));cube(x,sx,sy,5+i%4*2,.785+T*.6+i,i%5?G:B,.16)}}})}
+})();
+/* 8. Значок Чуйки (як у програмі 6.3.3) і Метроном Ритму */
+(function(){
+var at=document.getElementById("steps");if(!at)return;
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+var RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function live(node,fn){var on=false,raf=0,last=0;function f(t){raf=0;if(!on||document.hidden)return;if(t-last>30){last=t;fn(t)}raf=requestAnimationFrame(f)}function go(){if(on&&!raf)raf=requestAnimationFrame(f)}
+ if(RM){setTimeout(function(){fn(4200)},200);return}new IntersectionObserver(function(e){on=e[0].isIntersecting;go()},{rootMargin:"80px"}).observe(node);document.addEventListener("visibilitychange",go)}
+function fit(cv){var d=Math.min(2,devicePixelRatio||1),w=cv.clientWidth,h=cv.clientHeight;if(cv._w!==w||cv._h!==h){cv._w=w;cv._h=h;cv.width=w*d;cv.height=h*d}var x=cv.getContext("2d");x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);return{x:x,w:w,h:h}}
+var box=el("div","emb2 reveal on");
+box.innerHTML='<div class="ebox"><h3>Значок Чуйки</h3><canvas class="ecv" role="img" aria-label="Живий значок Чуйки: кільце з блискавкою показує стан перевірки"></canvas><b class="ename"></b><span class="esub"></span><ul class="qlist" aria-hidden="true"></ul><div class="decktabs"></div></div>'
+ +'<div class="ebox"><h3>Метроном Ритму</h3><canvas class="mcv" role="img" aria-label="Ланцюжок Ритму: Писар, Лічильник, Вітрина; Свідок приносить те, що було насправді"></canvas><span class="esub msub"></span></div>';
+at.parentNode.insertBefore(el("h2","reveal on","Живі значки з програми"),at);at.parentNode.insertBefore(box,at);
+var GR="#4cd08a",YE="#f2c14e",RE="#ff6b75",BL="#5aa2ff",GY="#8d99ad";
+var ST=[["quick","Швидка перевірка","Одна орбіта: кроки йдуть один за одним",GR,5200],["full","Повна перевірка","Три орбіти: опитує все",GR,6400],["link","Перевіряю зв’язок","Синя комета шукає інтернет, потім замикає кільце",BL,4600],["restart","Перезапуск","Комета відмотується назад і стартує знову",YE,5200],["send","Надсилаю звіт","Крапка летить із кільця – звіт пішов",GR,3800],["green","Усе гаразд","Джерела й функції відповідають",GR,3200],["yellow","Є сумнів","Щось розходиться – видно одразу",YE,3600],["red","Потрібна увага","Кільце розпадається на три частини",RE,3600],["grey","Мало даних","Шматки ще не склалися в кільце",GY,4800]];
+var QL={quick:["Джерела тривог","Графік світла","Запис даних"],full:["Джерела тривог","Графік світла","Друге джерело графіка","Запис даних","Запис статистики"]};
+var cv=box.querySelector(".ecv"),name=box.querySelector(".ename"),sub=box.querySelector(".ecv~.esub"),tabs=box.querySelector(".ebox .decktabs"),ql=box.querySelector(".qlist"),cur=0,since=0,hand=false;
+function set(i){cur=i;since=performance.now();name.textContent=ST[i][1];name.style.color=ST[i][3];sub.textContent=ST[i][2];[].forEach.call(tabs.children,function(b,j){b.classList.toggle("on",i===j)});
+ var l=QL[ST[i][0]]||[];ql.innerHTML=l.map(function(n){return"<li>"+n+"</li>"}).join("");
+ [].forEach.call(ql.children,function(li,j){setTimeout(function(){li.classList.add("ok")},RM?0:(j+1)*(ST[i][4]-1400)/l.length)})}
+ST.forEach(function(s,i){var b=el("button",null,s[1]);b.type="button";b.onclick=function(){hand=true;set(i)};tabs.appendChild(b)});set(0);
+var TAU=Math.PI*2,RR=22.4,GRN="#4cd08a";
+live(cv,function(t){if(!hand&&!RM&&t-since>ST[cur][4])set((cur+1)%ST.length);
+ var f=fit(cv),x=f.x,s=ST[cur][0],c=ST[cur][3],T=t/1000,age=(t-since)/1000,u=Math.min(f.w,f.h)/112;
+ x.save();x.translate(f.w/2,f.h/2);x.scale(u,u);x.lineCap="butt";
+ function arc(r,a,b,col,al,w){x.globalAlpha=al;x.strokeStyle=col;x.lineWidth=w;x.beginPath();x.arc(0,0,r,a,b);x.stroke()}
+ function dot(px,py,r,col,al){x.globalAlpha=al;x.fillStyle=col;x.beginPath();x.arc(px,py,r,0,TAU);x.fill()}
+ function wave(per,sh,col,al){var p=((T+sh)%per)/per;arc(RR*(1+p*.9),0,TAU,col,al*(1-p),2)}
+ var br=.5+.5*Math.sin(T*(s==="red"?5:s==="yellow"?3.6:2.4));
+ dot(0,0,27+3*br,c,.07+.05*br);dot(0,0,RR,"#0a0d14",1);arc(RR,0,TAU,"#1b2230",1,3.4);
+ var fin=Math.max(0,1-age/.7),g=1-fin*fin;
+ function comet(head,len,col,al){for(var i=0;i<16;i++){var q=i/16;arc(RR,head-len*(q+1.15/16),head-len*q,col,al*Math.pow(1-q,1.4),3.4*(1-.45*q))}
+  if(len<TAU*.97){var hx=RR*Math.cos(head),hy=RR*Math.sin(head);dot(hx,hy,4.6,col,al*.25);dot(hx,hy,2.9,col,al)}}
+ function io(v){return v<.5?4*v*v*v:1-Math.pow(-2*v+2,3)/2}
+ function cl(v){return Math.max(0,Math.min(1,v))}
+ var spin=-Math.PI/2+T*TAU/1.1,left=ST[cur][4]/1000-age;
+ if(s==="quick"||s==="full"||s==="link"){var done=left<1.3;
+  if(!done){wave(1.8,0,c,.55);wave(1.8,.9,c,.55);comet(spin,TAU*.3,c,1)}
+  else{var k=cl((1.3-left)/.8);if(k<1)comet(spin+io(k)*TAU,TAU*(.3+.7*io(k)),GRN,1);else{arc(RR,0,TAU,GRN,1,3.4+2.2*Math.sin(cl((.5-left)/.5)*Math.PI));wave(2.8,0,GRN,.3);c=GRN}}
+  var m=done?io(cl((1.3-left)/.7)):0;
+  if(s!=="link"&&m<1)(s==="quick"?[-25]:[0,60,120]).forEach(function(deg,o){var col=o===1?"#5aa2ff":c;if(s!=="quick")deg=deg*(1-m)+90*m;x.save();x.rotate(deg*Math.PI/180);x.globalAlpha=.24+.5*m;x.strokeStyle=col;x.lineWidth=1;x.beginPath();x.ellipse(0,0,52-30*m,18+4*m,0,0,TAU);x.stroke();
+    for(var j=0;j<5;j++){var e=(T/1.6+o*.33-j*.022)*TAU;dot((52-30*m)*Math.cos(e),(18+4*m)*Math.sin(e),3-j*.5,col,(1-j*.2)*(1-m))}x.restore()})}
+ else if(s==="restart"){var Tr=(age%3.4);if(Tr<1.4){var uu=io(Tr/1.4);comet(-Math.PI/2+TAU*(1-uu),TAU*.5*(1-uu)+.15,c,1)}else{var q2=cl((Tr-1.4)/2);comet(-Math.PI/2+q2*q2*3*TAU,.15+(TAU-.15)*io(cl((q2-.35)/.65)),c,1)}}
+ else if(s==="send"){arc(RR,0,TAU,c,1,3.4);var sp=(T/2.2)%1;if(sp>.15&&sp<.7)dot(0,-23-30*(sp-.15)/.55,4,c,1-cl((sp-.5)/.2))}
+ else if(s==="grey"){var z=(T%4.6),step=TAU/12;for(var k=0;k<12;k++){var on=Math.max(0,Math.min(1,(z-k*.22)/.35))*(1-Math.max(0,Math.min(1,(z-3.5)/.6))),ln=step*(.22+.8*on),mid=k*step+T*.35-Math.PI/2;arc(RR,mid-ln/2,mid+ln/2,c,.45+.55*on,3.4)}}
+ else if(s==="red"){for(var m=0;m<3;m++){var a0=-Math.PI/2+m*TAU/3+.06;arc(RR,a0,a0+TAU*.29*g,c,1,3.4)}wave(1.1,0,c,.55);wave(1.1,.3,c,.55)}
+ else if(s==="yellow"){arc(RR,-Math.PI/2,-Math.PI/2+TAU*.9*g,c,1,3.4);wave(1.9,0,c,.55);wave(1.9,.3,c,.55)}
+ else{arc(RR,-Math.PI/2,-Math.PI/2+TAU*g,c,1,3.4+(age<.6?2.2*Math.sin(age/.6*Math.PI):0));wave(2.8,0,c,.3)}
+ var bs=(s==="quick"||s==="full"||s==="link")?1+.09*Math.sin(T*5.7):1+.05*Math.sin(T*2.6);x.globalAlpha=1;x.fillStyle=c;x.scale(bs,bs);x.beginPath();[[2.1,-12.8],[-6.8,1.7],[-.6,1.7],[-2.6,12.8],[7.2,-2.1],[.9,-2.1]].forEach(function(p,i){i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])});x.closePath();x.fill();x.restore()});
+var mc=box.querySelector(".mcv"),ms=box.querySelector(".msub");
+var SAY=["Писар записує графік","Лічильник рахує підсумок","Вітрина показує вікно «Ритм»","Свідок приносить те, що було насправді"],said=-1;
+live(mc,function(t){var f=fit(mc),x=f.x,W=f.w,p=(t/1400)%4,ph=Math.floor(p),q=p-ph,y=62,xs=[W*.17,W*.5,W*.83],wy=170,i;
+ if(ph!==said){said=ph;ms.textContent=SAY[ph]}
+ var io=q<.5?4*q*q*q:1-Math.pow(-2*q+2,3)/2,hot=ph===0?0:ph===1?1:ph===2?2:-1;
+ x.strokeStyle="#222c40";x.lineWidth=2;x.beginPath();x.moveTo(xs[0]+28,y);x.lineTo(xs[1]-28,y);x.moveTo(xs[1]+28,y);x.lineTo(xs[2]-28,y);x.moveTo(xs[1],y+58);x.lineTo(xs[1],wy-20);x.stroke();
+ function ball(px,py){x.fillStyle="rgba(76,208,138,.22)";x.beginPath();x.arc(px,py,11,0,TAU);x.fill();x.fillStyle="#4cd08a";x.beginPath();x.arc(px,py,5,0,TAU);x.fill()}
+ ["Писар","Лічильник","Вітрина"].forEach(function(n,i){var on=hot===i,r=21+(on?3*Math.sin(q*Math.PI):0);
+  if(on){x.strokeStyle="rgba(76,208,138,"+(1-q)+")";x.lineWidth=2;x.beginPath();x.arc(xs[i],y,21+q*26,0,TAU);x.stroke()}
+  x.fillStyle="#141b2a";x.beginPath();x.ellipse(xs[i]+3,y+5,r,r,0,0,TAU);x.fill();x.fillStyle="#0d111c";x.strokeStyle="#4cd08a";x.lineWidth=2.5;x.beginPath();x.arc(xs[i],y,r,0,TAU);x.fill();x.stroke();
+  x.fillStyle="#eef2fa";x.textAlign="center";x.textBaseline="middle";x.font="700 14px system-ui,sans-serif";x.fillText(i+1,xs[i],y);x.fillText(n,xs[i],y+40)});
+ if(ph===0)ball(xs[0]+28+(xs[1]-xs[0]-56)*io,y);if(ph===1)ball(xs[1]+28+(xs[2]-xs[1]-56)*io,y);if(ph===3)ball(xs[1],wy-20-(wy-20-y-58)*io);
+ x.fillStyle="#0d111c";x.strokeStyle=ph===3?"#8d99ad":"#222c40";x.lineWidth=1.5;x.beginPath();x.roundRect?x.roundRect(xs[1]-62,wy-20,124,38,19):x.rect(xs[1]-62,wy-20,124,38);x.fill();x.stroke();
+ x.fillStyle="#eef2fa";x.fillText("Свідок",xs[1],wy)})
+
+/* острівець: стадії звернення */
+var isle=el("div","isle reveal on");
+var K=[["Помилка",["Отримано","Перевіряю","Виправляю","Виправлено"]],["Питання",["Отримано","Читаю","Відповідь"]],["Ідея",["Отримано","Обдумую","У планах"]]];
+isle.innerHTML='<h3>Динамічна смужка звернення</h3><p>Написали автору з програми – і бачите, на якому кроці ваше звернення. Це макет.</p><div class="cap2"><b></b><div class="stg"><i></i></div></div>';
+box.parentNode.insertBefore(isle,box.nextSibling);
+var cb=isle.querySelector(".cap2>b"),stg=isle.querySelector(".stg"),hl=stg.firstChild,k=0,n=0,seen=false;
+function paint(){var row=K[k];cb.textContent=row[0];while(stg.children.length>1)stg.removeChild(stg.lastChild);row[1].forEach(function(t,i){var e=el("span",i===n?"cur":i<n?"was":"",t);stg.appendChild(e)});
+ requestAnimationFrame(function(){var c=stg.children[n+1];hl.style.width=c.offsetWidth+"px";hl.style.height=c.offsetHeight+"px";hl.style.transform="translate("+c.offsetLeft+"px,"+c.offsetTop+"px)"})}
+paint();addEventListener("resize",paint);new IntersectionObserver(function(e){seen=e[0].isIntersecting;if(seen)paint()}).observe(isle);
+if(!RM)setInterval(function(){if(!seen||document.hidden)return;n++;if(n>=K[k][1].length){n=0;k=(k+1)%K.length}paint()},1600)
+})();
+
+/* 9. Головний екранчик під кнопкою: об'єм, смужка зверху, жива комета Чуйки */
+(function(){
+var m=document.querySelector(".hero .mock");if(!m)return;var RM=matchMedia("(prefers-reduced-motion:reduce)").matches,FINE=matchMedia("(hover:hover) and (pointer:fine)").matches;
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+var stage=el("div","m3"),isl=el("div","misl",'<i></i><span></span>');m.parentNode.insertBefore(stage,m);stage.appendChild(isl);stage.appendChild(m);
+var mtxt=m.querySelector(".mtxt"),chk=m.querySelector(".chk"),emb=chk&&chk.querySelector(".emb"),plate=m.querySelector(".plate"),txt=isl.lastChild,n=0,sec=13320;
+function clock(){return Math.floor(sec/3600)+":"+("0"+Math.floor(sec/60)%60).slice(-2)+":"+("0"+sec%60).slice(-2)}
+var LINES=[function(){return["#4cd08a","Світло є · до відключення "+clock()]},function(){return["#5aa2ff","Чуйка питає джерела по черзі"]},function(){return["#4cd08a","Два джерела графіка збігаються"]},function(){return["#f2c14e","Звіт автору: отримано → перевіряю"]},function(){return["#ff6b75","Повітряна тривога · голос і звук"]}],shown=-1;
+function paint(){var i=Math.floor(n/4)%LINES.length,l=LINES[i]();isl.style.setProperty("--c",l[0]);txt.textContent=l[1];if(i!==shown){shown=i;isl.classList.remove("pop");void isl.offsetWidth;isl.classList.add("pop")}}
+paint();if(!RM)setInterval(function(){if(document.hidden)return;n++;sec=sec>60?sec-1:13320;paint()},1000);
+/* нахил */
+if(!RM){var tx=0,ty=0,cx=0,cy=0,on=false,raf=0;
+ function f(t){raf=0;if(!on||document.hidden)return;var ix=FINE?tx:Math.sin(t/2300)*.35,iy=FINE?ty:Math.cos(t/2900)*.25;cx+=(ix-cx)*.08;cy+=(iy-cy)*.08;
+  m.style.transform="rotateX("+(3-cy*7).toFixed(2)+"deg) rotateY("+(cx*9).toFixed(2)+"deg) translateY("+(Math.sin(t/1500)*3).toFixed(1)+"px)";raf=requestAnimationFrame(f)}
+ new IntersectionObserver(function(e){on=e[0].isIntersecting;if(on&&!raf)raf=requestAnimationFrame(f)}).observe(stage);
+ if(FINE)addEventListener("pointermove",function(e){var r=stage.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;tx=Math.max(-1,Math.min(1,(e.clientX-r.left-r.width/2)/(innerWidth/2)));ty=Math.max(-1,Math.min(1,(e.clientY-r.top-r.height/2)/(innerHeight/2)))},{passive:true})}
+/* комета замість нерухомого значка */
+if(emb){var cv=el("canvas","memb");cv.setAttribute("aria-hidden","true");emb.appendChild(cv);emb.classList.add("live");
+ var S=34,d=Math.min(2,devicePixelRatio||1);cv.width=cv.height=S*2*d;var x=cv.getContext("2d"),TAU=Math.PI*2,vis=false,r2=0,last=0;
+ function draw(t){var c=getComputedStyle(emb).color,busy=/перевір/i.test(chk.textContent),T=t/1000,R=11.5;x.setTransform(d,0,0,d,S*d,S*d);x.clearRect(-S,-S,S*2,S*2);x.strokeStyle=c;x.fillStyle=c;
+  function arc(r,a,b,al,w){x.globalAlpha=al;x.lineWidth=w;x.beginPath();x.arc(0,0,r,a,b);x.stroke()}
+  arc(R,0,TAU,.18,2.4);var p=(T%(busy?1.6:2.8))/(busy?1.6:2.8);arc(R*(1+p*.9),0,TAU,(busy?.6:.35)*(1-p),1.4);
+  if(busy){var h=-Math.PI/2+T*TAU/1.1;for(var i=0;i<14;i++){var q=i/14;arc(R,h-TAU*.32*(q+.08),h-TAU*.32*q,Math.pow(1-q,1.4),2.6*(1-.4*q))}x.globalAlpha=1;x.beginPath();x.arc(R*Math.cos(h),R*Math.sin(h),2.1,0,TAU);x.fill();
+    x.globalAlpha=.3;x.lineWidth=.8;x.save();x.rotate(-.44);x.beginPath();x.ellipse(0,0,25,9,0,0,TAU);x.stroke();for(var k=0;k<4;k++){var e=(T/1.6-k*.022)*TAU;x.globalAlpha=1-k*.22;x.beginPath();x.arc(25*Math.cos(e),9*Math.sin(e),1.8-k*.3,0,TAU);x.fill()}x.restore()}
+  else arc(R,0,TAU,1,2.4);
+  x.globalAlpha=1;x.save();x.scale(.52,.52);x.beginPath();[[2.1,-12.8],[-6.8,1.7],[-.6,1.7],[-2.6,12.8],[7.2,-2.1],[.9,-2.1]].forEach(function(v,i){i?x.lineTo(v[0],v[1]):x.moveTo(v[0],v[1])});x.closePath();x.fill();x.restore()}
+ function loop(t){r2=0;if(!vis||document.hidden)return;if(t-last>33){last=t;draw(t)}r2=requestAnimationFrame(loop)}
+ if(RM)draw(900);else new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis&&!r2)r2=requestAnimationFrame(loop)}).observe(m)}
+})();
+</script>
 </body>
 </html>
