@@ -817,20 +817,37 @@ function col(i){if(i===14||i===15)return[255,107,117];if(i===21||i===22)return[2
 function draw(t){
  var p=RM?1:Math.min(1,(t-since)/1600),on=S[cur][2],a0=RM?0:t*.00028;
  x.clearRect(0,0,W,H);
- var cx=W/2,cy=H*.66,rx=Math.min(W*.43,340),ry=rx*.34,list=[];
+ var cx=W/2,cy=H*.62,rx=Math.min(W*.43,340),ry=Math.min(rx*.34,H*.22),list=[];
  for(var i=0;i<24;i++){var target=on&&(RM||p*30>i)?1:0;flip[i]+=RM?(target-flip[i]):(target-flip[i])*.12;var a=a0+i/24*Math.PI*2;list.push({i:i,a:a,z:Math.sin(a)})}
  list.sort(function(a,b){return a.z-b.z});
  var base=Math.min(38,rx*.128);
  list.forEach(function(c){var k=.72+.28*(c.z+1)/2,px=cx+Math.cos(c.a)*rx,py=cy+c.z*ry+(RM?0:Math.sin(t*.003+c.i*.5)*3),f=flip[c.i],g=[84,98,124],n=col(c.i),
-  sq=Math.abs(Math.cos(f*Math.PI)),use=f>.5?n:g,w=base*k*Math.max(.12,sq),hh=base*1.55*k;if(mo>0){w+=(Math.min(W*.94,720)/24*.82-w)*mo;hh+=(46-hh)*mo}var al=.45+.55*(c.z+1)/2;
+  sq=Math.abs(Math.cos(f*Math.PI)),use=f>.5?n:g,w=base*k*Math.max(.12,sq),hh=base*1.55*k;var al=.45+.55*(c.z+1)/2;
   var age=(t-since)/1000,io=function(v){v=Math.max(0,Math.min(1,v));return v<.5?4*v*v*v:1-Math.pow(-2*v+2,3)/2},mo=RM?(on?1:0):on?io((age-1.7-c.i*.028)/.75):was?1-io((age-c.i*.018)/.7):0;
-  if(mo>0){var step=Math.min(W*.94,720)/24,bx=cx+(c.i-11.5)*step,by=cy-18,hop=(on&&age>3.1&&age<4.6)?Math.max(0,Math.sin((age-3.1)*7-c.i*.45))*16:0;
+  if(mo>0){w+=(Math.min(W*.94,720)/24*.68-w)*mo;hh+=(46-hh)*mo;var step=Math.min(W*.94,720)/24,bx=cx+(c.i-11.5)*step,by=cy-18,hop=(on&&age>3.1&&age<4.6)?Math.max(0,Math.sin((age-3.1)*7-c.i*.45))*16:0;
    px+=(bx-px)*mo;py+=(by-hop-py)*mo-Math.sin(mo*Math.PI)*(34+(c.i%5)*9);k+=(1-k)*mo;al+=(1-al)*mo}
-  var wave=(!on&&!RM)?Math.max(0,Math.cos(((t*.0011)%1)*Math.PI*2-c.i/24*Math.PI*2))*28:0;
+  if(!on&&!RM&&mo<.02){var T3=t/1000,ph;
+   if(cur===0){ph=((T3*9-c.i)%24+24)%24;if(ph<8){g=[84+(1-ph/8)*90,98+(1-ph/8)*120,124+(1-ph/8)*120];py-=(1-ph/8)*14}}
+   else if(cur===1){ph=(T3*.55+c.i*7/24)%1;if(ph<.5){var q=Math.sin(ph*2*Math.PI);py+=q*q*34;al*=1-q*.88}}
+   else if(cur===2){ph=((T3*.35-c.i/24)%1+1)%1;g=[84+38*(1-ph),98-6*(1-ph),124-46*(1-ph)];py+=ph*ph*18;al*=1-ph*.55}
+   else if(cur===3){ph=(Math.floor(T3*2.2)*5)%24;if(c.i===ph||c.i===(ph+12)%24){var h2=Math.sin((T3*2.2%1)*Math.PI);py-=h2*40;g=[242,193,78]}}
+   else if(cur===4){px+=Math.sin(T3*13+c.i*2.3)*2.6;al*=.55+.45*Math.abs(Math.sin(T3*1.7+c.i))}}
+  var wave=(!on&&!RM&&cur>0)?Math.max(0,Math.cos(((t*.0011)%1)*Math.PI*2-c.i/24*Math.PI*2))*28:0;
   x.fillStyle="rgba("+Math.min(255,use[0]+wave|0)+","+Math.min(255,use[1]+wave|0)+","+Math.min(255,use[2]+wave|0)+","+al+")";
-  if(f>.5){x.shadowColor=x.fillStyle;x.shadowBlur=14}else x.shadowBlur=0;
+  if(f>.5){x.shadowColor=x.fillStyle;x.shadowBlur=14*(1-mo)}else x.shadowBlur=0;
   var L=px-w/2,T=py-hh/2,r=Math.min(5,w/2);x.beginPath();x.moveTo(L+r,T);x.arcTo(L+w,T,L+w,T+hh,r);x.arcTo(L+w,T+hh,L,T+hh,r);x.arcTo(L,T+hh,L,T,r);x.arcTo(L,T,L+w,T,r);x.closePath();x.fill()});
  x.shadowBlur=0;
+ if(!on){var T4=RM?1:t/1000,sz=Math.max(20,Math.min(40,ry*.55)),iy=cy;x.save();x.translate(cx,iy);x.strokeStyle="#8d99ad";x.fillStyle="#8d99ad";x.lineWidth=3;x.lineCap="round";x.lineJoin="round";
+  if(cur===0){var fl=(T4%2.4)/2.4,rot=fl>.82?(fl-.82)/.18*Math.PI:0,f2=Math.min(1,fl/.82);x.rotate(rot);x.beginPath();x.moveTo(-sz*.6,-sz);x.lineTo(sz*.6,-sz);x.lineTo(-sz*.6,sz);x.lineTo(sz*.6,sz);x.closePath();x.stroke();
+   x.fillStyle="#5aa2ff";var a1=sz*.5*(1-f2),a2=sz*.5*f2;x.beginPath();x.moveTo(-a1,-a1*1.55);x.lineTo(a1,-a1*1.55);x.lineTo(0,0);x.fill();x.beginPath();x.moveTo(-a2,sz*.9);x.lineTo(a2,sz*.9);x.lineTo(0,sz*.9-a2*1.55);x.fill();if(f2<1)x.fillRect(-1,0,2,sz*.8)}
+  else if(cur===1){x.strokeRect(-sz*.85,-sz*.7,sz*1.7,sz*1.55);x.beginPath();x.moveTo(-sz*.85,-sz*.25);x.lineTo(sz*.85,-sz*.25);x.moveTo(-sz*.4,-sz*.95);x.lineTo(-sz*.4,-sz*.55);x.moveTo(sz*.4,-sz*.95);x.lineTo(sz*.4,-sz*.55);x.stroke();
+   var pg=(T4%1.8)/1.8;x.globalAlpha=1-pg;x.translate(pg*sz*.9,pg*pg*sz*1.6);x.rotate(pg*1.2);x.fillStyle="#2a3550";x.fillRect(-sz*.6,-sz*.1,sz*1.2,sz*.85);x.globalAlpha=1}
+  else if(cur===2){x.beginPath();x.arc(0,0,sz,0,6.283);x.stroke();x.strokeStyle="#f2c14e";x.beginPath();x.moveTo(0,0);x.lineTo(Math.sin(-T4*4)*sz*.75,-Math.cos(-T4*4)*sz*.75);x.moveTo(0,0);x.lineTo(Math.sin(-T4*.35)*sz*.5,-Math.cos(-T4*.35)*sz*.5);x.stroke();
+   x.setLineDash([2,9]);x.beginPath();x.arc(0,0,sz*1.35,-T4,-T4+4.6);x.stroke();x.setLineDash([])}
+  else if(cur===3){var gear=function(gx,gy,r,a,col){x.save();x.translate(gx,gy);x.rotate(a);x.fillStyle=col;x.beginPath();for(var i=0;i<32;i++){var an=i/32*6.283,rr=(i%4<2)?r:r*.76;i?x.lineTo(Math.cos(an)*rr,Math.sin(an)*rr):x.moveTo(rr,0)}x.closePath();x.arc(0,0,r*.34,0,6.283,true);x.fill("evenodd");x.restore()};
+   gear(-sz*.42,sz*.12,sz*.85,T4*1.4,"#8d99ad");gear(sz*.72,-sz*.45,sz*.55,-T4*2.15+.4,"#f2c14e")}
+  else{x.translate(0,Math.sin(T4*2.4)*6);x.rotate(Math.sin(T4*1.3)*.14);x.font="800 "+Math.round(sz*2.3)+"px system-ui,sans-serif";x.textAlign="center";x.textBaseline="middle";for(var d3=5;d3>=0;d3--){x.fillStyle=d3?"#2a3550":"#aab6ca";x.fillText("?",d3,d3)}}
+  x.restore()}
  if(on&&!RM){var ag=(t-since)/1000,bw=Math.min(W*.94,720);
   if(ag>2.9){var fa=Math.min(1,(ag-2.9)*2);x.fillStyle="rgba(141,153,173,"+fa+")";x.font="12px system-ui,sans-serif";x.textAlign="center";[0,6,12,18,24].forEach(function(hr){x.fillText((hr<10?"0":"")+hr,cx-bw/2+bw*hr/24,cy+28)})}
   if(ag>3&&ag<4.4){var q=(ag-3)/1.4;x.strokeStyle="rgba(76,208,138,"+(.6*(1-q))+")";x.lineWidth=3;x.beginPath();x.ellipse(cx,cy-18,bw*.5*q+30,70*q+14,0,0,6.283);x.stroke();
@@ -1438,51 +1455,149 @@ addEventListener("scroll",upd,{passive:true});addEventListener("resize",function
 })();
 
 (function(){
-/* ===== «Подивіться зсередини» ===== */
+/* ===== «Подивіться зсередини»: чотири об'ємні сцени, кожна зі своєю анімацією ===== */
 var story=document.getElementById("story");if(!story)return;
-var hero=document.querySelector(".hero .mock");if(!hero)return;
 var world=document.getElementById("sworld"),stage=document.getElementById("sstage"),caps=document.getElementById("scaps"),dots=document.getElementById("sdots"),glow=document.getElementById("sglow"),bar=document.getElementById("sbar");
-var m=hero.cloneNode(true);m.removeAttribute("class");m.className="mock";
-[].forEach.call(m.querySelectorAll("[id]"),function(e){e.removeAttribute("id")});
-[].forEach.call(m.querySelectorAll("[role=button]"),function(e){e.removeAttribute("role");e.removeAttribute("tabindex")});
-world.appendChild(m);
-var hours=m.querySelector(".hours"),plate=m.querySelector(".plate"),hp=m.querySelectorAll(".hpn"),cells=m.querySelector(".hcells"),rows=m.querySelector(".hrows"),res=m.querySelector(".hres"),mfoot=m.querySelector(".mfoot"),mt=mfoot.querySelector(":scope > span");
-if(window.chips)chips(m.querySelector(".hchips"),hours);
-mt.textContent="Надійність графіка: збираємо дані · 2 з 14 днів";mt.style.color="";mt.classList.remove("out");
-[].forEach.call(cells.children,function(c){c.className=""});res.textContent="Ритм щодня порівнює графік із тим, що справді було.";
-var CR=[["Джерела графіка","2 з 2 збігаються"],["Джерела тривог","7 з 7 відповіли"],["Пульс функцій (Вартовий)","4 з 4 живі"],["Інтернет","є"]];
-rows.innerHTML="";CR.forEach(function(r){var li=document.createElement("li");li.innerHTML="<span>"+r[0]+"</span><b>"+r[1]+"</b>";rows.appendChild(li)});var li=document.createElement("li");li.className="last";li.innerHTML="<span>Висновок Чуйки</span><b>усе гаразд</b>";rows.appendChild(li);
+var RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
 var SC=[
- {f:"hours",els:[".mtop",".hours",".hl",".hchips"],k:"Світло",h:"Година за годиною",p:"Твоя черга, жовті зони й відлік до події. Натисніть чип, і лишаться тільки потрібні години.",c:"#4cd08a",side:"sl"},
- {f:"plate",els:[".plate"],k:"Тривоги",h:"Сім джерел голосують",p:"Шість звичайних джерел і alerts.in.ua: воно бачить райони й громади, тому його слово важить більше. Але одне воно не вирішує. Довірене джерело піднімає тривогу одразу, а голос і звук лунають разом із плашкою.",c:"#ff6b75",side:"sr"},
- {f:"chk",els:[".chk",".hpn:last-of-type"],k:"Чуйка",h:"Чи можна вірити тому, що на екрані",p:"Перевіряє джерела: чи свіжі дані й чи збігаються між собою. А ще стежить за самою програмою. Каже просто: усе добре, джерела розходяться або дані застаріли.",c:"#5aa2ff",side:"sl"},
- {f:"rhy",els:[".mfoot",".hpn:first-of-type"],k:"Ритм світла",h:"Скільки можна вірити графіку",p:"Порівнює графік із тим, що справді було. Перші дні лише факти, з п'ятого попередній відсоток, з чотирнадцятого повний. Мало даних так і каже, без вигаданих відсотків.",c:"#f2c14e",side:"sr"}];
-var N=SC.length,cams=[];
-function off(el){var x=0,y=0;while(el&&el!==world){x+=el.offsetLeft;y+=el.offsetTop;el=el.offsetParent}return{x:x,y:y}}
-function measure(){cams=[];var vw=stage.clientWidth,vh=stage.clientHeight;SC.forEach(function(s){var x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;s.els.forEach(function(q){var e=m.querySelector(q);if(!e)return;var o=off(e);x0=Math.min(x0,o.x);y0=Math.min(y0,o.y);x1=Math.max(x1,o.x+e.offsetWidth);y1=Math.max(y1,o.y+e.offsetHeight)});
- var w=x1-x0,h=y1-y0,sc=Math.min(vw*.5/w,vh*.5/h,2.3),cx=(x0+x1)/2,cy=(y0+y1)/2,tx=s.side==="sl"?vw*.66:vw*.34;cams.push({s:sc,x:tx-cx*sc,y:vh/2-cy*sc,tx:tx,ty:vh/2})})}
-SC.forEach(function(s,i){var d=document.createElement("div");d.className="scp "+s.side;d.style.setProperty("--sc",s.c);d.innerHTML='<div class="k">'+s.k+'</div><h3>'+s.h+'</h3><p>'+s.p+'</p>';caps.appendChild(d);dots.appendChild(document.createElement("i"))});
-function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
-var STEP=.6;story.style.height=((N-1)*STEP*100+100)+"vh";
-var last=-1,tmr=null;
-function scene(i){last=i;var s=SC[i];world.className="sworld f-"+s.f;stage.style.setProperty("--sc",s.c);
+ {f:"hours",k:"Світло",h:"Година за годиною",p:"Твоя черга, жовті зони й відлік до події: кожна година доби перед очима.",c:"#4cd08a",side:"sl"},
+ {f:"plate",k:"Тривоги",h:"Сім джерел голосують",p:"Шість звичайних джерел і alerts.in.ua: воно бачить райони й громади, тому його слово важить більше. Але одне воно не вирішує. Довірене джерело піднімає тривогу одразу.",c:"#ff6b75",side:"sr"},
+ {f:"chk",k:"Чуйка",h:"Чи можна вірити тому, що на екрані",p:"Перевіряє джерела: чи свіжі дані й чи збігаються між собою. А ще стежить за самою програмою й каже просто, що не так.",c:"#5aa2ff",side:"sl"},
+ {f:"rhy",k:"Ритм світла",h:"Скільки можна вірити графіку",p:"Порівнює графік із тим, що справді було. Перші дні лише факти, з п'ятого попередній відсоток, з чотирнадцятого повний.",c:"#f2c14e",side:"sr"}];
+var N=SC.length,pan=document.createElement("div");pan.className="s3p";var cv=document.createElement("canvas");cv.setAttribute("role","img");cv.setAttribute("aria-label","Анімований макет сцени");pan.appendChild(cv);world.appendChild(pan);
+SC.forEach(function(s){var d=document.createElement("div");d.className="scp "+s.side;d.style.setProperty("--sc",s.c);d.innerHTML='<div class="k">'+s.k+'</div><h3>'+s.h+'</h3><p>'+s.p+'</p>';caps.appendChild(d);dots.appendChild(document.createElement("i"))});
+var STEP=.75;story.style.height=((N-1)*STEP*100+100)+"vh";
+var W=600,H=480,x=cv.getContext("2d"),cur=-1,since=0,K=1,vis=false,raf=0,last=0,TAU=Math.PI*2;
+var GR="#34d399",RE="#f87171",YE="#fbbf24",BL="#60a5fa",DIM="#8b97ab",TX="#f1f5f9",FA="#5f6b7e",CARD="#0c1018",BD="#1c2432",TR="#161d2b";
+function box(px,py,w,h,r,fill,line){rr(px,py,w,h,r);x.fillStyle=fill||CARD;x.fill();x.strokeStyle=line||BD;x.lineWidth=1;x.stroke()}
+function place(){var vw=stage.clientWidth,vh=stage.clientHeight,mob=vw<861,w=mob?Math.min(vw-24,520):Math.min(vw*.5,640),h=w*H/W;
+ if(h>vh*(mob?.5:.78)){h=vh*(mob?.5:.78);w=h*W/H}
+ var s=cur<0?"sl":SC[cur].side,cx=mob?vw/2:(s==="sl"?vw*.69:vw*.31),cy=mob?vh*.3+20:vh/2;
+ pan.style.width=w+"px";pan.style.height=h+"px";pan.style.left=(cx-w/2)+"px";pan.style.top=(cy-h/2)+"px";glow.style.left=cx+"px";glow.style.top=cy+"px";
+ var d=Math.min(2,devicePixelRatio||1);K=w/W*d;cv.width=W*K;cv.height=H*K}
+function scene(i){cur=i;since=performance.now();var s=SC[i];world.className="sworld f-"+s.f;stage.style.setProperty("--sc",s.c);pan.style.setProperty("--sc",s.c);
  [].forEach.call(caps.children,function(c,k){c.className="scp "+SC[k].side+(k===i?" on":k<i?" off":"")});[].forEach.call(dots.children,function(c,k){c.className=k===i?"on":""});
- plate.classList.toggle("alarm",i===1);clearInterval(tmr);
- if(i===2){var k=0;[].forEach.call(rows.children,function(l){l.classList.remove("on")});tmr=setInterval(function(){if(last!==2){clearInterval(tmr);return}if(k<rows.children.length)rows.children[k++].classList.add("on");else clearInterval(tmr)},320)}
- if(i===3){var q=0,PAT=[1,1,1,1,0,1,1,1,1,1,1,1,1,1];[].forEach.call(cells.children,function(c){c.className=""});mt.textContent="Надійність графіка: збираємо дані · 0 з 14 днів";res.textContent="Збираємо дані: щодня порівнюємо графік із реальністю…";
-  tmr=setInterval(function(){if(last!==3){clearInterval(tmr);return}if(q<14){cells.children[q].className=PAT[q]?"g":"r";q++;mt.textContent="Надійність графіка: збираємо дані · "+q+" з 14 днів"}else{clearInterval(tmr);mt.textContent="Надійність графіка: 93% · графік дотримується";mt.style.color="#4cd08a";res.textContent="Один червоний день: графік розійшовся з реальністю. Решта збіглася."}},140)}
- if(i!==3){mt.style.color=""}
- var c=cams[i];if(c){glow.style.left=c.tx+"px";glow.style.top=c.ty+"px"}}
-function frame(){
- var r=story.getBoundingClientRect(),vh=innerHeight,total=r.height-vh,p=Math.min(1,Math.max(0,-r.top/total));
- if(cams.length&&r.bottom>-50&&r.top<vh+50){
-  var seg=p*(N-1),i=Math.min(N-2,Math.floor(seg)),f=seg-i,mv=f<.4?0:ease((f-.4)/.6),A=cams[i],B=cams[i+1];
-  var s=A.s+(B.s-A.s)*mv,x=A.x+(B.x-A.x)*mv,y=A.y+(B.y-A.y)*mv;
-  world.style.transform="translate3d("+x+"px,"+y+"px,0) scale("+s+")";
-  bar.parentNode.style.setProperty("--p",p.toFixed(3));
-  var cur=f>=.55?i+1:i;if(p>=.999)cur=N-1;if(cur!==last&&(r.top<vh*.5))scene(cur)}
- requestAnimationFrame(frame)}
-measure();addEventListener("resize",measure);scene(0);frame();
+ place();pan.classList.remove("flip");void pan.offsetWidth;pan.classList.add("flip")}
+function cl(v){return Math.max(0,Math.min(1,v))}function io(v){v=cl(v);return v<.5?4*v*v*v:1-Math.pow(-2*v+2,3)/2}
+function back(v){v=cl(v);var c=1.7;return 1+(c+1)*Math.pow(v-1,3)+c*Math.pow(v-1,2)}
+function txt(t,px,py,size,col,weight,al){x.font=(weight||500)+" "+size+"px system-ui,'Segoe UI',sans-serif";x.fillStyle=col;x.textAlign=al||"left";x.textBaseline="middle";x.fillText(t,px,py)}
+function rr(px,py,w,h,r){r=Math.min(r,w/2,h/2);x.beginPath();x.moveTo(px+r,py);x.arcTo(px+w,py,px+w,py+h,r);x.arcTo(px+w,py+h,px,py+h,r);x.arcTo(px,py+h,px,py,r);x.arcTo(px,py,px+w,py,r);x.closePath()}
+function shade(c,k){var n=parseInt(c.slice(1),16);return"rgb("+[n>>16,n>>8&255,n&255].map(function(v){return Math.round(v*k)}).join(",")+")"}
+/* стовпчик з боком і верхом */
+function pillar(px,base,w,h,col,al){var d=w*.42;x.globalAlpha=al;x.fillStyle=shade(col,.55);x.beginPath();x.moveTo(px+w,base);x.lineTo(px+w+d,base-d*.6);x.lineTo(px+w+d,base-h-d*.6);x.lineTo(px+w,base-h);x.fill();
+ x.fillStyle=shade(col,.85);x.fillRect(px,base-h,w,h);x.fillStyle=col;x.beginPath();x.moveTo(px,base-h);x.lineTo(px+d,base-h-d*.6);x.lineTo(px+w+d,base-h-d*.6);x.lineTo(px+w,base-h);x.fill();x.globalAlpha=1}
+/* значок Чуйки, як у програмі */
+function emblem(cx,cy,R,col,checking,ring,T,orbits){x.save();x.translate(cx,cy);var u=R/22.4;x.scale(u,u);
+ function arc(r,a,b,c,al,w){x.globalAlpha=al;x.strokeStyle=c;x.lineWidth=w;x.beginPath();x.arc(0,0,r,a,b);x.stroke()}
+ function dot(px,py,r,c,al){x.globalAlpha=al;x.fillStyle=c;x.beginPath();x.arc(px,py,r,0,TAU);x.fill()}
+ function wave(per,sh){var p=((T+sh)%per)/per;arc(22.4*(1+p*.8),0,TAU,col,.55*(1-p),2)}
+ dot(0,0,30,col,.09);dot(0,0,22.4,"#0a0d14",1);arc(22.4,0,TAU,"#1b2230",1,3.4);
+ if(checking){wave(1.8,0);wave(1.8,.9);var head=-Math.PI/2+T*TAU/1.1,len=TAU*.3;for(var i=0;i<16;i++){var q=i/16;arc(22.4,head-len*(q+1.15/16),head-len*q,col,Math.pow(1-q,1.4),3.4*(1-.45*q))}
+  dot(22.4*Math.cos(head),22.4*Math.sin(head),4.6,col,.25);dot(22.4*Math.cos(head),22.4*Math.sin(head),2.9,col,1);
+  if(orbits)[0,60,120].forEach(function(deg,o){var c=o===1?BL:col;x.save();x.rotate(deg*Math.PI/180);x.globalAlpha=.26;x.strokeStyle=c;x.lineWidth=1;x.beginPath();x.ellipse(0,0,46,16,0,0,TAU);x.stroke();for(var j=0;j<5;j++){var e=(T/1.6+o*.33-j*.022)*TAU;dot(46*Math.cos(e),16*Math.sin(e),3-j*.5,c,1-j*.2)}x.restore()})}
+ else{wave(2.8,0);arc(22.4,-Math.PI/2,-Math.PI/2+TAU*(ring==null?1:ring),col,1,3.4)}
+ var bs=1+.06*Math.sin(T*(checking?5.7:2.6));x.globalAlpha=1;x.fillStyle=col;x.scale(bs,bs);x.beginPath();[[2.1,-12.8],[-6.8,1.7],[-.6,1.7],[-2.6,12.8],[7.2,-2.1],[.9,-2.1]].forEach(function(p,i){i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])});x.closePath();x.fill();x.restore();x.globalAlpha=1}
+var DAY="ggggggygrrgggrrggggrrggy".split("");DAY[9]="r";
+var TUG={k:0,kv:0,last:0,pos:{},seen:{},fly:{}};
+var DRAW=[
+function(a,T){/* година за годиною – клітинки, як на головному вікні */
+ var now=6+Math.floor(a*1.2)%18,f=Math.floor(a/2.8)%4,left=222-Math.floor(a*7);
+ box(20,30,560,420,16);
+ x.fillStyle=GR;x.beginPath();x.arc(48,68,5,0,TAU);x.fill();txt("Світло є",62,69,17,GR,700);
+ txt(Math.floor(left/60)+":"+("0"+left%60).slice(-2),42,128,68,TX,700);txt("до відключення о 20:30",44,180,15,DIM);
+ emblem(510,116,34,GR,false,1,T);
+ for(var i=0;i<24;i++){var st=DAY[i],c={g:GR,y:YE,r:RE}[st],p=io((a-i*.04)/.5),cur=i===now,h=Math.max(3,(cur?78:52)*p),px=44+i*21.4;
+  var want=f===0||(f===1&&st==="g")||(f===2&&st==="r")||(f===3&&st==="y");
+  x.globalAlpha=!want?.2:(i<now?.5:1);rr(px,300-h,17,h,3);x.fillStyle=c;x.fill();x.globalAlpha=1;
+  if(cur){txt("зараз",px+8,300-h-12,12,TX,700,"center")}}
+ [0,6,12,18].forEach(function(h){txt(("0"+h).slice(-2),44+h*21.4,320,12,DIM)});
+ [["Усе",null],["Світло",GR],["Без світла",RE],["Можливо",YE]].forEach(function(n,i){var px=44+i*130;box(px,370,120,36,18,i===f?"#141b2a":CARD,i===f?"#2c3957":BD);
+  if(n[1]){x.fillStyle=n[1];x.beginPath();x.arc(px+18,388,4,0,TAU);x.fill()}txt(n[0],px+(n[1]?66:60),389,14,i===f?TX:DIM,600,"center")})},
+function(a,T){/* тривоги: канат «тихо – тривога», як у вікні Чуйки (TugView) */
+ var t=a%13,st=t<4?0:t<6.5?1:t<11?2:0,now=performance.now(),TG=TUG;
+ var names=[["alerts.in.ua",1.5],["Основне джерело",1],["JAAM",1],["Klimenko",1],["Skog",1],["ukrainealarm.com",.9],["UAL",1]];
+ var items=names.map(function(n,i){var sd=i===6?0:st===0?-1:st===1?(i===4?1:-1):1;return{name:n[0],w:n[1],s:sd}});
+ var ver=st===2?"тривога":"тихо",col=st===2?RE:GR;
+ box(20,56,560,368,16);
+ x.fillStyle=col;x.beginPath();x.arc(46,90,5,0,TAU);x.fill();
+ txt("Тривоги: "+ver,62,91,18,TX,700);txt(st===0?"6 із 7 сайтів кажуть те саме, один мовчить.":st===1?"Один каже про тривогу, решта – тихо: схоже на збій.":"6 із 7 сайтів кажуть те саме, один мовчить.",44,119,14,DIM);
+ x.save();x.translate(34,142);var S=1.14;x.scale(S,S);var W=532/S,mid=W/2,ry=40,L=64,R=W-70;
+ function al(c,v){var n=parseInt(c.slice(1),16);return"rgba("+(n>>16)+","+(n>>8&255)+","+(n&255)+","+cl(v)+")"}
+ function disc(X,Y,r,c){x.fillStyle=c;x.beginPath();x.arc(X,Y,r,0,TAU);x.fill()}
+ function glow(X,Y,r,c,v){var g=x.createRadialGradient(X,Y,0,X,Y,r);g.addColorStop(0,al(c,v));g.addColorStop(1,al(c,0));disc(X,Y,r,g)}
+ function ring(X,Y,r,c,v){x.strokeStyle=al(c,v);x.lineWidth=2;x.beginPath();x.arc(X,Y,r,0,TAU);x.stroke()}
+ function ease(v){return 1-Math.pow(1-cl(v),3)}
+ function pin(X){var e=cl(Math.min(X-L,R-X)/46);return e*e*(3-2*e)}
+ var q=items.filter(function(i){return i.s<0}),tr=items.filter(function(i){return i.s>0}),silent=items.filter(function(i){return !i.s}),an=q.concat(tr);
+ var sq=0,sr=0;q.forEach(function(i){sq+=i.w});tr.forEach(function(i){sr+=i.w});
+ var tg=(sr+sq)?(sr-sq)/(sr+sq):0;tg=st===2?Math.max(tg,.08):Math.min(tg,-.08);
+ var dt=Math.min(.05,Math.max(0,(now-TG.last)/1000));if(now-TG.last>500){TG.k=tg;TG.kv=0;TG.pos={};TG.fly={};TG.seen={}}TG.last=now;
+ if(RM){TG.k=tg}else{TG.kv+=((tg-TG.k)*38-TG.kv*3.6)*dt;TG.k+=TG.kv*dt}
+ items.forEach(function(i){if(TG.seen[i.name]!==undefined&&TG.seen[i.name]!==i.s&&i.s&&!RM)TG.fly[i.name]=now;TG.seen[i.name]=i.s});
+ function dip(X){var u=0;silent.forEach(function(s,j){u+=(10+(RM?0:Math.sin(T/.9+j*2)*1.2))*Math.exp(-Math.pow((X-mid)/55,2))});return u}
+ var span=(R-L)/2-20,kx=mid+Math.max(-1.08,Math.min(1.08,TG.k))*span,kY=ry+dip(kx)*pin(kx);
+ function f1(v){return v.toFixed(1).replace(".",",")}
+ txt("вага "+f1(sq),4,ry+23,11,FA);txt("вага "+f1(sr),W-4,ry+23,11,FA,500,"right");
+ txt("тихо",4,ry+1,13,GR,700);txt("тривога",W-4,ry+1,13,RE,700,"right");
+ var lg=x.createLinearGradient(L,0,R,0);lg.addColorStop(0,GR);lg.addColorStop(.5,BD);lg.addColorStop(1,RE);
+ x.strokeStyle=lg;x.lineWidth=5;x.lineCap="round";x.beginPath();x.moveTo(L,ry);
+ for(var X0=L+4;X0<R;X0+=4)x.lineTo(X0,ry+dip(X0)*pin(X0)+(RM||!q.length||!tr.length?0:Math.sin(T/.17)*2*Math.sin((X0-L)/(R-L)*Math.PI)));
+ x.lineTo(R,ry);x.stroke();x.lineCap="butt";
+ function place(name,tx,ty){var p=TG.pos[name];if(!p)p=TG.pos[name]={x:RM?tx:mid,y:RM?ty:2};var s=RM?1:1-Math.exp(-dt*6.5);p.x+=(tx-p.x)*s;p.y+=(ty-p.y)*s;return p}
+ var gap=an.length>1?Math.min(W*.15,(W-90)/(an.length-1)):0;
+ an.forEach(function(it,n){var c=it.s>0?RE:GR,p=place(it.name,mid+(n-(an.length-1)/2)*gap+(q.length&&tr.length?it.s*12:0),102+(n%2)*34);
+  x.strokeStyle=al(c,.35);x.lineWidth=1.2;x.beginPath();x.moveTo(p.x,p.y-7);x.quadraticCurveTo(p.x,ry+24,kx,kY);x.stroke();
+  if(!RM){var h=(T/1.1+n*.17)%1,q1=(1-h)*(1-h),q2=2*(1-h)*h,q3=h*h;disc(q1*p.x+q2*p.x+q3*kx,q1*(p.y-7)+q2*(ry+24)+q3*kY,2.4,al(c,1-h*.4))}
+  var f=TG.fly[it.name]?(now-TG.fly[it.name])/650:-1;
+  if(f>0&&f<1){for(var j=9;j>=0;j--){var e=ease(f-j*.035);disc(p.x+(kx-p.x)*e,p.y+(kY-p.y)*e,4.2*(1-j/13),al(c,(1-j/10)*.95))}ring(p.x,p.y,7+f*18,c,1-f)}
+  else if(f>=1&&f<1.7)ring(kx,kY,13+(f-1)*34,c,1-(f-1)/.7);
+  var R0=6*Math.sqrt(it.w);glow(p.x,p.y,R0*2.5,c,.55);disc(p.x,p.y,R0,c);
+  txt(it.name+(it.w!==1?" ×"+f1(it.w):""),p.x,p.y+20,11,DIM,500,"center")});
+ silent.forEach(function(s,j){var sp=place(s.name,mid,176),X=sp.x+(RM?0:Math.sin(T/.9+j*1.7)*3),ay=ry+dip(mid);
+  x.strokeStyle=al("#5f6b7e",.6);x.lineWidth=1;x.setLineDash([5,5]);x.beginPath();x.moveTo(mid,ay);x.quadraticCurveTo(mid,(ay+sp.y)/2+14,X,sp.y-6);x.stroke();x.setLineDash([]);
+  glow(X,sp.y,12,"#5f6b7e",.3);disc(X,sp.y,5.5,FA);txt(s.name,X,sp.y+17,11,FA,500,"center")});
+ glow(kx,kY,30+(RM?0:Math.sin(T/.3)*3),col,.5);disc(kx,kY,13,CARD);ring(kx,kY,13,col,1);disc(kx,kY,5,col);
+ txt((st===2?tr.length:q.length)+" з 7",mid,6,14,TX,700,"center");
+ x.restore()},
+function(a,T){/* чуйка */
+ var L=["Джерела тривог","Графік світла","Друге джерело графіка","Пульс функцій","Інтернет"],V=["7 з 7 відповіли","свіжий","збігається","4 з 4 живі","є"],t=a%9,done=t>6.2;
+ emblem(300,140,70,GR,!done,done?io((t-6.2)/.8):1,T,true);
+ if(done&&t<7.4){var q=(t-6.2)/1.2;for(var j=0;j<34;j++){var an=j*2.399,d=60+q*(70+j*37%120);x.fillStyle=j%5?GR:BL;x.globalAlpha=1-q;x.fillRect(300+Math.cos(an)*d*1.5,140+Math.sin(an)*d*.8,4,4)}x.globalAlpha=1}
+ L.forEach(function(n,i){var on=t>.8+i*1.05,wait=!on&&t>.8+(i-1)*1.05,py=264+i*35;rr(110,py-15,380,30,10);x.fillStyle=wait?"#132034":"#0f1420";x.fill();
+  if(on){x.strokeStyle=GR;x.lineWidth=2.5;x.lineCap="round";x.beginPath();x.moveTo(124,py);x.lineTo(129,py+5);x.lineTo(138,py-6);x.stroke()}else{x.strokeStyle=wait?BL:"#2a3550";x.lineWidth=2;x.beginPath();x.arc(131,py,6,wait?T*7:0,wait?T*7+4.2:TAU);x.stroke()}
+  txt(n,150,py,14.5,on?TX:DIM,500);txt(on?V[i]:wait?"перевіряю…":"",476,py,13.5,on?GR:BL,700,"right")});
+ txt(done?"Усе гаразд":"Перевіряю…",300,458,24,GR,800,"center")},
+function(a,T){/* ритм – шапка вікна «Ритм світла» і «Метроном» */
+ var t=RM?12:a%14,ph=t<4?0:t<8?1:2,col=ph?GR:"#7b8aa3",days=ph===0?1+Math.floor(t):0,conf=ph+1;
+ box(20,26,560,168,16,ph?"#0e1a1d":CARD);
+ txt(ph===0?"Збираємо дані: "+days+" з 14 днів":ph===1?"Попередньо · Графік дотримується":"Графік дотримується",42,62,ph===1?19:22,col,700);
+ txt(ph===0?"поки лише записую, як було насправді":ph===1?"відсоток уточнюється щодня":"за останні 30 днів",42,96,13,DIM);
+ for(var i=0;i<3;i++){rr(42+i*23,126,18,4,2);x.fillStyle=i<conf?col:BD;x.fill()}
+ txt("впевненість: "+["мала","середня","висока"][ph],118,128,12,DIM);
+ txt(ph===0?"—":ph===1?"91%":"93%",556,78,46,col,700,"right");
+ /* пульс */
+ var B=ph?[[0,0],[.11,0],[.135,.1],[.16,0],[.198,-.14],[.22,.85],[.245,-.34],[.265,0],[.305,0],[.325,.17],[.35,.26],[.395,0],[.61,0],[.635,.1],[.66,0],[.698,-.14],[.72,.85],[.745,-.34],[.765,0],[.825,.17],[.85,.26],[.895,0],[1,0]]:[[0,0],[.22,0],[.26,.16],[.3,-.07],[.34,0],[.66,0],[.7,.16],[.74,-.07],[.78,0],[1,0]];
+ var head=RM?1:(T/(ph?3.2:5.5))%1,px0=436,pw=120,py=150;
+ function yy(u){for(var j=1;j<B.length;j++)if(u<=B[j][0]){var A=B[j-1],C=B[j];return py-28*(A[1]+(C[1]-A[1])*(u-A[0])/(C[0]-A[0]))}return py}
+ x.lineWidth=1.8;x.lineCap="round";x.strokeStyle=col;for(var k=0;k<60;k++){var u=k/60,d=(head-u+1)%1;x.globalAlpha=Math.max(.12,1-d*1.3);x.beginPath();x.moveTo(px0+pw*u,yy(u));var u2=(k+1)/60;x.lineTo(px0+pw*u2,yy(u2));x.stroke()}
+ x.globalAlpha=1;x.fillStyle=col;x.beginPath();x.arc(px0+pw*head,yy(head),3,0,TAU);x.fill();
+ /* метроном */
+ box(20,210,560,224,14);txt("Метроном",40,240,18,TX,700);txt("4 з 4 працюють",560,240,13,DIM,500,"right");
+ var c=(T%5.2),names=["Писар","Лічильник","Вітрина"],lines=["записав графік","рахує підсумок","показує вікно"],xs=[120,300,480],y=292;
+ for(var s=0;s<2;s++){x.strokeStyle=BD;x.lineWidth=2;x.beginPath();x.moveTo(xs[s]+26,y);x.lineTo(xs[s+1]-26,y);x.stroke();
+  var u=(c-.3-s*1.3)/1;if(u>0&&u<1&&!RM){var bx=xs[s]+26+(128)*io(u);x.fillStyle=GR;x.globalAlpha=.22;x.beginPath();x.arc(bx,y,10,0,TAU);x.fill();x.globalAlpha=1;x.beginPath();x.arc(bx,y,5,0,TAU);x.fill()}}
+ xs.forEach(function(px,n){var fl=c-(.3+n*1.3-(n?.3:0));if(fl>0&&fl<.9&&!RM){x.fillStyle=GR;x.globalAlpha=.3*(1-fl/.9);x.beginPath();x.arc(px,y,23,0,TAU);x.fill();x.globalAlpha=1}
+  x.fillStyle=CARD;x.beginPath();x.arc(px,y,18,0,TAU);x.fill();x.strokeStyle=GR;x.lineWidth=2;x.stroke();txt(n+1,px,y+1,14,TX,700,"center");txt(names[n],px,y+36,14,TX,700,"center");txt(lines[n],px,y+55,12,DIM,500,"center")});
+ x.strokeStyle=BD;x.lineWidth=2;x.beginPath();x.moveTo(300,362);x.lineTo(300,374);x.stroke();
+ var up=(c-3.6)/.8;box(170,378,260,38,19,CARD,up>0&&up<1?DIM:BD);x.fillStyle=GR;x.beginPath();x.arc(196,397,4,0,TAU);x.fill();txt("Свідок",210,398,13,TX,700);txt("записує, як було",266,398,12,DIM);
+ if(up>0&&up<1&&!RM){x.fillStyle=GR;x.beginPath();x.arc(300,374-14*io(up),5,0,TAU);x.fill()}
+ txt("Макет: цифри тут приклад",300,460,12,DIM,500,"center")}];
+function draw(t){x.setTransform(K,0,0,K,0,0);x.clearRect(0,0,W,H);x.lineCap="butt";DRAW[cur](RM?8:(t-since)/1000,t/1000)}
+function loop(t){raf=0;if(!vis)return;if(t-last>30&&!document.hidden){last=t;draw(t)}raf=requestAnimationFrame(loop)}
+function frame(){var r=story.getBoundingClientRect(),vh=innerHeight,total=r.height-vh,p=Math.min(1,Math.max(0,-r.top/total)),i=Math.min(N-1,Math.floor(p*(N-1)+.45));
+ bar.parentNode.style.setProperty("--p",p.toFixed(3));if(i!==cur&&r.top<vh*.6&&r.bottom>0){scene(i);if(RM)draw(since)}}
+scene(0);addEventListener("scroll",frame,{passive:true});addEventListener("resize",function(){place();if(RM)draw(since)});
+new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis){frame();if(RM)draw(since);else if(!raf)raf=requestAnimationFrame(loop)}}).observe(story);
 })();
 
 (function(){
@@ -1899,8 +2014,19 @@ if(RM)draw(0);else requestAnimationFrame(loop)})();
 @keyframes ipop{from{transform:scale(.82,.9);opacity:.4}}
 .hero .mock .hours b{box-shadow:2px -2px 0 rgba(255,255,255,.18) inset,3px -3px 0 rgba(0,0,0,.5),5px -5px 0 rgba(0,0,0,.25)}
 .emb.live{position:relative}.emb.live>*:not(.memb){visibility:hidden}
-.memb{position:absolute;left:50%;top:50%;width:68px;height:68px;transform:translate(-50%,-50%);pointer-events:none}
+.memb{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none}
 .oldv{max-width:420px;margin:-16px auto 30px;text-align:center}.oldv summary{cursor:pointer;color:var(--dim);margin-bottom:12px}
+.emb.live,.emb.live *{animation:none!important}.emb.live>*:not(.memb){display:none}
+.sworld{width:auto!important;position:static!important;transform:none!important}
+.s3p{position:absolute;z-index:1}
+.s3p canvas{display:block;width:100%;height:100%;border-radius:18px;background:#0a0d14;border:1px solid #1c2432;box-shadow:0 30px 60px -36px #000;box-sizing:border-box}
+.s3p.flip{animation:s3f .45s ease-out}
+@keyframes s3f{from{transform:translateY(14px);opacity:0}}
+:root{--line:#141a28}
+.card,.demo,.mock,.note,details,.fact,.chip,.ebox,.isle,.diff3 .vs{border-color:rgba(130,150,190,.11)!important}
+.demo button,.demo div,.sbar button,#watch~div button,.wv3 *{border-color:rgba(130,150,190,.13)}
+
+.sfx{opacity:.38}
 </style>
 <script>
 /* 3D-шар: заголовки, нахил карток, лого, колода можливостей, порівняння, потік даних, сцени */
@@ -2124,18 +2250,28 @@ if(!RM){var tx=0,ty=0,cx=0,cy=0,on=false,raf=0;
   m.style.transform="rotateX("+(3-cy*7).toFixed(2)+"deg) rotateY("+(cx*9).toFixed(2)+"deg) translateY("+(Math.sin(t/1500)*3).toFixed(1)+"px)";raf=requestAnimationFrame(f)}
  new IntersectionObserver(function(e){on=e[0].isIntersecting;if(on&&!raf)raf=requestAnimationFrame(f)}).observe(stage);
  if(FINE)addEventListener("pointermove",function(e){var r=stage.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;tx=Math.max(-1,Math.min(1,(e.clientX-r.left-r.width/2)/(innerWidth/2)));ty=Math.max(-1,Math.min(1,(e.clientY-r.top-r.height/2)/(innerHeight/2)))},{passive:true})}
-/* комета замість нерухомого значка */
-if(emb){var cv=el("canvas","memb");cv.setAttribute("aria-hidden","true");emb.appendChild(cv);emb.classList.add("live");
- var S=34,d=Math.min(2,devicePixelRatio||1);cv.width=cv.height=S*2*d;var x=cv.getContext("2d"),TAU=Math.PI*2,vis=false,r2=0,last=0;
- function draw(t){var c=getComputedStyle(emb).color,busy=/перевір/i.test(chk.textContent),T=t/1000,R=11.5;x.setTransform(d,0,0,d,S*d,S*d);x.clearRect(-S,-S,S*2,S*2);x.strokeStyle=c;x.fillStyle=c;
-  function arc(r,a,b,al,w){x.globalAlpha=al;x.lineWidth=w;x.beginPath();x.arc(0,0,r,a,b);x.stroke()}
-  arc(R,0,TAU,.18,2.4);var p=(T%(busy?1.6:2.8))/(busy?1.6:2.8);arc(R*(1+p*.9),0,TAU,(busy?.6:.35)*(1-p),1.4);
-  if(busy){var h=-Math.PI/2+T*TAU/1.1;for(var i=0;i<14;i++){var q=i/14;arc(R,h-TAU*.32*(q+.08),h-TAU*.32*q,Math.pow(1-q,1.4),2.6*(1-.4*q))}x.globalAlpha=1;x.beginPath();x.arc(R*Math.cos(h),R*Math.sin(h),2.1,0,TAU);x.fill();
-    x.globalAlpha=.3;x.lineWidth=.8;x.save();x.rotate(-.44);x.beginPath();x.ellipse(0,0,25,9,0,0,TAU);x.stroke();for(var k=0;k<4;k++){var e=(T/1.6-k*.022)*TAU;x.globalAlpha=1-k*.22;x.beginPath();x.arc(25*Math.cos(e),9*Math.sin(e),1.8-k*.3,0,TAU);x.fill()}x.restore()}
-  else arc(R,0,TAU,1,2.4);
-  x.globalAlpha=1;x.save();x.scale(.52,.52);x.beginPath();[[2.1,-12.8],[-6.8,1.7],[-.6,1.7],[-2.6,12.8],[7.2,-2.1],[.9,-2.1]].forEach(function(v,i){i?x.lineTo(v[0],v[1]):x.moveTo(v[0],v[1])});x.closePath();x.fill();x.restore()}
- function loop(t){r2=0;if(!vis||document.hidden)return;if(t-last>33){last=t;draw(t)}r2=requestAnimationFrame(loop)}
- if(RM)draw(900);else new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis&&!r2)r2=requestAnimationFrame(loop)}).observe(m)}
+})();
+
+/* 10. Один значок Чуйки на весь сайт – такий, як у програмі */
+(function(){
+var list=[].slice.call(document.querySelectorAll(".emb"));if(!list.length)return;var RM=matchMedia("(prefers-reduced-motion:reduce)").matches,TAU=Math.PI*2,on=new Set(),raf=0,last=0;
+list.forEach(function(e){var c=document.createElement("canvas");c.className="memb";c.setAttribute("aria-hidden","true");e.appendChild(c);e.classList.add("live");e._c=c});
+function kind(col){var m=col.match(/\d+/g);if(!m)return"g";var r=+m[0],g=+m[1],b=+m[2];return r>180&&g>150&&b<150?"y":r>180&&g<150?"r":b>180&&r<150?"b":"g"}
+function draw(e,t){var c=e._c,size=e.offsetWidth||30,d=Math.min(2,devicePixelRatio||1),box=Math.round(size*2);if(c._s!==box){c._s=box;c.width=c.height=box*d;c.style.width=c.style.height=box+"px"}
+ var x=c.getContext("2d"),T=t/1000,u=size*.4/22.4;x.setTransform(d,0,0,d,box*d/2,box*d/2);x.clearRect(-box,-box,box*2,box*2);x.scale(u,u);
+ var say=e.parentNode.textContent,k=/розход|сумнів/i.test(say)?"y":/гаразд/i.test(say)?"g":kind(getComputedStyle(e).color),check=k==="b"||/перевіря/i.test(say),col=check?"#4cd08a":{g:"#4cd08a",y:"#f2c14e",r:"#ff6b75"}[k]||"#4cd08a";
+ function arc(r,a,b,cc,al,w){x.globalAlpha=al;x.strokeStyle=cc;x.lineWidth=w;x.beginPath();x.arc(0,0,r,a,b);x.stroke()}
+ function dot(px,py,r,cc,al){x.globalAlpha=al;x.fillStyle=cc;x.beginPath();x.arc(px,py,r,0,TAU);x.fill()}
+ function wave(per,sh){var p=((T+sh)%per)/per;arc(22.4*(1+p*.8),0,TAU,col,.55*(1-p),2)}
+ dot(0,0,27,col,.08);dot(0,0,22.4,"#0a0d14",1);arc(22.4,0,TAU,"#1b2230",1,3.4);
+ if(check){wave(1.8,0);wave(1.8,.9);var h=-Math.PI/2+T*TAU/1.1,len=TAU*.3;for(var i=0;i<16;i++){var q=i/16;arc(22.4,h-len*(q+1.15/16),h-len*q,col,Math.pow(1-q,1.4),3.4*(1-.45*q))}dot(22.4*Math.cos(h),22.4*Math.sin(h),2.9,col,1)}
+ else if(k==="r"){for(var j=0;j<3;j++){var a0=-Math.PI/2+j*TAU/3+.06;arc(22.4,a0,a0+TAU*.29,col,1,3.4)}wave(1.1,0)}
+ else if(k==="y"){arc(22.4,-Math.PI/2,-Math.PI/2+TAU*.9,col,1,3.4);wave(1.9,0)}
+ else{arc(22.4,0,TAU,col,1,3.4);wave(2.8,0)}
+ x.globalAlpha=1;x.fillStyle=col;x.beginPath();[[2.1,-12.8],[-6.8,1.7],[-.6,1.7],[-2.6,12.8],[7.2,-2.1],[.9,-2.1]].forEach(function(p,i){i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])});x.closePath();x.fill()}
+function loop(t){raf=0;if(!on.size)return;if(t-last>33&&!document.hidden){last=t;on.forEach(function(e){draw(e,t)})}raf=requestAnimationFrame(loop)}
+var io=new IntersectionObserver(function(en){en.forEach(function(v){if(v.isIntersecting){on.add(v.target);draw(v.target,performance.now())}else on.delete(v.target)});if(on.size&&!raf&&!RM)raf=requestAnimationFrame(loop)});
+list.forEach(function(e){io.observe(e)});
 })();
 </script>
 </body>
