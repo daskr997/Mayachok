@@ -38,6 +38,9 @@ _NAME = re.compile(r"\d+\.\d+")
 
 
 # ───────────────────────── розбір джерел (без мережі) ─────────────────────────
+FLICKER_S = 30 * 60
+
+
 def merge(spans):
     out = []
     for s, e in sorted(spans):
@@ -120,12 +123,13 @@ def parse_gpv_all(data, now):
             if not str(gk).startswith("GPV") or not slots:
                 continue
             g = raw.setdefault(str(gk)[3:], {"off": [], "maybe": []})
+            g.setdefault("confirmed", set()).add(base.date().isoformat())
             for hk, st in slots.items():
                 spec = SLOT_KIND.get(str(st).lower())
                 if spec:
                     g[spec[0]].append((base + dt.timedelta(hours=int(hk) - 1, minutes=spec[1]),
                                        base + dt.timedelta(hours=int(hk) - 1, minutes=spec[2])))
-    return {g: {"off": merge(v["off"]), "maybe": merge(v["maybe"])} for g, v in raw.items()}, data.get("lastUpdated")
+    return {g: {"off": merge(v["off"]), "maybe": merge(v["maybe"]), "confirmed": v["confirmed"]} for g, v in raw.items()}, data.get("lastUpdated")
 
 
 def parse_svb(data, now):
@@ -157,7 +161,7 @@ def parse_svb(data, now):
         pass
     if now.date() not in pub:
         return None
-    return {"off": merge(off), "maybe": []}, (data.get("updated_at") if isinstance(data, dict) else None)
+    return {"off": merge(off), "maybe": [], "confirmed": {d.isoformat() for d in pub}}, (data.get("updated_at") if isinstance(data, dict) else None)
 
 
 def gpv_slug(repo, name):
@@ -326,6 +330,17 @@ def _series(vers, src, iso):
     return out
 
 
+def _no_flicker(ser):
+    """Як у програмі (його «так» 22 Dec): план змінили й не пізніше ніж за 30 хв повернули як було – це мигтіння, а не дві зміни."""
+    out = []
+    for t, segs in ser:
+        if len(out) >= 2 and out[-2][1] == segs and (t - out[-1][0]).total_seconds() <= FLICKER_S:
+            out.pop()
+            continue
+        out.append((t, segs))
+    return out
+
+
 def _diverge(vers, iso):
     """Найбільша розбіжність двох джерел за добу, у хвилинах (різниця множин хвилин)."""
     best, latest = 0, {}
@@ -342,7 +357,7 @@ def _diverge(vers, iso):
     return best
 
 
-def summarize_day(vers, iso, now):
+def summarize_day(vers, iso, now, empty_at=None):
     """Підсумок доби iso за версіями. Основне джерело — оператор, якщо він відповідав, інакше дзеркало.
     changes — скільки разів план доби мінявся ПІСЛЯ першої публікації; first/last — перший і останній варіант."""
     day = dt.date.fromisoformat(iso)
@@ -355,14 +370,18 @@ def summarize_day(vers, iso, now):
         return None
     nonempty = [i for i, (_, s) in enumerate(ser) if s]
     closed = day < now.date()
+    empty_t = dt.datetime.fromisoformat(empty_at) if empty_at else None          # коли джерело віддало цю добу порожньою (для нашої черги)
     if nonempty:
         i0 = nonempty[0]
-        first_t, first, last = ser[i0][0], ser[i0][1], ser[-1][1]
-        changes, kind = len(ser) - 1 - i0, "outages"
+        plan = ser[i0:]
+        if empty_t and empty_t < ser[i0][0]:                              # спершу «відключень нема», потім додали – це зміна, як у програмі
+            plan = [(empty_t, [])] + plan
+        first_t, first, last = plan[0][0], plan[0][1], plan[-1][1]
+        changes, kind = len(_no_flicker(plan)) - 1, "outages"
     else:
         if day > now.date():
             return {"date": iso, "kind": "open", "closed": False}
-        first_t, first, last, changes, kind = None, [], [], 0, "none"
+        first_t, first, last, changes, kind = empty_t, [], [], 0, "none"
     start = dt.datetime.combine(day, dt.time.min, tzinfo=TZ)
     # день неповний, якщо збирач почав стежити вже посеред доби: ранішніх версій ми не бачили, їх «зміни» не рахуємо за правду
     earliest = min(dt.datetime.fromisoformat(v["t"]) for v in vers if v["src"] == src)
@@ -383,7 +402,8 @@ def refresh_summary(sdata, vdata, now):
         old = days.get(iso)
         if old and old.get("closed") and old.get("frozen"):
             continue
-        s = summarize_day(vers, iso, now)
+        src = next((x for x in ("oper", "mirror", "gpv") if any(v["src"] == x for v in vers)), None)
+        s = summarize_day(vers, iso, now, vdata.get("empty_ok", {}).get(f"{src}|{iso}"))
         if s is None:
             continue
         if old:                                                       # доба закривається: зони, записані, поки вона була відкрита, не губимо
@@ -447,7 +467,28 @@ def _remember_first(dd, key):
         dd[key + "_first"] = dd[key]
 
 
-ZONE_KEYS = ("maybe", "maybe_first", "pale", "pale_first")
+ZONE_KEYS = ("maybe", "maybe_first", "pale", "pale_first", "zextra")
+
+
+def _zone_changes(vdata, dd, src, iso, cur, red_changed, now):
+    """Програма рахує зміною будь-яку зону; тут у zextra лічимо оновлення, де мінялась лише жовта чи бежева (червоні вже в changes).
+    Мигтіння (повернули за 30 хв) не рахується."""
+    zones = vdata.setdefault("zones", {})
+    key = f"{src}|{iso}"
+    seen = zones.get(key)
+    if seen is None:
+        zones[key] = {"cur": cur}
+        return
+    if seen["cur"] == cur:
+        return
+    undo = seen.pop("undo", None)
+    if not red_changed:
+        if undo and undo["cur"] == cur and (now - dt.datetime.fromisoformat(undo["t"])).total_seconds() <= FLICKER_S:
+            dd["zextra"] = max(0, dd.get("zextra", 0) - 1)
+        else:
+            dd["zextra"] = dd.get("zextra", 0) + 1
+            seen["undo"] = {"cur": seen["cur"], "t": now.isoformat(timespec="seconds")}
+    seen["cur"] = cur
 
 
 def record(out_dir, op, group, src, spans, updated, now, maybe=None, pale=None, known=None, confirmed=None):
@@ -458,10 +499,19 @@ def record(out_dir, op, group, src, spans, updated, now, maybe=None, pale=None, 
     sdata = _read(spath, {"v": 1, "op": op, "group": group, "days": {}})
     silent = known is not None and not known                # джерело відповіло порожнечею: версію не пишемо, але минулі доби закриваємо
     days, today_known = known_days(day_view(spans, now), vdata, src, spans, known, now)
+    before = next((v["days"] for v in reversed(vdata.get("versions", [])) if v["src"] == src), {})
     ch = False if silent else add_version(vdata, src, days, updated, now)
+    after = next((v["days"] for v in reversed(vdata.get("versions", [])) if v["src"] == src), {})
+    cutoff = (now.date() - dt.timedelta(days=KEEP_VERSION_DAYS)).isoformat()
+    for day in (now.date(), now.date() + dt.timedelta(days=1)):          # джерело віддало добу, а в нашої черги порожньо
+        iso = day.isoformat()
+        if (iso in (known or ()) or iso in (confirmed or ())) and not clip(spans, day):
+            vdata.setdefault("empty_ok", {}).setdefault(f"{src}|{iso}", now.isoformat(timespec="seconds"))
+    for name in ("empty_ok", "zones"):
+        for key in [k for k in vdata.get(name, {}) if k.split("|")[-1] < cutoff]:
+            del vdata[name][key]
     ch = prune_versions(vdata, now) or ch
     if confirmed is not None:                               # раз підтверджена доба такою й лишається (скасування – теж відповідь)
-        cutoff = (now.date() - dt.timedelta(days=KEEP_VERSION_DAYS)).isoformat()
         vdata["confirmed"] = sorted(d for d in set(vdata.get("confirmed", [])) | set(confirmed) if d >= cutoff)
     refresh_summary(sdata, vdata, now)
     # «можливі» відключення (жовта зона) пишемо окремим полем відкритих діб і лише в підсумок: у версії й у Ритм вони не потрапляють
@@ -471,6 +521,9 @@ def record(out_dir, op, group, src, spans, updated, now, maybe=None, pale=None, 
         dd = sdata["days"].get(iso)
         if dd is not None and not dd.get("closed"):
             day = dt.date.fromisoformat(iso)
+            if dd.get("src") == src:                             # лише основне джерело доби, інакше два джерела «міняли» б графік по черзі
+                _zone_changes(vdata, dd, src, iso, [clip(maybe, day), None if pale is None else clip(pale, day)],
+                              before.get(iso, []) != after.get(iso, []), now)
             dd["maybe"] = clip(maybe, day)
             _remember_first(dd, "maybe")
             if pale is not None:                                          # лише джерела, що віддають бліду зону (сайт оператора Миколаєва); в інших полів нема
@@ -576,7 +629,7 @@ def run(out_dir, ops="all", now=None, get=_get_json):
             index["gpv|" + url] = {"slug": slug}
             if res:
                 for group, sp in res[0].items():
-                    wrote = record(out_dir, slug, group, "gpv", sp["off"], res[1], now, sp.get("maybe")) or wrote
+                    wrote = record(out_dir, slug, group, "gpv", sp["off"], res[1], now, sp.get("maybe"), confirmed=sp.get("confirmed")) or wrote
     if ops == "all":
         try:
             groups = _call(get, SVB_BASE + "index.json").get("groups") or []
@@ -594,7 +647,7 @@ def run(out_dir, ops="all", now=None, get=_get_json):
                 ok[f"{slug}/{g}"] = res is not None
                 if res:
                     index["svb|" + reg] = {"slug": slug}
-                    wrote = record(out_dir, slug, g, "gpv", res[0]["off"], res[1], now) or wrote
+                    wrote = record(out_dir, slug, g, "gpv", res[0]["off"], res[1], now, confirmed=res[0].get("confirmed")) or wrote
     if index:
         wrote = _write(os.path.join(out_dir, "index.json"), {"v": 1, "ops": index}) or wrote
     wrote = heartbeat(out_dir, ok, now) or wrote

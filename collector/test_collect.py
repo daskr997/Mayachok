@@ -521,3 +521,53 @@ def test_quiet_days_are_all_recorded(tmp_path):
     assert all(days[k]["closed"] and not days[k]["partial"] for k in sorted(days)[1:-1])
     vers = json.load(open(tmp_path / "versions" / "x__1.1.json", encoding="utf-8"))["versions"]
     assert len(vers) <= 4                                                  # по одній на добу, старше 3 діб стирається
+
+
+def test_flicker_is_not_two_changes():
+    t = lambda h, m: dt.datetime(2026, 12, 1, h, m, tzinfo=c.TZ)
+    a, b = [[60, 120]], [[180, 240]]
+    assert len(c._no_flicker([(t(1, 0), a), (t(2, 0), b), (t(2, 15), a)])) == 1          # повернули за 15 хв
+    assert len(c._no_flicker([(t(1, 0), a), (t(2, 0), b), (t(3, 0), a)])) == 3           # за годину – це вже зміни
+
+
+def _day(tmp_path, op="mykolaiv", g="5.2"):
+    import glob
+    path = glob.glob(str(tmp_path / "schedules" / (op + "*.json")))[0]
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)["days"]
+
+
+def _at(h, m, d=1):
+    return dt.datetime(2026, 12, d, h, m, tzinfo=c.TZ)
+
+
+def _span(a, b, d=1):
+    return [(_at(a, 0, d), _at(b, 0, d))]
+
+
+def test_published_empty_then_added_is_a_change(tmp_path):
+    known = {"2026-12-01"}
+    c.record(str(tmp_path), "mykolaiv", "5.2", "oper", [], "u", _at(0, 7), [], [], known)
+    c.record(str(tmp_path), "mykolaiv", "5.2", "oper", _span(14, 17), "u", _at(11, 0), [], [], known)
+    d = _day(tmp_path)["2026-12-01"]
+    assert d["first"] == [] and d["last"] == [[840, 1020]] and d["changes"] == 1 and d["first_seen"].startswith("2026-12-01T00:07")
+
+
+def test_empty_without_confirmation_is_not_a_plan(tmp_path):
+    c.record(str(tmp_path), "mykolaiv", "5.2", "mirror", [], "u", _at(0, 7), [])
+    c.record(str(tmp_path), "mykolaiv", "5.2", "mirror", _span(14, 17), "u", _at(11, 0), [])
+    d = _day(tmp_path)["2026-12-01"]
+    assert d["first"] == [[840, 1020]] and d["changes"] == 0
+
+
+def test_yellow_only_update_is_counted(tmp_path):
+    off, known = _span(14, 17), {"2026-12-01"}
+    rec = lambda t, maybe, red=off: c.record(str(tmp_path), "mykolaiv", "5.2", "oper", red, "u", t, maybe, [], known)
+    rec(_at(1, 0), _span(8, 10))
+    rec(_at(5, 0), _span(8, 11))                       # жовта змінилась – одна зміна
+    assert _day(tmp_path)["2026-12-01"].get("zextra") == 1
+    rec(_at(5, 15), _span(8, 10))                      # повернули за 15 хв – мигтіння
+    assert _day(tmp_path)["2026-12-01"].get("zextra") == 0
+    rec(_at(9, 0), _span(8, 12), _span(14, 18))        # червона й жовта разом – це одна зміна, вже в changes
+    d = _day(tmp_path)["2026-12-01"]
+    assert d["changes"] == 1 and d.get("zextra") == 0
