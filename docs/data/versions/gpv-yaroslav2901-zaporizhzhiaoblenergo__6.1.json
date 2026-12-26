@@ -2,9 +2,14 @@
  "confirmed": [
   "2026-12-26"
  ],
+ "empty_ok": {
+  "gpv|2026-12-26": "2026-12-26T17:45:21+02:00"
+ },
  "group": "6.1",
  "op": "gpv-yaroslav2901-zaporizhzhiaoblenergo",
- "suspect": {},
+ "suspect": {
+  "gpv": "2026-12-26T17:45:21+02:00"
+ },
  "v": 1,
  "versions": [
   {
