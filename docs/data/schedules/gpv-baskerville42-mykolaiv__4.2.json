@@ -381,11 +381,12 @@
   },
   "2026-12-27": {
    "changes": 0,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-27",
    "diverge_min": 0,
    "first": [],
    "first_seen": "2026-12-26T21:45+02:00",
+   "frozen": true,
    "kind": "none",
    "last": [],
    "maybe": [
@@ -515,10 +516,10 @@
  "group": "4.2",
  "op": "gpv-baskerville42-mykolaiv",
  "stats": {
-  "avg_match": 7,
+  "avg_match": 22,
   "changed_days": 5,
-  "changed_pct": 100,
-  "days": 5
+  "changed_pct": 83,
+  "days": 6
  },
  "v": 1
 }

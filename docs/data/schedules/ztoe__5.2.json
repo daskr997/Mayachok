@@ -817,11 +817,12 @@
   },
   "2026-12-27": {
    "changes": 0,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-27",
    "diverge_min": 0,
    "first": [],
    "first_seen": "2026-12-26T22:00+02:00",
+   "frozen": true,
    "kind": "none",
    "last": [],
    "maybe": [],
@@ -865,10 +866,10 @@
  "group": "5.2",
  "op": "ztoe",
  "stats": {
-  "avg_match": 70,
+  "avg_match": 71,
   "changed_days": 11,
-  "changed_pct": 61,
-  "days": 18
+  "changed_pct": 58,
+  "days": 19
  },
  "v": 1
 }

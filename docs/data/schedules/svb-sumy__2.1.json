@@ -336,11 +336,12 @@
   },
   "2026-12-27": {
    "changes": 0,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-27",
    "diverge_min": 0,
    "first": [],
    "first_seen": "2026-12-27T00:15+02:00",
+   "frozen": true,
    "kind": "none",
    "last": [],
    "maybe": [],
@@ -392,10 +393,10 @@
  "group": "2.1",
  "op": "svb-sumy",
  "stats": {
-  "avg_match": 79,
+  "avg_match": 81,
   "changed_days": 4,
-  "changed_pct": 50,
-  "days": 8
+  "changed_pct": 44,
+  "days": 9
  },
  "v": 1
 }

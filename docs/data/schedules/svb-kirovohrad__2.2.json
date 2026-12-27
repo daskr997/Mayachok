@@ -378,7 +378,7 @@
   },
   "2026-12-27": {
    "changes": 1,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-27",
    "diverge_min": 0,
    "first": [
@@ -388,6 +388,7 @@
     ]
    ],
    "first_seen": "2026-12-26T22:45+02:00",
+   "frozen": true,
    "kind": "outages",
    "last": [],
    "maybe": [],
@@ -447,10 +448,10 @@
  "group": "2.2",
  "op": "svb-kirovohrad",
  "stats": {
-  "avg_match": 32,
-  "changed_days": 7,
-  "changed_pct": 88,
-  "days": 8
+  "avg_match": 29,
+  "changed_days": 8,
+  "changed_pct": 89,
+  "days": 9
  },
  "v": 1
 }

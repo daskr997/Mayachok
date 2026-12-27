@@ -604,7 +604,7 @@
   },
   "2026-12-27": {
    "changes": 2,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-27",
    "diverge_min": 0,
    "first": [
@@ -618,6 +618,7 @@
     ]
    ],
    "first_seen": "2026-12-26T21:30+02:00",
+   "frozen": true,
    "kind": "outages",
    "last": [],
    "maybe": [],
@@ -688,10 +689,10 @@
  "group": "4.1",
  "op": "gpv-baskerville42-poltava",
  "stats": {
-  "avg_match": 39,
-  "changed_days": 10,
+  "avg_match": 35,
+  "changed_days": 11,
   "changed_pct": 100,
-  "days": 10
+  "days": 11
  },
  "v": 1
 }
