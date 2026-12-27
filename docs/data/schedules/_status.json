@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-27T03:45+02:00",
+ "checked": "2026-12-27T04:00+02:00",
  "ok": {
   "dtek-dnem/mirror": true,
   "dtek-kem/mirror": true,
@@ -78,8 +78,8 @@
   "svb-sumy/6.2": true,
   "svb-vinnytsia/1.1": true,
   "svb-vinnytsia/1.2": true,
-  "svb-vinnytsia/2.1": true,
-  "svb-vinnytsia/2.2": true,
+  "svb-vinnytsia/2.1": false,
+  "svb-vinnytsia/2.2": false,
   "svb-vinnytsia/3.1": true,
   "svb-vinnytsia/3.2": true,
   "svb-vinnytsia/4.1": true,
