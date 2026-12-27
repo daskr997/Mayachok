@@ -1106,12 +1106,7 @@
    "first_seen": "2026-12-26T21:30+02:00",
    "kind": "outages",
    "last": [],
-   "maybe": [
-    [
-     1230,
-     1260
-    ]
-   ],
+   "maybe": [],
    "maybe_first": [
     [
      540,
@@ -1133,7 +1128,7 @@
    },
    "pre": true,
    "src": "gpv",
-   "zextra": 1
+   "zextra": 2
   }
  },
  "group": "6.1",
