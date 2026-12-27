@@ -813,7 +813,7 @@
    "src": "mirror"
   },
   "2026-12-27": {
-   "changes": 7,
+   "changes": 8,
    "closed": false,
    "date": "2026-12-27",
    "diverge_min": 0,
@@ -832,14 +832,14 @@
    "last": [
     [
      1260,
-     1320
+     1290
     ]
    ],
    "maybe": [],
    "partial": false,
    "pct": 0,
    "per_src": {
-    "mirror": 7
+    "mirror": 8
    },
    "pre": true,
    "src": "mirror"
