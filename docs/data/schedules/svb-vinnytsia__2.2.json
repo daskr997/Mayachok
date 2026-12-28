@@ -277,7 +277,7 @@
   },
   "2026-12-28": {
    "changes": 4,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-28",
    "diverge_min": 0,
    "first": [
@@ -291,6 +291,7 @@
     ]
    ],
    "first_seen": "2026-12-28T04:15+02:00",
+   "frozen": true,
    "kind": "outages",
    "last": [
     [
@@ -340,9 +341,9 @@
  "op": "svb-vinnytsia",
  "stats": {
   "avg_match": 47,
-  "changed_days": 6,
-  "changed_pct": 67,
-  "days": 9
+  "changed_days": 7,
+  "changed_pct": 70,
+  "days": 10
  },
  "v": 1
 }

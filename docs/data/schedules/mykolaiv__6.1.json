@@ -1249,7 +1249,7 @@
   },
   "2026-12-28": {
    "changes": 1,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-28",
    "diverge_min": 60,
    "first": [
@@ -1267,6 +1267,7 @@
     ]
    ],
    "first_seen": "2026-12-27T21:00+02:00",
+   "frozen": true,
    "kind": "outages",
    "last": [
     [
@@ -1479,10 +1480,10 @@
  "group": "6.1",
  "op": "mykolaiv",
  "stats": {
-  "avg_match": 47,
-  "changed_days": 16,
-  "changed_pct": 80,
-  "days": 20
+  "avg_match": 48,
+  "changed_days": 17,
+  "changed_pct": 81,
+  "days": 21
  },
  "v": 1
 }
