@@ -588,3 +588,27 @@ def test_index_keeps_known_sources_when_listing_fails(tmp_path):
     broken[0] = True
     c.run(str(tmp_path), "all", now=T(7, 11), get=get)
     assert "gpv|" + url in load(tmp_path, "../index.json")["ops"]
+
+def test_svitlobot_backup_regions_are_kept_apart_from_gpv(tmp_path):
+    regions = ["lviv", "rivne", "zakarpattia", "ivano_frankivsk", "chernihiv", "mykolaiv", "kyiv", "dnipro_cek"]
+    assert set(regions) <= set(c.SVB_REGIONS) and len(set(c.SVB_REGIONS)) == len(c.SVB_REGIONS) == 23
+    svb_index = {"groups": [{"region": r, "group": "1.1"} for r in regions]}
+    fresh = {"updated_at": "2026-12-07T09:00:00+02:00", "days": [{"date": "2026-12-07", "slots": [0] * 12 + [1] + [0] * 11}]}
+    old = dict(fresh, source_updated_at="2026-12-01T09:00:00+02:00")          # автор давно не оновлював: не пишемо
+
+    def get(u, headers=None):
+        if u.endswith("Svitlobot-official/timetables/main/index.json"):
+            return svb_index
+        if "Svitlobot-official" in u:
+            return old if "/lviv/" in u else fresh
+        if u.endswith("/index.json"):
+            return {"sources": []}
+        if u.startswith("https://api.github.com"):
+            return []
+        raise OSError("no")
+    c.record(str(tmp_path), "gpv-x-rivneoblenergo", "1.1", "gpv", [span(7, 8, 9)], None, T(7, 9))
+    assert c.run(str(tmp_path), "all", now=T(7, 10), get=get)
+    ops = load(tmp_path, "../index.json")["ops"]
+    assert {k for k in ops if k.startswith("svb|")} == {"svb|" + r for r in regions if r != "lviv"}
+    assert load(tmp_path, "svb-rivne__1.1.json")["days"]["2026-12-07"]["first"] == [[720, 780]]
+    assert load(tmp_path, "gpv-x-rivneoblenergo__1.1.json")["days"]["2026-12-07"]["last"] == [[480, 540]]   # чужу історію не чіпає
