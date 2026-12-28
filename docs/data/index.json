@@ -114,20 +114,65 @@
   "mykolaiv": {
    "slug": "mykolaiv"
   },
+  "svb|cherkasy": {
+   "slug": "svb-cherkasy"
+  },
+  "svb|chernihiv": {
+   "slug": "svb-chernihiv"
+  },
   "svb|chernivtsi": {
    "slug": "svb-chernivtsi"
+  },
+  "svb|dnipro_cek": {
+   "slug": "svb-dnipro_cek"
+  },
+  "svb|dnipro_dtek": {
+   "slug": "svb-dnipro_dtek"
+  },
+  "svb|ivano_frankivsk": {
+   "slug": "svb-ivano_frankivsk"
+  },
+  "svb|kharkiv": {
+   "slug": "svb-kharkiv"
+  },
+  "svb|khmelnytskyi": {
+   "slug": "svb-khmelnytskyi"
   },
   "svb|kirovohrad": {
    "slug": "svb-kirovohrad"
   },
+  "svb|kyiv": {
+   "slug": "svb-kyiv"
+  },
+  "svb|kyiv_oblast": {
+   "slug": "svb-kyiv_oblast"
+  },
+  "svb|mykolaiv": {
+   "slug": "svb-mykolaiv"
+  },
+  "svb|odesa": {
+   "slug": "svb-odesa"
+  },
+  "svb|poltava": {
+   "slug": "svb-poltava"
+  },
   "svb|sumy": {
    "slug": "svb-sumy"
+  },
+  "svb|ternopil": {
+   "slug": "svb-ternopil"
   },
   "svb|vinnytsia": {
    "slug": "svb-vinnytsia"
   },
   "svb|volyn": {
    "slug": "svb-volyn"
+  },
+  "svb|zaporizhzhia": {
+   "slug": "svb-zaporizhzhia"
+  },
+  "svb|zhytomyr": {
+   "slug": "svb-zhytomyr"
   },
   "ztoe": {
    "slug": "ztoe"
