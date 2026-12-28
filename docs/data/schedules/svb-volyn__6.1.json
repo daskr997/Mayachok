@@ -158,7 +158,7 @@
   },
   "2026-12-28": {
    "changes": 2,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-28",
    "diverge_min": 0,
    "first": [
@@ -172,6 +172,7 @@
     ]
    ],
    "first_seen": "2026-12-27T22:15+02:00",
+   "frozen": true,
    "kind": "outages",
    "last": [
     [
@@ -224,10 +225,10 @@
  "group": "6.1",
  "op": "svb-volyn",
  "stats": {
-  "avg_match": 25,
-  "changed_days": 3,
-  "changed_pct": 75,
-  "days": 4
+  "avg_match": 33,
+  "changed_days": 4,
+  "changed_pct": 80,
+  "days": 5
  },
  "v": 1
 }
