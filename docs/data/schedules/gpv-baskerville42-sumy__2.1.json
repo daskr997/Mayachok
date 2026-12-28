@@ -179,6 +179,94 @@
    },
    "pre": true,
    "src": "gpv"
+  },
+  "2026-12-28": {
+   "changes": 0,
+   "closed": false,
+   "date": "2026-12-28",
+   "diverge_min": 0,
+   "first": [
+    [
+     660,
+     720
+    ],
+    [
+     840,
+     1080
+    ],
+    [
+     1200,
+     1440
+    ]
+   ],
+   "first_seen": "2026-12-28T23:00+02:00",
+   "kind": "outages",
+   "last": [
+    [
+     660,
+     720
+    ],
+    [
+     840,
+     1080
+    ],
+    [
+     1200,
+     1440
+    ]
+   ],
+   "maybe": [],
+   "partial": true,
+   "pct": 100,
+   "per_src": {
+    "gpv": 0
+   },
+   "pre": false,
+   "src": "gpv"
+  },
+  "2026-12-29": {
+   "changes": 0,
+   "closed": false,
+   "date": "2026-12-29",
+   "diverge_min": 0,
+   "first": [
+    [
+     240,
+     480
+    ],
+    [
+     600,
+     840
+    ],
+    [
+     960,
+     1200
+    ]
+   ],
+   "first_seen": "2026-12-28T23:00+02:00",
+   "kind": "outages",
+   "last": [
+    [
+     240,
+     480
+    ],
+    [
+     600,
+     840
+    ],
+    [
+     960,
+     1200
+    ]
+   ],
+   "maybe": [],
+   "partial": false,
+   "pct": 100,
+   "per_src": {
+    "gpv": 0
+   },
+   "pre": true,
+   "src": "gpv"
   }
  },
  "group": "2.1",

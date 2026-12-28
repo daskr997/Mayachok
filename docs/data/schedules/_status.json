@@ -1,12 +1,12 @@
 {
- "checked": "2026-12-28T22:45+02:00",
+ "checked": "2026-12-28T23:00+02:00",
  "ok": {
   "dtek-dnem/mirror": true,
   "dtek-kem/mirror": true,
   "dtek-krem/mirror": true,
   "dtek-oem/mirror": true,
   "gpv-baskerville42-cherkasy": true,
-  "gpv-baskerville42-chernihiv": false,
+  "gpv-baskerville42-chernihiv": true,
   "gpv-baskerville42-chernivtsi": true,
   "gpv-baskerville42-dnipro": true,
   "gpv-baskerville42-ivano-frankivsk": false,
@@ -20,7 +20,7 @@
   "gpv-baskerville42-odesa": true,
   "gpv-baskerville42-poltava": true,
   "gpv-baskerville42-rivne": false,
-  "gpv-baskerville42-sumy": false,
+  "gpv-baskerville42-sumy": true,
   "gpv-baskerville42-ternopil": true,
   "gpv-baskerville42-volyn": true,
   "gpv-baskerville42-zakarpattia": false,
