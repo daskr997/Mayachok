@@ -1166,7 +1166,7 @@
    "zextra": 1
   },
   "2026-12-28": {
-   "changes": 4,
+   "changes": 5,
    "closed": false,
    "date": "2026-12-28",
    "diverge_min": 0,
@@ -1193,7 +1193,7 @@
     ],
     [
      1080,
-     1260
+     1200
     ]
    ],
    "maybe": [
@@ -1202,8 +1202,8 @@
      990
     ],
     [
-     1260,
-     1290
+     1200,
+     1230
     ]
    ],
    "maybe_first": [
@@ -1221,9 +1221,9 @@
     ]
    ],
    "partial": false,
-   "pct": 38,
+   "pct": 43,
    "per_src": {
-    "gpv": 4
+    "gpv": 5
    },
    "pre": true,
    "src": "gpv"
