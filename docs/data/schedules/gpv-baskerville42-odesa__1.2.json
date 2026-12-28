@@ -588,6 +588,29 @@
    },
    "pre": true,
    "src": "gpv"
+  },
+  "2026-12-29": {
+   "changes": 1,
+   "closed": false,
+   "date": "2026-12-29",
+   "diverge_min": 0,
+   "first": [],
+   "first_seen": "2026-12-28T00:15+02:00",
+   "kind": "outages",
+   "last": [
+    [
+     480,
+     630
+    ]
+   ],
+   "maybe": [],
+   "partial": false,
+   "pct": 0,
+   "per_src": {
+    "gpv": 0
+   },
+   "pre": true,
+   "src": "gpv"
   }
  },
  "group": "1.2",
