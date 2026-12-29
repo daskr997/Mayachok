@@ -243,7 +243,7 @@
   },
   "2026-12-29": {
    "changes": 4,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-29",
    "diverge_min": 0,
    "first": [
@@ -257,6 +257,7 @@
     ]
    ],
    "first_seen": "2026-12-28T21:00+02:00",
+   "frozen": true,
    "kind": "outages",
    "last": [
     [
@@ -313,10 +314,10 @@
  "group": "3",
  "op": "svb-chernivtsi",
  "stats": {
-  "avg_match": 21,
-  "changed_days": 6,
-  "changed_pct": 86,
-  "days": 7
+  "avg_match": 19,
+  "changed_days": 7,
+  "changed_pct": 88,
+  "days": 8
  },
  "v": 1
 }

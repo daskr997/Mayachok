@@ -540,11 +540,12 @@
   },
   "2026-12-29": {
    "changes": 0,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-29",
    "diverge_min": 0,
    "first": [],
    "first_seen": "2026-12-29T05:46+02:00",
+   "frozen": true,
    "kind": "none",
    "last": [],
    "maybe": [],
@@ -555,15 +556,33 @@
    },
    "pre": false,
    "src": "gpv"
+  },
+  "2026-12-30": {
+   "changes": 0,
+   "closed": false,
+   "date": "2026-12-30",
+   "diverge_min": 0,
+   "first": [],
+   "first_seen": "2026-12-29T22:15+02:00",
+   "kind": "none",
+   "last": [],
+   "maybe": [],
+   "partial": false,
+   "pct": 100,
+   "per_src": {
+    "gpv": 0
+   },
+   "pre": true,
+   "src": "gpv"
   }
  },
  "group": "3.2",
  "op": "gpv-yaroslav2901-ternopiloblenerho",
  "stats": {
-  "avg_match": 32,
+  "avg_match": 36,
   "changed_days": 15,
-  "changed_pct": 88,
-  "days": 17
+  "changed_pct": 83,
+  "days": 18
  },
  "v": 1
 }
