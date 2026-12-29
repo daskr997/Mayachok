@@ -170,12 +170,7 @@
      1440
     ]
    ],
-   "maybe": [
-    [
-     960,
-     990
-    ]
-   ],
+   "maybe": [],
    "maybe_first": [
     [
      960,
@@ -188,7 +183,8 @@
     "gpv": 0
    },
    "pre": true,
-   "src": "gpv"
+   "src": "gpv",
+   "zextra": 1
   }
  },
  "group": "6",
