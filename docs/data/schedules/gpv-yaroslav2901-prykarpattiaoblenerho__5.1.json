@@ -515,11 +515,30 @@
   },
   "2026-12-29": {
    "changes": 0,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-29",
    "diverge_min": 0,
    "first": [],
    "first_seen": "2026-12-29T00:15+02:00",
+   "frozen": true,
+   "kind": "none",
+   "last": [],
+   "maybe": [],
+   "partial": false,
+   "pct": 100,
+   "per_src": {
+    "gpv": 0
+   },
+   "pre": false,
+   "src": "gpv"
+  },
+  "2026-12-30": {
+   "changes": 0,
+   "closed": false,
+   "date": "2026-12-30",
+   "diverge_min": 0,
+   "first": [],
+   "first_seen": "2026-12-30T00:15+02:00",
    "kind": "none",
    "last": [],
    "maybe": [],
@@ -535,10 +554,10 @@
  "group": "5.1",
  "op": "gpv-yaroslav2901-prykarpattiaoblenerho",
  "stats": {
-  "avg_match": 67,
+  "avg_match": 69,
   "changed_days": 10,
-  "changed_pct": 59,
-  "days": 17
+  "changed_pct": 56,
+  "days": 18
  },
  "v": 1
 }
