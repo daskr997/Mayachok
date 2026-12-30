@@ -1302,7 +1302,7 @@
    "zextra": 1
   },
   "2026-12-30": {
-   "changes": 0,
+   "changes": 1,
    "closed": false,
    "date": "2026-12-30",
    "diverge_min": 0,
@@ -1327,10 +1327,6 @@
    "first_seen": "2026-12-29T21:45+02:00",
    "kind": "outages",
    "last": [
-    [
-     360,
-     420
-    ],
     [
      690,
      840
@@ -1373,9 +1369,9 @@
     ]
    ],
    "partial": false,
-   "pct": 100,
+   "pct": 85,
    "per_src": {
-    "gpv": 0
+    "gpv": 1
    },
    "pre": true,
    "src": "gpv"
