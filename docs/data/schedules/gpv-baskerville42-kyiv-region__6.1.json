@@ -752,7 +752,7 @@
   },
   "2026-12-29": {
    "changes": 2,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-29",
    "diverge_min": 0,
    "first": [
@@ -770,6 +770,7 @@
     ]
    ],
    "first_seen": "2026-12-28T23:45+02:00",
+   "frozen": true,
    "kind": "outages",
    "last": [
     [
@@ -793,15 +794,67 @@
    },
    "pre": true,
    "src": "gpv"
+  },
+  "2026-12-30": {
+   "changes": 0,
+   "closed": false,
+   "date": "2026-12-30",
+   "diverge_min": 0,
+   "first": [
+    [
+     0,
+     390
+    ],
+    [
+     420,
+     540
+    ],
+    [
+     600,
+     1140
+    ],
+    [
+     1230,
+     1440
+    ]
+   ],
+   "first_seen": "2026-12-30T09:15+02:00",
+   "kind": "outages",
+   "last": [
+    [
+     0,
+     390
+    ],
+    [
+     420,
+     540
+    ],
+    [
+     600,
+     1140
+    ],
+    [
+     1230,
+     1440
+    ]
+   ],
+   "maybe": [],
+   "partial": false,
+   "pct": 100,
+   "per_src": {
+    "gpv": 0
+   },
+   "pre": false,
+   "src": "gpv"
   }
  },
  "group": "6.1",
  "op": "gpv-baskerville42-kyiv-region",
  "stats": {
   "avg_match": 69,
-  "changed_days": 17,
-  "changed_pct": 94,
-  "days": 18
+  "changed_days": 18,
+  "changed_pct": 95,
+  "days": 19
  },
  "v": 1
 }
