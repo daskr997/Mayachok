@@ -8,7 +8,7 @@
 Файли (усе в --out, зазвичай docs/data):
   schedules/<op>__<група>.json  — підсумок для програми: days (30 діб) і stats
   versions/<op>__<група>.json   — сирі версії за останні 3 доби (додаються лише коли щось змінилось)
-  schedules/_status.json        — «збирач живий»: час останньої перевірки й які джерела відповіли
+  schedules/_status.json        — «збирач живий»: час останньої перевірки й які джерела відповіли (ok), а для тих, що ні, – чому (why)
 
 Лише стандартна бібліотека + requests. Нічого не вигадуємо: джерело не відповіло — версія не пишеться.
 """
@@ -133,6 +133,41 @@ def parse_gpv_all(data, now):
                     g[spec[0]].append((base + dt.timedelta(hours=int(hk) - 1, minutes=spec[1]),
                                        base + dt.timedelta(hours=int(hk) - 1, minutes=spec[2])))
     return {g: {"off": merge(v["off"]), "maybe": merge(v["maybe"]), "confirmed": v["confirmed"]} for g, v in raw.items()}, data.get("lastUpdated")
+
+
+# ── чому джерело не взяли ──
+# Коди в _status.json → why: error – не скачався чи не читається; source_error – джерело саме повідомляє про збій;
+# stale – давно не оновлювалось; no_today – свіже, але на сьогодні в ньому нічого нема («графіка нема»).
+def why_mirror(data):
+    """Причина для parse_mirror, що повернув None."""
+    if not isinstance(data, dict):
+        return "error"
+    if (data.get("status") or {}).get("ok", True) is False:
+        return "source_error"
+    return "stale"
+
+
+def why_gpv(data, now):
+    """Причина для parse_gpv_all, що повернув None."""
+    if not isinstance(data, dict) or not isinstance(data.get("fact"), dict):
+        return "error"
+    if (data.get("lastUpdateStatus") or {}).get("ok") is False:
+        return "source_error"
+    try:
+        u = dt.datetime.strptime(str(data["fact"].get("update")), "%d.%m.%Y %H:%M").replace(tzinfo=TZ)
+        if now - u > dt.timedelta(hours=GPV_STALE_H):
+            return "stale"
+    except Exception:
+        if _stale(data.get("lastUpdated"), now):
+            return "stale"
+    return "no_today"
+
+
+def why_svb(data, now):
+    """Причина для parse_svb, що повернув None."""
+    if not isinstance(data, dict) or not isinstance(data.get("days"), list):
+        return "error"
+    return "stale" if _stale(data.get("source_updated_at") or data.get("updated_at"), now) else "no_today"
 
 
 def parse_svb(data, now):
@@ -539,16 +574,16 @@ def record(out_dir, op, group, src, spans, updated, now, maybe=None, pale=None, 
     return ch or a or b
 
 
-def heartbeat(out_dir, ok, now):
+def heartbeat(out_dir, ok, now, why=None):
     path = os.path.join(out_dir, "schedules", "_status.json")
     old = _read(path, {})
     try:
         age = (now - dt.datetime.fromisoformat(old["checked"])).total_seconds() / 60
     except Exception:
         age = 10 ** 6
-    if age < HEARTBEAT_MIN and old.get("ok") == ok:
+    if age < HEARTBEAT_MIN and old.get("ok") == ok and old.get("why", {}) == (why or {}):
         return False
-    return _write(path, {"v": 1, "checked": now.isoformat(timespec="minutes"), "ok": ok})
+    return _write(path, {"v": 1, "checked": now.isoformat(timespec="minutes"), "ok": ok, "why": why or {}})
 
 
 # ───────────────────────── мережа ─────────────────────────
@@ -597,7 +632,7 @@ def _known_ops(path):
 def run(out_dir, ops="all", now=None, get=_get_json):
     """ops: "all" (усе дзеркало + ГПВ) або імена дзеркальних операторів через кому."""
     now = now or dt.datetime.now(TZ)
-    ok, wrote, index = {}, False, {}
+    ok, why, wrote, index = {}, {}, False, {}
     mirror_ops = []
     if ops == "all":
         try:
@@ -611,10 +646,14 @@ def run(out_dir, ops="all", now=None, get=_get_json):
     for op in mirror_ops:
         mir = oper = None
         try:
-            mir = parse_mirror(_call(get, MIRROR + f"{op}.json"), now)
+            data = _call(get, MIRROR + f"{op}.json")
+            mir = parse_mirror(data, now)
             ok[f"{op}/mirror"] = mir is not None
+            if mir is None:
+                why[f"{op}/mirror"] = why_mirror(data)
         except Exception as e:
             ok[f"{op}/mirror"] = False
+            why[f"{op}/mirror"] = "error"
             print(f"mirror {op}: {e}", file=sys.stderr)
         if op == "mykolaiv":
             try:
@@ -623,6 +662,7 @@ def run(out_dir, ops="all", now=None, get=_get_json):
                 ok[f"{op}/oper"] = True
             except Exception as e:
                 ok[f"{op}/oper"] = False
+                why[f"{op}/oper"] = "error"
                 print(f"operator {op}: {e}", file=sys.stderr)
         index[op] = {"slug": op}
         for src, res in (("mirror", mir), ("oper", oper)):
@@ -634,9 +674,13 @@ def run(out_dir, ops="all", now=None, get=_get_json):
     if ops == "all":
         for slug, url in list_gpv(get):
             try:
-                res = parse_gpv_all(_call(get, url), now)
+                data = _call(get, url)
+                res = parse_gpv_all(data, now)
+                if res is None:
+                    why[slug] = why_gpv(data, now)
             except Exception as e:
                 res = None
+                why[slug] = "error"
                 print(f"gpv {slug}: {e}", file=sys.stderr)
             ok[slug] = res is not None
             index["gpv|" + url] = {"slug": slug}
@@ -653,9 +697,13 @@ def run(out_dir, ops="all", now=None, get=_get_json):
             slug = "svb-" + reg
             for g in sorted({str(x["group"]) for x in groups if x.get("region") == reg and x.get("group")}):
                 try:
-                    res = parse_svb(_call(get, SVB_BASE + f"{reg}/{g}.json"), now)
+                    data = _call(get, SVB_BASE + f"{reg}/{g}.json")
+                    res = parse_svb(data, now)
+                    if res is None:
+                        why[f"{slug}/{g}"] = why_svb(data, now)
                 except Exception as e:
                     res = None
+                    why[f"{slug}/{g}"] = "error"
                     print(f"svb {reg}/{g}: {e}", file=sys.stderr)
                 ok[f"{slug}/{g}"] = res is not None
                 if res:
@@ -665,7 +713,7 @@ def run(out_dir, ops="all", now=None, get=_get_json):
         path = os.path.join(out_dir, "index.json")
         # не отримали список (GitHub не відповів) – раніше відомі джерела з покажчика не викидаємо: інакше програма пише E-COL-03
         wrote = _write(path, {"v": 1, "ops": {**_known_ops(path), **index}}) or wrote
-    wrote = heartbeat(out_dir, ok, now) or wrote
+    wrote = heartbeat(out_dir, ok, now, why) or wrote
     return wrote
 
 

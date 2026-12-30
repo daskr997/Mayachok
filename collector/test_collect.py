@@ -612,3 +612,53 @@ def test_svitlobot_backup_regions_are_kept_apart_from_gpv(tmp_path):
     assert {k for k in ops if k.startswith("svb|")} == {"svb|" + r for r in regions if r != "lviv"}
     assert load(tmp_path, "svb-rivne__1.1.json")["days"]["2026-12-07"]["first"] == [[720, 780]]
     assert load(tmp_path, "gpv-x-rivneoblenergo__1.1.json")["days"]["2026-12-07"]["last"] == [[480, 540]]   # чужу історію не чіпає
+
+
+# ── чому джерело не взяли (why у _status.json) ──
+def test_why_gpv_reasons():
+    now = T(7, 10)
+    assert c.why_gpv(None, now) == "error" and c.why_gpv({"x": 1}, now) == "error"
+    bad = gpv_file(day_ts(7))
+    bad["lastUpdateStatus"] = {"ok": False}
+    assert c.why_gpv(bad, now) == "source_error"
+    assert c.why_gpv(gpv_file(day_ts(5), "01.12.2026 09:00"), now) == "stale"
+    assert c.why_gpv(gpv_file(day_ts(5)), now) == "no_today"
+    assert c.why_gpv({"lastUpdated": T(7, 9).isoformat(), "fact": {"update": None, "data": {}}}, now) == "no_today"
+    assert c.why_gpv({"lastUpdated": T(1, 9).isoformat(), "fact": {"update": None, "data": {}}}, now) == "stale"
+
+
+def test_why_svb_and_mirror_reasons():
+    now = T(7, 10)
+    assert c.why_svb(None, now) == "error"
+    assert c.why_svb({"updated_at": "2026-12-01T09:00:00+02:00", "days": []}, now) == "stale"
+    assert c.why_svb({"updated_at": "2026-12-07T09:00:00+02:00", "days": []}, now) == "no_today"
+    assert c.why_mirror([]) == "error"
+    assert c.why_mirror({"status": {"ok": False}}) == "source_error"
+    assert c.why_mirror(mirror_data("2026-12-01T09:00:00+02:00")) == "stale"
+
+
+def test_status_says_why_only_for_failed_sources(tmp_path):
+    base = "https://raw.githubusercontent.com/x/y/main/data/"
+    names = ["Good.json", "Empty.json", "Gone.json"]
+
+    def get(u, headers=None):
+        if u.startswith("https://api.github.com/repos/yaroslav2901"):
+            return [{"type": "file", "name": n, "download_url": base + n} for n in names]
+        if u == base + "Good.json":
+            return gpv_file(day_ts(7))
+        if u == base + "Empty.json":
+            return {"lastUpdated": T(7, 9).isoformat(), "fact": {"update": None, "data": {}}}
+        raise OSError("нема")
+    c.run(str(tmp_path), "all", now=T(7, 10), get=get)
+    st = load(tmp_path, "_status.json")
+    assert st["ok"]["gpv-yaroslav2901-good"] is True and "gpv-yaroslav2901-good" not in st["why"]
+    assert st["why"]["gpv-yaroslav2901-empty"] == "no_today"
+    assert st["why"]["gpv-yaroslav2901-gone"] == "error"
+    assert set(st["why"]) == {k for k, v in st["ok"].items() if not v}
+
+
+def test_heartbeat_written_when_reason_changes(tmp_path):
+    assert c.heartbeat(str(tmp_path), {"a": False}, T(7, 10), {"a": "stale"})
+    assert not c.heartbeat(str(tmp_path), {"a": False}, T(7, 10, 15), {"a": "stale"})
+    assert c.heartbeat(str(tmp_path), {"a": False}, T(7, 10, 30), {"a": "error"})
+
