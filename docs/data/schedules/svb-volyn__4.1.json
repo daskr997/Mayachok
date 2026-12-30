@@ -228,11 +228,30 @@
   },
   "2026-12-30": {
    "changes": 0,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-30",
    "diverge_min": 0,
    "first": [],
    "first_seen": "2026-12-30T00:15+02:00",
+   "frozen": true,
+   "kind": "none",
+   "last": [],
+   "maybe": [],
+   "partial": false,
+   "pct": 100,
+   "per_src": {
+    "gpv": 0
+   },
+   "pre": false,
+   "src": "gpv"
+  },
+  "2026-12-31": {
+   "changes": 0,
+   "closed": false,
+   "date": "2026-12-31",
+   "diverge_min": 0,
+   "first": [],
+   "first_seen": "2026-12-31T00:15+02:00",
    "kind": "none",
    "last": [],
    "maybe": [],
@@ -248,10 +267,10 @@
  "group": "4.1",
  "op": "svb-volyn",
  "stats": {
-  "avg_match": 35,
+  "avg_match": 43,
   "changed_days": 5,
-  "changed_pct": 71,
-  "days": 7
+  "changed_pct": 62,
+  "days": 8
  },
  "v": 1
 }

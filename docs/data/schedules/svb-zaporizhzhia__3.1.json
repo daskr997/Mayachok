@@ -26,7 +26,7 @@
   },
   "2026-12-30": {
    "changes": 4,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-30",
    "diverge_min": 0,
    "first": [
@@ -40,6 +40,7 @@
     ]
    ],
    "first_seen": "2026-12-29T22:15+02:00",
+   "frozen": true,
    "kind": "outages",
    "last": [
     [
@@ -55,15 +56,59 @@
    },
    "pre": true,
    "src": "gpv"
+  },
+  "2026-12-31": {
+   "changes": 0,
+   "closed": false,
+   "date": "2026-12-31",
+   "diverge_min": 0,
+   "first": [
+    [
+     0,
+     270
+    ],
+    [
+     510,
+     810
+    ],
+    [
+     1050,
+     1350
+    ]
+   ],
+   "first_seen": "2026-12-31T00:15+02:00",
+   "kind": "outages",
+   "last": [
+    [
+     0,
+     270
+    ],
+    [
+     510,
+     810
+    ],
+    [
+     1050,
+     1350
+    ]
+   ],
+   "maybe": [],
+   "partial": false,
+   "pct": 100,
+   "per_src": {
+    "gpv": 0
+   },
+   "pre": false,
+   "src": "gpv"
   }
  },
  "group": "3.1",
  "op": "svb-zaporizhzhia",
  "stats": {
-  "avg_match": 0,
-  "changed_days": 1,
+  "avg_match": 2,
+  "changed_days": 2,
   "changed_pct": 100,
-  "days": 1
+  "days": 2
  },
  "v": 1
 }

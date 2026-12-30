@@ -475,7 +475,7 @@
   },
   "2026-12-30": {
    "changes": 1,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-30",
    "diverge_min": 0,
    "first": [
@@ -493,6 +493,7 @@
     ]
    ],
    "first_seen": "2026-12-29T22:00+02:00",
+   "frozen": true,
    "kind": "outages",
    "last": [
     [
@@ -520,15 +521,83 @@
    },
    "pre": true,
    "src": "gpv"
+  },
+  "2026-12-31": {
+   "changes": 0,
+   "closed": false,
+   "date": "2026-12-31",
+   "diverge_min": 0,
+   "first": [
+    [
+     120,
+     300
+    ],
+    [
+     360,
+     480
+    ],
+    [
+     540,
+     720
+    ],
+    [
+     840,
+     1020
+    ],
+    [
+     1080,
+     1200
+    ],
+    [
+     1260,
+     1440
+    ]
+   ],
+   "first_seen": "2026-12-31T00:15+02:00",
+   "kind": "outages",
+   "last": [
+    [
+     120,
+     300
+    ],
+    [
+     360,
+     480
+    ],
+    [
+     540,
+     720
+    ],
+    [
+     840,
+     1020
+    ],
+    [
+     1080,
+     1200
+    ],
+    [
+     1260,
+     1440
+    ]
+   ],
+   "maybe": [],
+   "partial": false,
+   "pct": 100,
+   "per_src": {
+    "gpv": 0
+   },
+   "pre": false,
+   "src": "gpv"
   }
  },
  "group": "3.2",
  "op": "svb-kirovohrad",
  "stats": {
-  "avg_match": 43,
-  "changed_days": 9,
-  "changed_pct": 82,
-  "days": 11
+  "avg_match": 45,
+  "changed_days": 10,
+  "changed_pct": 83,
+  "days": 12
  },
  "v": 1
 }
