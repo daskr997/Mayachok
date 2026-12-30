@@ -1476,7 +1476,7 @@
    "partial": false,
    "pct": 22,
    "per_src": {
-    "mirror": 0,
+    "mirror": 1,
     "oper": 3
    },
    "pre": true,
