@@ -63,6 +63,9 @@
   "gpv|https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/main/data/ternopil.json": {
    "slug": "gpv-baskerville42-ternopil"
   },
+  "gpv|https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/main/data/vinnytsia.json": {
+   "slug": "gpv-baskerville42-vinnytsia"
+  },
   "gpv|https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/main/data/volyn.json": {
    "slug": "gpv-baskerville42-volyn"
   },
