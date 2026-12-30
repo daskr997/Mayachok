@@ -51,7 +51,7 @@
   },
   "2026-12-30": {
    "changes": 3,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-30",
    "diverge_min": 0,
    "first": [
@@ -69,6 +69,7 @@
     ]
    ],
    "first_seen": "2026-12-29T23:45+02:00",
+   "frozen": true,
    "kind": "outages",
    "last": [
     [
@@ -145,10 +146,10 @@
  "group": "6.2",
  "op": "svb-zhytomyr",
  "stats": {
-  "avg_match": 71,
-  "changed_days": 1,
+  "avg_match": 60,
+  "changed_days": 2,
   "changed_pct": 100,
-  "days": 1
+  "days": 2
  },
  "v": 1
 }
