@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-31T01:30+02:00",
+ "checked": "2026-12-31T01:45+02:00",
  "ok": {
   "dtek-dnem/mirror": false,
   "dtek-kem/mirror": false,
@@ -29,7 +29,7 @@
   "gpv-baskerville42-zhytomyr": true,
   "gpv-yaroslav2901-cherkasyoblenergo": false,
   "gpv-yaroslav2901-chernihivoblenergo": false,
-  "gpv-yaroslav2901-kharkivoblenerho": false,
+  "gpv-yaroslav2901-kharkivoblenerho": true,
   "gpv-yaroslav2901-khmelnytskoblenerho": false,
   "gpv-yaroslav2901-lvivoblenerho": false,
   "gpv-yaroslav2901-poltavaoblenergo": true,
@@ -403,7 +403,6 @@
   "gpv-baskerville42-zakarpattia": "no_today",
   "gpv-yaroslav2901-cherkasyoblenergo": "no_today",
   "gpv-yaroslav2901-chernihivoblenergo": "no_today",
-  "gpv-yaroslav2901-kharkivoblenerho": "no_today",
   "gpv-yaroslav2901-khmelnytskoblenerho": "no_today",
   "gpv-yaroslav2901-lvivoblenerho": "stale",
   "gpv-yaroslav2901-rivneoblenergo": "stale",
