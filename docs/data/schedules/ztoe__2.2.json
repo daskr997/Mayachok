@@ -890,7 +890,7 @@
   },
   "2026-12-30": {
    "changes": 1,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-30",
    "diverge_min": 0,
    "first": [
@@ -904,6 +904,7 @@
     ]
    ],
    "first_seen": "2026-12-30T16:00+02:00",
+   "frozen": true,
    "kind": "outages",
    "last": [
     [
@@ -973,9 +974,9 @@
  "op": "ztoe",
  "stats": {
   "avg_match": 70,
-  "changed_days": 13,
-  "changed_pct": 59,
-  "days": 22
+  "changed_days": 14,
+  "changed_pct": 61,
+  "days": 23
  },
  "v": 1
 }
