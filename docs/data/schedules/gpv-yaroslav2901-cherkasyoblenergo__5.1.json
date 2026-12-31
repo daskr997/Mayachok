@@ -1058,7 +1058,7 @@
   },
   "2026-12-31": {
    "changes": 2,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-31",
    "diverge_min": 0,
    "first": [
@@ -1068,6 +1068,7 @@
     ]
    ],
    "first_seen": "2026-12-31T08:30+02:00",
+   "frozen": true,
    "kind": "outages",
    "last": [
     [
@@ -1083,15 +1084,67 @@
    },
    "pre": false,
    "src": "gpv"
+  },
+  "2027-01-01": {
+   "changes": 0,
+   "closed": false,
+   "date": "2027-01-01",
+   "diverge_min": 0,
+   "first": [
+    [
+     240,
+     360
+    ],
+    [
+     720,
+     840
+    ],
+    [
+     1020,
+     1140
+    ],
+    [
+     1320,
+     1440
+    ]
+   ],
+   "first_seen": "2027-01-01T00:15+02:00",
+   "kind": "outages",
+   "last": [
+    [
+     240,
+     360
+    ],
+    [
+     720,
+     840
+    ],
+    [
+     1020,
+     1140
+    ],
+    [
+     1320,
+     1440
+    ]
+   ],
+   "maybe": [],
+   "partial": false,
+   "pct": 100,
+   "per_src": {
+    "gpv": 0
+   },
+   "pre": false,
+   "src": "gpv"
   }
  },
  "group": "5.1",
  "op": "gpv-yaroslav2901-cherkasyoblenergo",
  "stats": {
-  "avg_match": 77,
-  "changed_days": 10,
-  "changed_pct": 43,
-  "days": 23
+  "avg_match": 74,
+  "changed_days": 11,
+  "changed_pct": 46,
+  "days": 24
  },
  "v": 1
 }
