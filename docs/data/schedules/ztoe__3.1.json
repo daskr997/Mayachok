@@ -984,6 +984,50 @@
    },
    "pre": true,
    "src": "mirror"
+  },
+  "2027-01-01": {
+   "changes": 0,
+   "closed": false,
+   "date": "2027-01-01",
+   "diverge_min": 0,
+   "first": [
+    [
+     480,
+     690
+    ],
+    [
+     900,
+     1110
+    ],
+    [
+     1320,
+     1440
+    ]
+   ],
+   "first_seen": "2026-12-31T21:00+02:00",
+   "kind": "outages",
+   "last": [
+    [
+     480,
+     690
+    ],
+    [
+     900,
+     1110
+    ],
+    [
+     1320,
+     1440
+    ]
+   ],
+   "maybe": [],
+   "partial": false,
+   "pct": 100,
+   "per_src": {
+    "mirror": 0
+   },
+   "pre": true,
+   "src": "mirror"
   }
  },
  "group": "3.1",
