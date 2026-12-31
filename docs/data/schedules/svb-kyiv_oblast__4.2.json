@@ -78,7 +78,7 @@
    "src": "gpv"
   },
   "2026-12-31": {
-   "changes": 2,
+   "changes": 3,
    "closed": false,
    "date": "2026-12-31",
    "diverge_min": 0,
@@ -109,20 +109,24 @@
     ],
     [
      810,
+     1320
+    ],
+    [
+     1350,
      1380
     ]
    ],
    "maybe": [],
    "partial": false,
-   "pct": 88,
+   "pct": 86,
    "per_src": {
-    "gpv": 2
+    "gpv": 3
    },
    "pre": true,
    "src": "gpv"
   },
   "2027-01-01": {
-   "changes": 1,
+   "changes": 2,
    "closed": false,
    "date": "2027-01-01",
    "diverge_min": 0,
@@ -145,15 +149,11 @@
    "last": [
     [
      30,
-     270
-    ],
-    [
-     420,
      450
     ],
     [
      630,
-     1050
+     900
     ],
     [
      1260,
@@ -162,9 +162,9 @@
    ],
    "maybe": [],
    "partial": false,
-   "pct": 71,
+   "pct": 100,
    "per_src": {
-    "gpv": 1
+    "gpv": 2
    },
    "pre": true,
    "src": "gpv"
