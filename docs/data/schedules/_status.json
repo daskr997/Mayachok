@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-31T12:00+02:00",
+ "checked": "2026-12-31T12:15+02:00",
  "ok": {
   "dtek-dnem/mirror": false,
   "dtek-kem/mirror": false,
@@ -401,7 +401,7 @@
   "gpv-yaroslav2901-khmelnytskoblenerho": "no_today",
   "gpv-yaroslav2901-lvivoblenerho": "stale",
   "gpv-yaroslav2901-rivneoblenergo": "stale",
-  "gpv-yaroslav2901-ternopiloblenerho": "no_today",
+  "gpv-yaroslav2901-ternopiloblenerho": "stale",
   "gpv-yaroslav2901-zakarpattiaoblenerho": "stale",
   "svb-dnipro_cek/1": "stale",
   "svb-dnipro_cek/2": "stale",
