@@ -564,7 +564,7 @@
   },
   "2026-12-30": {
    "changes": 5,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-30",
    "diverge_min": 0,
    "first": [
@@ -574,6 +574,7 @@
     ]
    ],
    "first_seen": "2026-12-29T22:00+02:00",
+   "frozen": true,
    "kind": "outages",
    "last": [
     [
@@ -624,15 +625,68 @@
    },
    "pre": true,
    "src": "gpv"
+  },
+  "2026-12-31": {
+   "changes": 0,
+   "closed": false,
+   "date": "2026-12-31",
+   "diverge_min": 0,
+   "first": [],
+   "first_seen": "2026-12-31T02:45+02:00",
+   "kind": "none",
+   "last": [],
+   "maybe": [
+    [
+     120,
+     360
+    ],
+    [
+     480,
+     720
+    ],
+    [
+     840,
+     1080
+    ],
+    [
+     1200,
+     1440
+    ]
+   ],
+   "maybe_first": [
+    [
+     120,
+     360
+    ],
+    [
+     480,
+     720
+    ],
+    [
+     840,
+     1080
+    ],
+    [
+     1200,
+     1440
+    ]
+   ],
+   "partial": false,
+   "pct": 100,
+   "per_src": {
+    "gpv": 0
+   },
+   "pre": false,
+   "src": "gpv"
   }
  },
  "group": "2.2",
  "op": "gpv-baskerville42-mykolaiv",
  "stats": {
-  "avg_match": 50,
-  "changed_days": 4,
-  "changed_pct": 50,
-  "days": 8
+  "avg_match": 44,
+  "changed_days": 5,
+  "changed_pct": 56,
+  "days": 9
  },
  "v": 1
 }
