@@ -1503,7 +1503,7 @@
    "zextra": 2
   },
   "2027-01-01": {
-   "changes": 0,
+   "changes": 1,
    "closed": false,
    "date": "2027-01-01",
    "diverge_min": 0,
@@ -1529,10 +1529,6 @@
    "kind": "outages",
    "last": [
     [
-     180,
-     300
-    ],
-    [
      540,
      720
     ],
@@ -1546,10 +1542,6 @@
     ]
    ],
    "maybe": [
-    [
-     300,
-     330
-    ],
     [
      720,
      750
@@ -1574,9 +1566,9 @@
     ]
    ],
    "partial": false,
-   "pct": 100,
+   "pct": 82,
    "per_src": {
-    "gpv": 0
+    "gpv": 1
    },
    "pre": true,
    "src": "gpv"
