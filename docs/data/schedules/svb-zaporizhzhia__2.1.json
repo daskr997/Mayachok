@@ -68,7 +68,7 @@
   },
   "2026-12-31": {
    "changes": 0,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-31",
    "diverge_min": 0,
    "first": [
@@ -86,6 +86,7 @@
     ]
    ],
    "first_seen": "2026-12-31T00:15+02:00",
+   "frozen": true,
    "kind": "outages",
    "last": [
     [
@@ -150,10 +151,10 @@
  "group": "2.1",
  "op": "svb-zaporizhzhia",
  "stats": {
-  "avg_match": 82,
+  "avg_match": 88,
   "changed_days": 2,
-  "changed_pct": 100,
-  "days": 2
+  "changed_pct": 67,
+  "days": 3
  },
  "v": 1
 }

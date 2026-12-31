@@ -957,7 +957,7 @@
   },
   "2026-12-31": {
    "changes": 6,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-31",
    "diverge_min": 0,
    "first": [
@@ -979,6 +979,7 @@
     ]
    ],
    "first_seen": "2026-12-30T23:45+02:00",
+   "frozen": true,
    "kind": "outages",
    "last": [
     [
@@ -1039,10 +1040,10 @@
  "group": "3.2",
  "op": "gpv-yaroslav2901-zhytomyroblenergo",
  "stats": {
-  "avg_match": 64,
-  "changed_days": 16,
-  "changed_pct": 70,
-  "days": 23
+  "avg_match": 63,
+  "changed_days": 17,
+  "changed_pct": 71,
+  "days": 24
  },
  "v": 1
 }

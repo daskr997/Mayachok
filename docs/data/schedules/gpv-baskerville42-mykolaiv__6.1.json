@@ -654,11 +654,12 @@
   },
   "2026-12-31": {
    "changes": 0,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-31",
    "diverge_min": 0,
    "first": [],
    "first_seen": "2026-12-31T02:45+02:00",
+   "frozen": true,
    "kind": "none",
    "last": [],
    "maybe": [
@@ -704,15 +705,68 @@
    },
    "pre": false,
    "src": "gpv"
+  },
+  "2027-01-01": {
+   "changes": 0,
+   "closed": false,
+   "date": "2027-01-01",
+   "diverge_min": 0,
+   "first": [],
+   "first_seen": "2026-12-31T22:56+02:00",
+   "kind": "none",
+   "last": [],
+   "maybe": [
+    [
+     120,
+     360
+    ],
+    [
+     480,
+     720
+    ],
+    [
+     840,
+     1080
+    ],
+    [
+     1200,
+     1440
+    ]
+   ],
+   "maybe_first": [
+    [
+     120,
+     360
+    ],
+    [
+     480,
+     720
+    ],
+    [
+     840,
+     1080
+    ],
+    [
+     1200,
+     1440
+    ]
+   ],
+   "partial": false,
+   "pct": 100,
+   "per_src": {
+    "gpv": 0
+   },
+   "pre": true,
+   "src": "gpv"
   }
  },
  "group": "6.1",
  "op": "gpv-baskerville42-mykolaiv",
  "stats": {
-  "avg_match": 24,
+  "avg_match": 31,
   "changed_days": 8,
-  "changed_pct": 89,
-  "days": 9
+  "changed_pct": 80,
+  "days": 10
  },
  "v": 1
 }

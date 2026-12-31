@@ -294,7 +294,7 @@
   },
   "2026-12-31": {
    "changes": 0,
-   "closed": false,
+   "closed": true,
    "date": "2026-12-31",
    "diverge_min": 0,
    "first": [
@@ -312,6 +312,7 @@
     ]
    ],
    "first_seen": "2026-12-31T00:00+02:00",
+   "frozen": true,
    "kind": "outages",
    "last": [
     [
@@ -376,10 +377,10 @@
  "group": "5.1",
  "op": "gpv-baskerville42-zaporizhzhia",
  "stats": {
-  "avg_match": 22,
+  "avg_match": 30,
   "changed_days": 9,
-  "changed_pct": 100,
-  "days": 9
+  "changed_pct": 90,
+  "days": 10
  },
  "v": 1
 }
