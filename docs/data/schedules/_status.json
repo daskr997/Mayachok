@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-31T10:15+02:00",
+ "checked": "2026-12-31T10:30+02:00",
  "ok": {
   "dtek-dnem/mirror": false,
   "dtek-kem/mirror": false,
@@ -329,7 +329,7 @@
   "svb-vinnytsia/4.1": true,
   "svb-vinnytsia/4.2": true,
   "svb-vinnytsia/5.1": true,
-  "svb-vinnytsia/5.2": true,
+  "svb-vinnytsia/5.2": false,
   "svb-vinnytsia/6.1": true,
   "svb-vinnytsia/6.2": true,
   "svb-volyn/1.1": false,
@@ -380,7 +380,7 @@
   "svb-zhytomyr/5.2": true,
   "svb-zhytomyr/6.1": true,
   "svb-zhytomyr/6.2": true,
-  "ztoe/mirror": false
+  "ztoe/mirror": true
  },
  "v": 1,
  "why": {
@@ -474,6 +474,7 @@
   "svb-ternopil/6.2": "stale",
   "svb-vinnytsia/1.1": "stale",
   "svb-vinnytsia/1.2": "stale",
+  "svb-vinnytsia/5.2": "stale",
   "svb-volyn/1.1": "stale",
   "svb-volyn/1.2": "stale",
   "svb-volyn/2.1": "stale",
@@ -497,7 +498,6 @@
   "svb-zakarpattia/5.1": "stale",
   "svb-zakarpattia/5.2": "stale",
   "svb-zakarpattia/6.1": "stale",
-  "svb-zakarpattia/6.2": "stale",
-  "ztoe/mirror": "source_error"
+  "svb-zakarpattia/6.2": "stale"
  }
 }
