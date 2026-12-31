@@ -5,10 +5,14 @@
   "2026-12-31",
   "2027-01-01"
  ],
- "empty_ok": {},
+ "empty_ok": {
+  "gpv|2027-01-01": "2027-01-01T00:45:18+02:00"
+ },
  "group": "2.2",
  "op": "gpv-yaroslav2901-zhytomyroblenergo",
- "suspect": {},
+ "suspect": {
+  "gpv": "2027-01-01T00:45:18+02:00"
+ },
  "v": 1,
  "versions": [
   {
