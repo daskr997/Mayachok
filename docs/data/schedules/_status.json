@@ -1,5 +1,5 @@
 {
- "checked": "2027-01-01T02:30+02:00",
+ "checked": "2027-01-01T02:45+02:00",
  "ok": {
   "dtek-dnem/mirror": false,
   "dtek-kem/mirror": false,
@@ -252,7 +252,7 @@
   "svb-mykolaiv/1.2": true,
   "svb-mykolaiv/2.1": true,
   "svb-mykolaiv/2.2": true,
-  "svb-mykolaiv/3.1": true,
+  "svb-mykolaiv/3.1": false,
   "svb-mykolaiv/3.2": false,
   "svb-mykolaiv/4.1": false,
   "svb-mykolaiv/4.2": true,
@@ -461,6 +461,7 @@
   "svb-lviv/5.2": "stale",
   "svb-lviv/6.1": "stale",
   "svb-lviv/6.2": "stale",
+  "svb-mykolaiv/3.1": "stale",
   "svb-mykolaiv/3.2": "stale",
   "svb-mykolaiv/4.1": "stale",
   "svb-odesa/1.1": "stale",
