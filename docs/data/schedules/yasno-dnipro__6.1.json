@@ -1,0 +1,65 @@
+{
+ "days": {
+  "2027-01-01": {
+   "changes": 0,
+   "closed": false,
+   "date": "2027-01-01",
+   "diverge_min": 0,
+   "first": [
+    [
+     0,
+     180
+    ],
+    [
+     570,
+     780
+    ],
+    [
+     900,
+     1020
+    ],
+    [
+     1200,
+     1440
+    ]
+   ],
+   "first_seen": "2027-01-01T21:00+02:00",
+   "kind": "outages",
+   "last": [
+    [
+     0,
+     180
+    ],
+    [
+     570,
+     780
+    ],
+    [
+     900,
+     1020
+    ],
+    [
+     1200,
+     1440
+    ]
+   ],
+   "maybe": [],
+   "partial": true,
+   "pct": 100,
+   "per_src": {
+    "mirror": 0
+   },
+   "pre": false,
+   "src": "mirror"
+  }
+ },
+ "group": "6.1",
+ "op": "yasno-dnipro",
+ "stats": {
+  "avg_match": null,
+  "changed_days": 0,
+  "changed_pct": null,
+  "days": 0
+ },
+ "v": 1
+}
