@@ -1,5 +1,5 @@
 {
- "checked": "2027-01-01T09:15+02:00",
+ "checked": "2027-01-01T10:00+02:00",
  "ok": {
   "dtek-dnem/mirror": false,
   "dtek-kem/mirror": false,
@@ -399,7 +399,7 @@
   "gpv-baskerville42-vinnytsia": "no_today",
   "gpv-baskerville42-volyn": "no_today",
   "gpv-baskerville42-zakarpattia": "no_today",
-  "gpv-yaroslav2901-khmelnytskoblenerho": "no_today",
+  "gpv-yaroslav2901-khmelnytskoblenerho": "stale",
   "gpv-yaroslav2901-lvivoblenerho": "stale",
   "gpv-yaroslav2901-rivneoblenergo": "stale",
   "gpv-yaroslav2901-ternopiloblenerho": "stale",
