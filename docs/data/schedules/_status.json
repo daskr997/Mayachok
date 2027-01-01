@@ -1,5 +1,5 @@
 {
- "checked": "2027-01-01T09:00+02:00",
+ "checked": "2027-01-01T09:15+02:00",
  "ok": {
   "dtek-dnem/mirror": false,
   "dtek-kem/mirror": false,
@@ -255,11 +255,11 @@
   "svb-mykolaiv/3.1": false,
   "svb-mykolaiv/3.2": false,
   "svb-mykolaiv/4.1": false,
-  "svb-mykolaiv/4.2": true,
+  "svb-mykolaiv/4.2": false,
   "svb-mykolaiv/5.1": false,
   "svb-mykolaiv/5.2": false,
   "svb-mykolaiv/6.1": false,
-  "svb-mykolaiv/6.2": true,
+  "svb-mykolaiv/6.2": false,
   "svb-odesa/1.1": false,
   "svb-odesa/1.2": false,
   "svb-odesa/2.1": false,
@@ -380,7 +380,7 @@
   "svb-zhytomyr/5.2": true,
   "svb-zhytomyr/6.1": true,
   "svb-zhytomyr/6.2": true,
-  "ztoe/mirror": true
+  "ztoe/mirror": false
  },
  "v": 1,
  "why": {
@@ -468,9 +468,11 @@
   "svb-mykolaiv/3.1": "stale",
   "svb-mykolaiv/3.2": "stale",
   "svb-mykolaiv/4.1": "stale",
+  "svb-mykolaiv/4.2": "stale",
   "svb-mykolaiv/5.1": "stale",
   "svb-mykolaiv/5.2": "stale",
   "svb-mykolaiv/6.1": "stale",
+  "svb-mykolaiv/6.2": "stale",
   "svb-odesa/1.1": "stale",
   "svb-odesa/1.2": "stale",
   "svb-odesa/2.1": "stale",
@@ -530,6 +532,7 @@
   "svb-zakarpattia/5.1": "stale",
   "svb-zakarpattia/5.2": "stale",
   "svb-zakarpattia/6.1": "stale",
-  "svb-zakarpattia/6.2": "stale"
+  "svb-zakarpattia/6.2": "stale",
+  "ztoe/mirror": "source_error"
  }
 }
