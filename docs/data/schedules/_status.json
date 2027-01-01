@@ -1,8 +1,8 @@
 {
- "checked": "2027-01-01T20:15+02:00",
+ "checked": "2027-01-01T20:30+02:00",
  "ok": {
   "dtek-dnem/mirror": true,
-  "dtek-kem/mirror": false,
+  "dtek-kem/mirror": true,
   "dtek-krem/mirror": true,
   "dtek-oem/mirror": true,
   "gpv-baskerville42-cherkasy": true,
@@ -384,7 +384,6 @@
  },
  "v": 1,
  "why": {
-  "dtek-kem/mirror": "source_error",
   "gpv-baskerville42-chernihiv": "stale",
   "gpv-baskerville42-chernivtsi": "no_today",
   "gpv-baskerville42-ivano-frankivsk": "no_today",
