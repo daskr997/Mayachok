@@ -1,5 +1,5 @@
 {
- "checked": "2027-01-01T12:00+02:00",
+ "checked": "2027-01-01T12:15+02:00",
  "ok": {
   "dtek-dnem/mirror": false,
   "dtek-kem/mirror": false,
@@ -39,7 +39,7 @@
   "gpv-yaroslav2901-zakarpattiaoblenerho": false,
   "gpv-yaroslav2901-zaporizhzhiaoblenergo": true,
   "gpv-yaroslav2901-zhytomyroblenergo": true,
-  "mykolaiv/mirror": true,
+  "mykolaiv/mirror": false,
   "mykolaiv/oper": true,
   "svb-cherkasy/1.1": true,
   "svb-cherkasy/1.2": true,
@@ -380,7 +380,7 @@
   "svb-zhytomyr/5.2": true,
   "svb-zhytomyr/6.1": true,
   "svb-zhytomyr/6.2": true,
-  "ztoe/mirror": true
+  "ztoe/mirror": false
  },
  "v": 1,
  "why": {
@@ -391,7 +391,7 @@
   "gpv-baskerville42-chernihiv": "stale",
   "gpv-baskerville42-chernivtsi": "no_today",
   "gpv-baskerville42-ivano-frankivsk": "no_today",
-  "gpv-baskerville42-khmelnytskyi": "no_today",
+  "gpv-baskerville42-khmelnytskyi": "stale",
   "gpv-baskerville42-lviv": "no_today",
   "gpv-baskerville42-odesa": "stale",
   "gpv-baskerville42-rivne": "no_today",
@@ -404,6 +404,7 @@
   "gpv-yaroslav2901-rivneoblenergo": "stale",
   "gpv-yaroslav2901-ternopiloblenerho": "stale",
   "gpv-yaroslav2901-zakarpattiaoblenerho": "stale",
+  "mykolaiv/mirror": "stale",
   "svb-chernivtsi/1": "stale",
   "svb-chernivtsi/10": "stale",
   "svb-chernivtsi/11": "stale",
@@ -532,6 +533,7 @@
   "svb-zakarpattia/5.1": "stale",
   "svb-zakarpattia/5.2": "stale",
   "svb-zakarpattia/6.1": "stale",
-  "svb-zakarpattia/6.2": "stale"
+  "svb-zakarpattia/6.2": "stale",
+  "ztoe/mirror": "source_error"
  }
 }
