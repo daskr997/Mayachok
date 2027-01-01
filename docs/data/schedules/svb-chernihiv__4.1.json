@@ -161,6 +161,34 @@
    },
    "pre": true,
    "src": "gpv"
+  },
+  "2027-01-02": {
+   "changes": 0,
+   "closed": false,
+   "date": "2027-01-02",
+   "diverge_min": 0,
+   "first": [
+    [
+     600,
+     750
+    ]
+   ],
+   "first_seen": "2027-01-01T20:45+02:00",
+   "kind": "outages",
+   "last": [
+    [
+     600,
+     750
+    ]
+   ],
+   "maybe": [],
+   "partial": false,
+   "pct": 100,
+   "per_src": {
+    "gpv": 0
+   },
+   "pre": true,
+   "src": "gpv"
   }
  },
  "group": "4.1",
