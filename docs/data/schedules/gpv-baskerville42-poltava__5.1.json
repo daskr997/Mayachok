@@ -950,7 +950,7 @@
    "src": "gpv"
   },
   "2027-01-01": {
-   "changes": 2,
+   "changes": 3,
    "closed": false,
    "date": "2027-01-01",
    "diverge_min": 0,
@@ -976,10 +976,6 @@
    "kind": "outages",
    "last": [
     [
-     480,
-     540
-    ],
-    [
      720,
      930
     ],
@@ -992,10 +988,6 @@
     [
      0,
      30
-    ],
-    [
-     540,
-     570
     ]
    ],
    "maybe_first": [
@@ -1009,9 +1001,9 @@
     ]
    ],
    "partial": false,
-   "pct": 73,
+   "pct": 64,
    "per_src": {
-    "gpv": 2
+    "gpv": 3
    },
    "pre": true,
    "src": "gpv"
