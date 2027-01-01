@@ -1,5 +1,5 @@
 {
- "checked": "2027-01-01T13:15+02:00",
+ "checked": "2027-01-01T13:30+02:00",
  "ok": {
   "dtek-dnem/mirror": false,
   "dtek-kem/mirror": false,
@@ -380,7 +380,7 @@
   "svb-zhytomyr/5.2": true,
   "svb-zhytomyr/6.1": true,
   "svb-zhytomyr/6.2": true,
-  "ztoe/mirror": false
+  "ztoe/mirror": true
  },
  "v": 1,
  "why": {
@@ -533,7 +533,6 @@
   "svb-zakarpattia/5.1": "stale",
   "svb-zakarpattia/5.2": "stale",
   "svb-zakarpattia/6.1": "stale",
-  "svb-zakarpattia/6.2": "stale",
-  "ztoe/mirror": "source_error"
+  "svb-zakarpattia/6.2": "stale"
  }
 }
