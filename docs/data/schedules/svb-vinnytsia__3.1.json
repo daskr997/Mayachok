@@ -397,11 +397,30 @@
   },
   "2027-01-01": {
    "changes": 0,
-   "closed": false,
+   "closed": true,
    "date": "2027-01-01",
    "diverge_min": 0,
    "first": [],
    "first_seen": "2027-01-01T00:15+02:00",
+   "frozen": true,
+   "kind": "none",
+   "last": [],
+   "maybe": [],
+   "partial": false,
+   "pct": 100,
+   "per_src": {
+    "gpv": 0
+   },
+   "pre": false,
+   "src": "gpv"
+  },
+  "2027-01-02": {
+   "changes": 0,
+   "closed": false,
+   "date": "2027-01-02",
+   "diverge_min": 0,
+   "first": [],
+   "first_seen": "2027-01-02T00:15+02:00",
    "kind": "none",
    "last": [],
    "maybe": [],
@@ -417,10 +436,10 @@
  "group": "3.1",
  "op": "svb-vinnytsia",
  "stats": {
-  "avg_match": 34,
+  "avg_match": 39,
   "changed_days": 10,
-  "changed_pct": 77,
-  "days": 13
+  "changed_pct": 71,
+  "days": 14
  },
  "v": 1
 }

@@ -129,7 +129,7 @@
   },
   "2027-01-01": {
    "changes": 2,
-   "closed": false,
+   "closed": true,
    "date": "2027-01-01",
    "diverge_min": 0,
    "first": [
@@ -143,6 +143,7 @@
     ]
    ],
    "first_seen": "2026-12-31T19:00+02:00",
+   "frozen": true,
    "kind": "outages",
    "last": [
     [
@@ -162,15 +163,33 @@
    },
    "pre": true,
    "src": "gpv"
+  },
+  "2027-01-02": {
+   "changes": 0,
+   "closed": false,
+   "date": "2027-01-02",
+   "diverge_min": 0,
+   "first": [],
+   "first_seen": "2027-01-02T00:15+02:00",
+   "kind": "none",
+   "last": [],
+   "maybe": [],
+   "partial": false,
+   "pct": 100,
+   "per_src": {
+    "gpv": 0
+   },
+   "pre": false,
+   "src": "gpv"
   }
  },
  "group": "1.2",
  "op": "svb-zhytomyr",
  "stats": {
-  "avg_match": 66,
-  "changed_days": 2,
-  "changed_pct": 67,
-  "days": 3
+  "avg_match": 71,
+  "changed_days": 3,
+  "changed_pct": 75,
+  "days": 4
  },
  "v": 1
 }
