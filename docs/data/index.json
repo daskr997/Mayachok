@@ -117,8 +117,17 @@
   "gpv|https://raw.githubusercontent.com/yaroslav2901/OE_OUTAGE_DATA/main/data/Zhytomyroblenergo.json": {
    "slug": "gpv-yaroslav2901-zhytomyroblenergo"
   },
+  "ivano-frankivsk": {
+   "slug": "ivano-frankivsk"
+  },
+  "lviv": {
+   "slug": "lviv"
+  },
   "mykolaiv": {
    "slug": "mykolaiv"
+  },
+  "rivne": {
+   "slug": "rivne"
   },
   "svb|cherkasy": {
    "slug": "svb-cherkasy"
