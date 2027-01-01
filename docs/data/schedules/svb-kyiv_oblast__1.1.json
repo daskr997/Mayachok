@@ -120,7 +120,7 @@
   },
   "2027-01-01": {
    "changes": 8,
-   "closed": false,
+   "closed": true,
    "date": "2027-01-01",
    "diverge_min": 0,
    "first": [
@@ -138,6 +138,7 @@
     ]
    ],
    "first_seen": "2026-12-31T20:00+02:00",
+   "frozen": true,
    "kind": "outages",
    "last": [
     [
@@ -163,7 +164,7 @@
    "src": "gpv"
   },
   "2027-01-02": {
-   "changes": 0,
+   "changes": 1,
    "closed": false,
    "date": "2027-01-02",
    "diverge_min": 0,
@@ -185,15 +186,15 @@
      510
     ],
     [
-     900,
+     870,
      1320
     ]
    ],
    "maybe": [],
    "partial": false,
-   "pct": 100,
+   "pct": 96,
    "per_src": {
-    "gpv": 0
+    "gpv": 1
    },
    "pre": true,
    "src": "gpv"
@@ -203,9 +204,9 @@
  "op": "svb-kyiv_oblast",
  "stats": {
   "avg_match": 60,
-  "changed_days": 3,
+  "changed_days": 4,
   "changed_pct": 100,
-  "days": 3
+  "days": 4
  },
  "v": 1
 }

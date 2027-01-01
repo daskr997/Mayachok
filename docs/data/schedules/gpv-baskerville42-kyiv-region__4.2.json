@@ -879,7 +879,7 @@
   },
   "2027-01-01": {
    "changes": 6,
-   "closed": false,
+   "closed": true,
    "date": "2027-01-01",
    "diverge_min": 0,
    "first": [
@@ -897,6 +897,7 @@
     ]
    ],
    "first_seen": "2026-12-31T20:15+02:00",
+   "frozen": true,
    "kind": "outages",
    "last": [
     [
@@ -922,7 +923,7 @@
    "src": "gpv"
   },
   "2027-01-02": {
-   "changes": 0,
+   "changes": 1,
    "closed": false,
    "date": "2027-01-02",
    "diverge_min": 0,
@@ -940,6 +941,10 @@
    "kind": "outages",
    "last": [
     [
+     0,
+     60
+    ],
+    [
      480,
      750
     ],
@@ -950,9 +955,9 @@
    ],
    "maybe": [],
    "partial": false,
-   "pct": 100,
+   "pct": 89,
    "per_src": {
-    "gpv": 0
+    "gpv": 1
    },
    "pre": true,
    "src": "gpv"
@@ -961,10 +966,10 @@
  "group": "4.2",
  "op": "gpv-baskerville42-kyiv-region",
  "stats": {
-  "avg_match": 70,
-  "changed_days": 18,
+  "avg_match": 69,
+  "changed_days": 19,
   "changed_pct": 86,
-  "days": 21
+  "days": 22
  },
  "v": 1
 }

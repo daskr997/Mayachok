@@ -988,7 +988,7 @@
   },
   "2027-01-01": {
    "changes": 3,
-   "closed": false,
+   "closed": true,
    "date": "2027-01-01",
    "diverge_min": 0,
    "first": [
@@ -1006,6 +1006,7 @@
     ]
    ],
    "first_seen": "2026-12-31T21:00+02:00",
+   "frozen": true,
    "kind": "outages",
    "last": [
     [
@@ -1057,10 +1058,10 @@
  "group": "3.1",
  "op": "ztoe",
  "stats": {
-  "avg_match": 69,
-  "changed_days": 16,
-  "changed_pct": 70,
-  "days": 23
+  "avg_match": 68,
+  "changed_days": 17,
+  "changed_pct": 71,
+  "days": 24
  },
  "v": 1
 }

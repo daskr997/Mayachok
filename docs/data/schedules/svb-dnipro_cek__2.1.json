@@ -117,7 +117,7 @@
   },
   "2027-01-01": {
    "changes": 0,
-   "closed": false,
+   "closed": true,
    "date": "2027-01-01",
    "diverge_min": 0,
    "first": [
@@ -131,6 +131,7 @@
     ]
    ],
    "first_seen": "2026-12-31T19:45+02:00",
+   "frozen": true,
    "kind": "outages",
    "last": [
     [
@@ -183,10 +184,10 @@
  "group": "2.1",
  "op": "svb-dnipro_cek",
  "stats": {
-  "avg_match": 80,
+  "avg_match": 85,
   "changed_days": 1,
-  "changed_pct": 33,
-  "days": 3
+  "changed_pct": 25,
+  "days": 4
  },
  "v": 1
 }

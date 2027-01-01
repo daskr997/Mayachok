@@ -377,7 +377,7 @@
   },
   "2027-01-01": {
    "changes": 3,
-   "closed": false,
+   "closed": true,
    "date": "2027-01-01",
    "diverge_min": 0,
    "first": [
@@ -391,6 +391,7 @@
     ]
    ],
    "first_seen": "2026-12-31T19:15+02:00",
+   "frozen": true,
    "kind": "outages",
    "last": [
     [
@@ -439,10 +440,10 @@
  "group": "1.1",
  "op": "gpv-baskerville42-zhytomyr",
  "stats": {
-  "avg_match": 27,
-  "changed_days": 9,
-  "changed_pct": 90,
-  "days": 10
+  "avg_match": 28,
+  "changed_days": 10,
+  "changed_pct": 91,
+  "days": 11
  },
  "v": 1
 }

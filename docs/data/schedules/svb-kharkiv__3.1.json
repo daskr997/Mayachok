@@ -120,7 +120,7 @@
   },
   "2027-01-01": {
    "changes": 0,
-   "closed": false,
+   "closed": true,
    "date": "2027-01-01",
    "diverge_min": 0,
    "first": [
@@ -142,6 +142,7 @@
     ]
    ],
    "first_seen": "2026-12-31T22:30+02:00",
+   "frozen": true,
    "kind": "outages",
    "last": [
     [
@@ -218,10 +219,10 @@
  "group": "3.1",
  "op": "svb-kharkiv",
  "stats": {
-  "avg_match": 67,
+  "avg_match": 75,
   "changed_days": 1,
-  "changed_pct": 33,
-  "days": 3
+  "changed_pct": 25,
+  "days": 4
  },
  "v": 1
 }

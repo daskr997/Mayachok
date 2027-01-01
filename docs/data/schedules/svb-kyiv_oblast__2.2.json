@@ -124,7 +124,7 @@
   },
   "2027-01-01": {
    "changes": 11,
-   "closed": false,
+   "closed": true,
    "date": "2027-01-01",
    "diverge_min": 0,
    "first": [
@@ -142,6 +142,7 @@
     ]
    ],
    "first_seen": "2026-12-31T20:00+02:00",
+   "frozen": true,
    "kind": "outages",
    "last": [
     [
@@ -206,10 +207,10 @@
  "group": "2.2",
  "op": "svb-kyiv_oblast",
  "stats": {
-  "avg_match": 55,
-  "changed_days": 3,
+  "avg_match": 53,
+  "changed_days": 4,
   "changed_pct": 100,
-  "days": 3
+  "days": 4
  },
  "v": 1
 }

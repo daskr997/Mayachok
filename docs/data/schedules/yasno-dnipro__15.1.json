@@ -2,7 +2,7 @@
  "days": {
   "2027-01-01": {
    "changes": 1,
-   "closed": false,
+   "closed": true,
    "date": "2027-01-01",
    "diverge_min": 0,
    "first": [
@@ -20,6 +20,7 @@
     ]
    ],
    "first_seen": "2027-01-01T21:00+02:00",
+   "frozen": true,
    "kind": "outages",
    "last": [
     [

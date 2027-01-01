@@ -128,7 +128,7 @@
   },
   "2027-01-01": {
    "changes": 1,
-   "closed": false,
+   "closed": true,
    "date": "2027-01-01",
    "diverge_min": 0,
    "first": [
@@ -146,6 +146,7 @@
     ]
    ],
    "first_seen": "2027-01-01T00:15+02:00",
+   "frozen": true,
    "kind": "outages",
    "last": [
     [
@@ -202,10 +203,10 @@
  "group": "5.2",
  "op": "svb-cherkasy",
  "stats": {
-  "avg_match": 60,
-  "changed_days": 2,
-  "changed_pct": 67,
-  "days": 3
+  "avg_match": 53,
+  "changed_days": 3,
+  "changed_pct": 75,
+  "days": 4
  },
  "v": 1
 }
