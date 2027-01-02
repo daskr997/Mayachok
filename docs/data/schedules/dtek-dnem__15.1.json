@@ -1046,7 +1046,7 @@
    "src": "mirror"
   },
   "2027-01-02": {
-   "changes": 1,
+   "changes": 2,
    "closed": false,
    "date": "2027-01-02",
    "diverge_min": 0,
@@ -1055,7 +1055,7 @@
    "kind": "outages",
    "last": [
     [
-     1110,
+     1140,
      1350
     ]
    ],
@@ -1063,7 +1063,7 @@
    "partial": false,
    "pct": 0,
    "per_src": {
-    "mirror": 0
+    "mirror": 1
    },
    "pre": true,
    "src": "mirror"
