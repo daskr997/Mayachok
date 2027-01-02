@@ -954,7 +954,7 @@
    "src": "gpv"
   },
   "2027-01-02": {
-   "changes": 12,
+   "changes": 13,
    "closed": false,
    "date": "2027-01-02",
    "diverge_min": 0,
@@ -988,15 +988,15 @@
      930
     ],
     [
-     1110,
-     1440
+     1080,
+     1380
     ]
    ],
    "maybe": [],
    "partial": false,
-   "pct": 66,
+   "pct": 68,
    "per_src": {
-    "gpv": 12
+    "gpv": 13
    },
    "pre": true,
    "src": "gpv"

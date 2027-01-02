@@ -1541,7 +1541,7 @@
    "zextra": 2
   },
   "2027-01-02": {
-   "changes": 2,
+   "changes": 3,
    "closed": false,
    "date": "2027-01-02",
    "diverge_min": 0,
@@ -1572,7 +1572,7 @@
     ],
     [
      1140,
-     1260
+     1200
     ]
    ],
    "maybe": [
@@ -1581,8 +1581,8 @@
      900
     ],
     [
-     1260,
-     1290
+     1230,
+     1260
     ]
    ],
    "maybe_first": [
@@ -1604,9 +1604,9 @@
     ]
    ],
    "partial": false,
-   "pct": 50,
+   "pct": 33,
    "per_src": {
-    "gpv": 2
+    "gpv": 3
    },
    "pre": true,
    "src": "gpv",
