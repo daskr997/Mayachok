@@ -977,7 +977,7 @@
    "src": "mirror"
   },
   "2027-01-02": {
-   "changes": 6,
+   "changes": 7,
    "closed": false,
    "date": "2027-01-02",
    "diverge_min": 0,
@@ -1004,7 +1004,7 @@
     ],
     [
      690,
-     960
+     1140
     ],
     [
      1350,
@@ -1013,9 +1013,9 @@
    ],
    "maybe": [],
    "partial": false,
-   "pct": 65,
+   "pct": 81,
    "per_src": {
-    "mirror": 6
+    "mirror": 7
    },
    "pre": true,
    "src": "mirror"
