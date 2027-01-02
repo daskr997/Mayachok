@@ -1,5 +1,5 @@
 {
- "checked": "2027-01-02T08:45+02:00",
+ "checked": "2027-01-02T09:00+02:00",
  "ok": {
   "cherkasy/mirror": true,
   "dtek-dnem/mirror": true,
@@ -348,7 +348,7 @@
   "svb-zhytomyr/4.2": true,
   "svb-zhytomyr/5.1": true,
   "svb-zhytomyr/5.2": true,
-  "svb-zhytomyr/6.1": true,
+  "svb-zhytomyr/6.1": false,
   "svb-zhytomyr/6.2": true,
   "yasno-dnipro/mirror": true,
   "yasno-kyiv/mirror": true,
@@ -493,6 +493,7 @@
   "svb-zakarpattia/5.1": "stale",
   "svb-zakarpattia/5.2": "stale",
   "svb-zakarpattia/6.1": "stale",
-  "svb-zakarpattia/6.2": "stale"
+  "svb-zakarpattia/6.2": "stale",
+  "svb-zhytomyr/6.1": "stale"
  }
 }
