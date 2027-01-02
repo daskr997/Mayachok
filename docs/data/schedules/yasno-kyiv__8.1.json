@@ -72,14 +72,26 @@
      1320
     ]
    ],
-   "maybe": [],
+   "maybe": [
+    [
+     0,
+     1440
+    ]
+   ],
+   "maybe_first": [
+    [
+     0,
+     1440
+    ]
+   ],
    "partial": false,
    "pct": 71,
    "per_src": {
     "mirror": 2
    },
    "pre": true,
-   "src": "mirror"
+   "src": "mirror",
+   "zextra": 1
   }
  },
  "group": "8.1",
