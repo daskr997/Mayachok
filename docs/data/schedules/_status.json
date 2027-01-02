@@ -1,5 +1,5 @@
 {
- "checked": "2027-01-02T10:00+02:00",
+ "checked": "2027-01-02T10:15+02:00",
  "ok": {
   "cherkasy/mirror": true,
   "dtek-dnem/mirror": true,
@@ -324,8 +324,8 @@
   "svb-ternopil/5.2": false,
   "svb-ternopil/6.1": false,
   "svb-ternopil/6.2": false,
-  "svb-vinnytsia/1.1": true,
-  "svb-vinnytsia/1.2": true,
+  "svb-vinnytsia/1.1": false,
+  "svb-vinnytsia/1.2": false,
   "svb-vinnytsia/2.1": false,
   "svb-vinnytsia/2.2": false,
   "svb-vinnytsia/3.1": false,
@@ -514,6 +514,8 @@
   "svb-ternopil/5.2": "stale",
   "svb-ternopil/6.1": "stale",
   "svb-ternopil/6.2": "stale",
+  "svb-vinnytsia/1.1": "stale",
+  "svb-vinnytsia/1.2": "stale",
   "svb-vinnytsia/2.1": "stale",
   "svb-vinnytsia/2.2": "stale",
   "svb-vinnytsia/3.1": "stale",
