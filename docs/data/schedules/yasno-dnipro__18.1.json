@@ -38,12 +38,7 @@
    "first_seen": "2027-01-01T21:00+02:00",
    "kind": "none",
    "last": [],
-   "maybe": [
-    [
-     0,
-     1440
-    ]
-   ],
+   "maybe": [],
    "maybe_first": [
     [
      0,
@@ -57,7 +52,7 @@
    },
    "pre": true,
    "src": "mirror",
-   "zextra": 1
+   "zextra": 2
   }
  },
  "group": "18.1",
