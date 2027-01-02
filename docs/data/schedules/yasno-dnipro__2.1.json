@@ -38,23 +38,14 @@
    "src": "mirror"
   },
   "2027-01-02": {
-   "changes": 1,
+   "changes": 2,
    "closed": false,
    "date": "2027-01-02",
    "diverge_min": 0,
    "first": [],
    "first_seen": "2027-01-01T21:00+02:00",
    "kind": "outages",
-   "last": [
-    [
-     360,
-     570
-    ],
-    [
-     1020,
-     1260
-    ]
-   ],
+   "last": [],
    "maybe": [
     [
      0,
@@ -68,9 +59,9 @@
     ]
    ],
    "partial": false,
-   "pct": 0,
+   "pct": 100,
    "per_src": {
-    "mirror": 0
+    "mirror": 1
    },
    "pre": true,
    "src": "mirror",
