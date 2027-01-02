@@ -1,5 +1,5 @@
 {
- "checked": "2027-01-02T09:45+02:00",
+ "checked": "2027-01-02T10:00+02:00",
  "ok": {
   "cherkasy/mirror": true,
   "dtek-dnem/mirror": true,
@@ -43,7 +43,7 @@
   "ivano-frankivsk/mirror": true,
   "lviv/mirror": true,
   "mykolaiv/mirror": false,
-  "mykolaiv/oper": false,
+  "mykolaiv/oper": true,
   "rivne/mirror": true,
   "svb-cherkasy/1.1": true,
   "svb-cherkasy/1.2": true,
@@ -407,7 +407,6 @@
   "gpv-yaroslav2901-ternopiloblenerho": "stale",
   "gpv-yaroslav2901-zakarpattiaoblenerho": "stale",
   "mykolaiv/mirror": "stale",
-  "mykolaiv/oper": "error",
   "svb-chernivtsi/1": "stale",
   "svb-chernivtsi/10": "stale",
   "svb-chernivtsi/11": "stale",
